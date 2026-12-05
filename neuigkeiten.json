@@ -1,6 +1,35 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.132": {
+   "date": "2026-12-05",
+   "notes": {
+    "de": [
+     "Schneller: Das fertige Foto ist jetzt kompakt – unter 1 MB statt mehrerer MB. Es ist dadurch viel schneller gespeichert, hochgeladen und per QR-Code abrufbar. Für den Druck reicht die Größe aus.",
+     "Wer die bisherige doppelte Auflösung möchte, wählt unter Einstellungen → Kamera bei „Fotogröße der Kamera“ wieder „Groß“."
+    ],
+    "en": [
+     "Faster: the finished photo is now compact – under 1 MB instead of several MB. It is saved, uploaded and available via QR code much faster. The size is sufficient for printing.",
+     "If you prefer the previous double resolution, choose “Large” again under Settings → Camera at “Photo size of the camera”."
+    ],
+    "tr": [
+     "Daha hızlı: Bitmiş fotoğraf artık kompakt – birkaç MB yerine 1 MB'ın altında. Böylece çok daha hızlı kaydedilir, yüklenir ve QR kodla açılır. Boyut baskı için yeterlidir.",
+     "Önceki çift çözünürlüğü isteyenler Ayarlar → Kamera altında “Kameranın fotoğraf boyutu” için yeniden “Büyük” seçer."
+    ],
+    "fr": [
+     "Plus rapide : la photo terminée est désormais compacte – moins de 1 Mo au lieu de plusieurs Mo. Elle est ainsi enregistrée, envoyée et disponible par QR code bien plus vite. La taille suffit pour l’impression.",
+     "Pour retrouver la double résolution précédente, choisissez à nouveau « Grand » sous Réglages → Appareil photo, à « Taille des photos de l’appareil »."
+    ],
+    "es": [
+     "Más rápido: la foto terminada ahora es compacta: menos de 1 MB en lugar de varios MB. Así se guarda, se sube y está disponible por código QR mucho más rápido. El tamaño es suficiente para imprimir.",
+     "Quien prefiera la doble resolución anterior puede volver a elegir «Grande» en Ajustes → Cámara, en «Tamaño de foto de la cámara»."
+    ],
+    "it": [
+     "Più veloce: la foto finita ora è compatta – meno di 1 MB invece di diversi MB. Così viene salvata, caricata e resa disponibile tramite codice QR molto più rapidamente. La dimensione è sufficiente per la stampa.",
+     "Chi preferisce la doppia risoluzione di prima può scegliere di nuovo «Grande» in Impostazioni → Fotocamera, alla voce «Dimensione foto della fotocamera»."
+    ]
+   }
+  },
   "1.18.131": {
    "date": "2026-12-05",
    "notes": {
