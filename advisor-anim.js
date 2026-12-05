@@ -1,20 +1,22 @@
 // Photobox Memories – Virtueller Berater: Animationsbibliothek (wie die „Shop-Medien“ bei Profi-Software).
 // Die Animationen werden live gezeichnet statt als Video abgespielt: Sie passen sich jedem Bildschirm an (Hoch- und Querformat),
 // sprechen die Sprache der Gäste und brauchen keine Dateien. Gleiche Datei in der Fotobox und im Dashboard (Vorschau).
-// AdvisorAnim.play(canvas, id, { style, text, loop, preview, solid }) → { done: Promise<boolean>, stop() }
-// AdvisorAnim.frame(ctx, w, h, sekunden, id, style, text) zeichnet ein Einzelbild (Vorschau-Kacheln).
+// AdvisorAnim.play(canvas, id, { style, text, loop, preview, solid }) → { done: Promise<boolean>, stop(), loop }
+// AdvisorAnim.tile(el, id, style, text) legt eine Vorschau-Kachel an (läuft in Schleife) und gibt stop() zurück.
+// Lese-Regeln für die Einstellungen des Ereignisses (x.voice, x.startAnim) stehen hier einmal für Fotobox und Dashboard:
+// stepIds, allSteps, rndOn, isMulti, styleOf, startOf.
 (function (G) {
   'use strict';
   // Animationen: Schritt = wofür sie gedacht ist (Vorschlag in der Bibliothek), loop = läuft, bis der nächste Schritt kommt
   const LIB = [
-    { id: 'touch', name: 'Tippen zum Starten', text: 'Tippen zum Starten!', icon: 'pointer', step: 'touch', loop: true, soft: true },
+    { id: 'touch', name: 'Tippen zum Starten', text: 'Tippen zum Starten!', icon: 'pointer', step: 'touch', loop: true },
     // weitere Startbildschirm-Animationen (Dashboard → Startbildschirm → „Animation (selbst wählen)“), laufen in Schleife
-    { id: 'st_photo', name: 'Foto-Zeit', text: 'Zeit für ein Foto – tipp mich an!', icon: 'camera', step: 'touch', loop: true, soft: true },
-    { id: 'st_smile', name: 'Lächeln & tippen', text: 'Lächeln und antippen!', icon: 'smile', step: 'touch', loop: true, soft: true },
-    { id: 'st_come', name: 'Komm vorbei', text: 'Komm vorbei und mach ein Foto!', icon: 'party', step: 'touch', loop: true, soft: true },
-    { id: 'st_moment', name: 'Halte den Moment fest', text: 'Halte den Moment fest!', icon: 'heart', step: 'touch', loop: true, soft: true },
-    { id: 'st_friends', name: 'Schnapp dir deine Freunde', text: 'Schnapp dir deine Freunde!', icon: 'users', step: 'touch', loop: true, soft: true },
-    { id: 'st_star', name: 'Werde zum Star', text: 'Werde zum Star!', icon: 'star', step: 'touch', loop: true, soft: true },
+    { id: 'st_photo', name: 'Foto-Zeit', text: 'Zeit für ein Foto – tipp mich an!', icon: 'camera', step: 'touch', loop: true },
+    { id: 'st_smile', name: 'Lächeln & tippen', text: 'Lächeln und antippen!', icon: 'smile', step: 'touch', loop: true },
+    { id: 'st_come', name: 'Komm vorbei', text: 'Komm vorbei und mach ein Foto!', icon: 'party', step: 'touch', loop: true },
+    { id: 'st_moment', name: 'Halte den Moment fest', text: 'Halte den Moment fest!', icon: 'heart', step: 'touch', loop: true },
+    { id: 'st_friends', name: 'Schnapp dir deine Freunde', text: 'Schnapp dir deine Freunde!', icon: 'users', step: 'touch', loop: true },
+    { id: 'st_star', name: 'Werde zum Star', text: 'Werde zum Star!', icon: 'star', step: 'touch', loop: true },
     { id: 'ready', name: 'Mach dich bereit', text: 'Mach dich bereit!', icon: 'camera', step: 'pre' },
     { id: 'pose', name: 'Lustige Pose', text: 'Und jetzt eine lustige Pose!', icon: 'smile', step: 'pre' },
     { id: 'together', name: 'Alle zusammen', text: 'Alle schön zusammenrücken!', icon: 'users', step: 'pre' },
@@ -43,6 +45,14 @@
   const DEFAULT_STEPS = { touch: ['touch'], countdown: [], effect: ['effect'], sign: ['sign'], pre: ['ready', 'pose', 'together'],
     post: ['looking', 'bestsmile', 'lightup', 'model', 'wow'], proc: ['processing'], done: ['done'], end: ['thanks'] };
   const byId = id => LIB.find(x => x.id === id) || null;
+  // Lese-Regeln (cfg = x.voice des Ereignisses, A = x.startAnim) – gespeichert wird weiter das rohe Objekt
+  const isMulti = step => !!(STEPS.find(s => s[0] === step) || [])[2];
+  const stepIds = (cfg, step) => { const st = cfg && cfg.steps; return (st && Array.isArray(st[step]) ? st[step] : DEFAULT_STEPS[step] || []).filter(id => byId(id)); }; // gewählt, sonst der Vorschlag – nur bekannte Animationen
+  const allSteps = cfg => ({ ...DEFAULT_STEPS, ...((cfg && cfg.steps) || {}) }); // zum Speichern: alle Schritte ausgeschrieben
+  const rndOn = (cfg, step) => ((cfg && cfg.rnd) || {})[step] ?? isMulti(step); // „Randomisieren“: Vorgabe an, wo mehrere erlaubt sind
+  const styleOf = s => (DRAW[s] ? s : 'neon');
+  const startOf = A => ({ id: byId(A && A.id) ? A.id : 'touch', style: styleOf(A && A.style) }); // eigene Startbildschirm-Animation
+  const MEDIA = { accept: 'audio/*,video/mp4,video/webm,.mp3,.mp4', maxBytes: 150 * 1024 * 1024 }; // eigene Dateien je Schritt
 
   // ---------- Hilfen ----------
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -74,8 +84,15 @@
     for (const p of iconPaths(name)) x.stroke(p);
     x.restore();
   }
-  // Text auf höchstens zwei Zeilen umbrechen und so groß wie möglich einpassen
+  // Text auf höchstens zwei Zeilen umbrechen und so groß wie möglich einpassen. Das Ergebnis hängt nur von Text, Breite und Schrift ab –
+  // es wird gemerkt, statt in jedem Bild (30-mal pro Sekunde) neu zu vermessen. Die Schrift setzt jeder Aufrufer danach selbst.
+  const fitCache = new Map();
   function fitText(x, txt, maxW, fs, weight, fam) {
+    const key = weight + '|' + (fam || '') + '|' + fs + '|' + maxW + '|' + txt; let r = fitCache.get(key);
+    if (!r) { if (fitCache.size > 200) fitCache.clear(); fitCache.set(key, r = fitRaw(x, txt, maxW, fs, weight, fam)); }
+    return r;
+  }
+  function fitRaw(x, txt, maxW, fs, weight, fam) {
     const words = String(txt).split(/\s+/).filter(Boolean);
     const min = Math.max(4, fs * .3);
     for (let s = fs; s > min; s *= .93) {
@@ -107,10 +124,11 @@
     }
   }
   // dunkler Schleier hinter der Animation (auf dem Startbildschirm nur ganz leicht – dort soll man den Bildschirm noch sehen)
-  const veil = (x, it, fill, W, H) => { x.save(); x.globalAlpha *= it.soft ? .25 : 1; x.fillStyle = fill; x.fillRect(0, 0, W, H); x.restore(); };
+  const veil = (x, it, fill, W, H) => { x.save(); x.globalAlpha *= it.step === 'touch' ? .25 : 1; x.fillStyle = fill; x.fillRect(0, 0, W, H); x.restore(); };
   const dots = (sec, txt) => /…$/.test(txt) ? txt.replace(/…$/, '') + '.'.repeat(1 + Math.floor(sec * 2.5) % 3) : txt; // „Einen Moment …“ mit laufenden Punkten
 
   // ---------- Stile ----------
+  const CONFETTI = ['#F7C838', '#ff7b54', '#4cc9f0', '#f72585', '#b5e48c', '#ffffff'];
   const DRAW = {
     // Neon: dunkler Schleier, leuchtende Schrift in Pink/Türkis, flackert beim Einschalten
     neon(x, W, H, sec, it, txt, fs, a) {
@@ -161,7 +179,9 @@
       const burst = () => { x.beginPath(); for (let k = 0; k < 32; k++) { const ang = k * Math.PI / 16, r = k % 2 ? .78 : 1; x.lineTo(Math.cos(ang) * bw / 2 * r, Math.sin(ang) * bh / 2 * r); } x.closePath(); };
       x.fillStyle = '#111'; x.save(); x.translate(fs * .18, fs * .22); burst(); x.fill(); x.restore();
       burst(); x.fillStyle = '#ffd60a'; x.fill(); x.save(); x.clip();
-      x.fillStyle = 'rgba(255,77,109,.35)'; const d = fs * .32; for (let yy = -bh / 2; yy < bh / 2; yy += d) for (let xx = -bw / 2 + ((yy / d) % 2 ? d / 2 : 0); xx < bw / 2; xx += d) { x.beginPath(); x.arc(xx, yy, d * .18, 0, 7); x.fill(); }
+      x.fillStyle = 'rgba(255,77,109,.35)'; const d = fs * .32; x.beginPath(); // alle Rasterpunkte in einem Pfad (sie überlappen nicht)
+      for (let yy = -bh / 2; yy < bh / 2; yy += d) for (let xx = -bw / 2 + ((yy / d) % 2 ? d / 2 : 0); xx < bw / 2; xx += d) { x.moveTo(xx + d * .18, yy); x.arc(xx, yy, d * .18, 0, 7); }
+      x.fill();
       x.restore(); x.lineWidth = fs * .12; x.strokeStyle = '#111'; x.lineJoin = 'round'; burst(); x.stroke();
       const mo = iconMotion(it, sec, a), is = fs * 1.35, iy = -fs * (t.lines.length * .55 + .55);
       x.save(); x.translate(0, iy); x.rotate(mo.r); x.scale(mo.s, mo.s); x.fillStyle = '#fff'; x.beginPath(); x.arc(0, 0, is * .72, 0, 7); x.fill(); x.lineWidth = fs * .08; x.strokeStyle = '#111'; x.stroke();
@@ -187,10 +207,9 @@
     // Konfetti: bunter Regen, große Schrift mit farbigem Schatten
     confetti(x, W, H, sec, it, txt, fs, a) {
       veil(x, it, 'rgba(0,0,0,.35)', W, H);
-      const cols = ['#F7C838', '#ff7b54', '#4cc9f0', '#f72585', '#b5e48c', '#ffffff'];
       for (let i = 0; i < 90; i++) {
         const sp = .35 + rnd(i) * .5, ph = ((sec * sp + rnd(i + 3)) % 1.2) - .1, px = rnd(i + 7) * W + Math.sin(sec * 2 + i) * W * .02, py = ph * H;
-        x.save(); x.translate(px, py); x.rotate(sec * (2 + rnd(i + 2) * 4) + i); x.fillStyle = cols[i % cols.length]; x.fillRect(-fs * .09, -fs * .04, fs * .18, fs * .08); x.restore();
+        x.save(); x.translate(px, py); x.rotate(sec * (2 + rnd(i + 2) * 4) + i); x.fillStyle = CONFETTI[i % CONFETTI.length]; x.fillRect(-fs * .09, -fs * .04, fs * .18, fs * .08); x.restore();
       }
       const cx = W / 2, cy = H / 2, sc = outBack(a), mo = iconMotion(it, sec, a), is = fs * 1.7, iy = cy - fs * 1.3;
       x.save(); x.translate(cx, iy); x.rotate(mo.r); x.scale(mo.s, mo.s); x.shadowColor = '#f72585'; x.shadowBlur = fs * .25; drawIcon(x, it.icon, 0, 0, is, '#ffffff', 2); x.restore();
@@ -206,8 +225,8 @@
   // (Einstellung „Hintergrund der Animationen“), dann liegt nur der leichte Schleier des Stils über dem Bildschirm.
   const BG = { neon: '#0b0014', gold: '#100b04', pop: '#3ec1d3', clean: '#1D1D1B', confetti: '#15121f' };
   // Ein Einzelbild: sec = Sekunden seit dem Start, D = Dauer (endlos bei Schleifen), solid = deckender Hintergrund
-  function frame(x, W, H, sec, id, style, text, D = 2.6, solid = false) {
-    const it = byId(id) || LIB[0], st = DRAW[style] ? style : 'neon', loop = !!it.loop || !isFinite(D);
+  function frame(x, W, H, sec, id, style, text, D, solid) {
+    const it = byId(id), st = styleOf(style), loop = !!it.loop || !isFinite(D);
     const a = outCubic(clamp(sec / .45)), out = loop ? 0 : clamp((sec - (D - .4)) / .4);
     x.save(); x.globalAlpha = clamp(a * 1.6) * (1 - out);
     if (solid) { x.fillStyle = BG[st]; x.fillRect(0, 0, W, H); }
@@ -215,13 +234,13 @@
     x.restore();
   }
   // Abspielen auf einer Leinwand (passt sich ihrer Größe an). preview: endlos wiederholen (Kacheln im Editor)
+  const D = 2.6, FPS = 30, MAXPX = 1440; // Dauer einer Animation ohne Schleife, Bilder pro Sekunde, längste Seite der Leinwand
   function play(cv, id, o = {}) {
-    const it = byId(id); if (!it || !cv) return { done: Promise.resolve(false), stop() {} };
-    const x = cv.getContext('2d'), loop = o.loop ?? !!it.loop, D = o.duration || 2.6;
+    const it = byId(id); if (!it || !cv) return { done: Promise.resolve(false), stop() {}, loop: false };
+    const x = cv.getContext('2d'), loop = o.loop ?? !!it.loop;
     // Sparsam zeichnen: höchstens 30 Bilder pro Sekunde und höchstens 1440 Pixel an der langen Seite (die Leinwand wird per CSS
     // auf Bildschirmgröße gezogen). Sonst bremst die Schleife auf dem Startbildschirm einen schwachen Fotobox-PC aus, wenn
     // darunter noch Video oder Livebild laufen (Leuchteffekte mit shadowBlur sind teuer).
-    const FPS = o.fps || 30, MAXPX = o.maxPx || 1440;
     let raf = 0, t0 = 0, last = 0, stopped = false, resolve;
     const done = new Promise(r => { resolve = r; });
     const finish = ok => { if (stopped) return; stopped = true; cancelAnimationFrame(raf); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); resolve(ok); };
@@ -230,16 +249,17 @@
       raf = requestAnimationFrame(tick);
       if (last && ts - last < 1000 / FPS - 2) return;
       last = ts; if (!t0) t0 = ts;
-      const sec = (ts - t0) / 1000, W = cv.clientWidth || cv.width, H = cv.clientHeight || cv.height;
+      const sec = (ts - t0) / 1000, W = cv.clientWidth, H = cv.clientHeight;
+      if (!cv.isConnected) return finish(false); // Kachel samt Seite entfernt: Schleife beenden
+      if (!W || !H) { if (!loop && !o.preview && sec >= D) finish(true); return; } // ausgeblendet (z. B. andere Einstellungs-Seite): nichts zeichnen
       const k = Math.min(Math.min(2, G.devicePixelRatio || 1), MAXPX / Math.max(W, H, 1)), cw = Math.round(W * k), ch = Math.round(H * k);
       if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
       x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, W, H);
-      if (o.preview && !loop) frame(x, W, H, sec % (D + .7), id, o.style, o.text, D, !!o.solid);
-      else frame(x, W, H, sec, id, o.style, o.text, loop ? Infinity : D, !!o.solid);
+      frame(x, W, H, o.preview && !loop ? sec % (D + .7) : sec, id, o.style, o.text, loop ? Infinity : D, !!o.solid);
       if (!loop && !o.preview && sec >= D) finish(true);
     };
     raf = requestAnimationFrame(tick);
-    return { done, stop: () => finish(false) };
+    return { done, stop: () => finish(false), loop };
   }
   // ---------- Bibliothek zum Auswählen (Fotobox und Dashboard) ----------
   const tr = s => (G.I18N_UI ? G.I18N_UI(s) : s);
@@ -267,10 +287,10 @@
   .aa-dlg .ft{display:flex;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid #3d3d44}
   .aa-dlg .ft button{border-radius:999px;padding:8px 18px;font:inherit;cursor:pointer;border:1px solid #8e8e94;background:none;color:#f2f2f2}
   .aa-dlg .ft button.p{background:#F7C838;border-color:#F7C838;color:#1D1D1B;font-weight:700}`;
-  // o: { style, selected: [ids], multi, step, title } → Promise<{ ids, style } | null>
+  // o: { style, selected: [ids], step, multi (Vorgabe: wie der Schritt), title } → Promise<{ ids, style } | null>
   function pick(o = {}) {
     if (!document.getElementById('aa-css')) { const st = document.createElement('style'); st.id = 'aa-css'; st.textContent = CSS; document.head.appendChild(st); }
-    let style = DRAW[o.style] ? o.style : 'neon', land = false; const sel = new Set(o.selected || []), stops = [];
+    let style = styleOf(o.style), land = false; const sel = new Set(o.selected || []), stops = [], multi = o.multi ?? isMulti(o.step);
     const stepName = (STEPS.find(s => s[0] === o.step) || [])[1];
     const d = document.createElement('div'); d.className = 'aa-dlg';
     const order = [...LIB].sort((a, b) => (b.step === o.step) - (a.step === o.step)); // passende zuerst
@@ -293,11 +313,11 @@
         if (e.target.closest('[data-ok]')) return done({ ids: order.filter(it => sel.has(it.id)).map(it => it.id), style });
         const ob = e.target.closest('[data-o]'); if (ob) { land = ob.dataset.o === 'l'; d.querySelectorAll('[data-o]').forEach(b => b.classList.toggle('on', b === ob)); fill(); return; }
         const it = e.target.closest('.it'); if (!it) return;
-        if (!o.multi) sel.clear(); if (sel.has(it.dataset.id)) sel.delete(it.dataset.id); else sel.add(it.dataset.id);
+        if (!multi) sel.clear(); if (sel.has(it.dataset.id)) sel.delete(it.dataset.id); else sel.add(it.dataset.id);
         d.querySelectorAll('.it').forEach(b => b.classList.toggle('on', sel.has(b.dataset.id)));
       };
       d.querySelector('[data-st]').onchange = e => { style = e.target.value; fill(); };
     });
   }
-  G.AdvisorAnim = { LIB, STYLES, STEPS, DEFAULT_STEPS, byId, play, frame, tile, pick };
+  G.AdvisorAnim = { STYLES, STEPS, DEFAULT_STEPS, MEDIA, byId, isMulti, stepIds, allSteps, rndOn, styleOf, startOf, play, tile, pick };
 })(window);

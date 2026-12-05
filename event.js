@@ -483,7 +483,7 @@
     slowmo: { enabled: false, countdown: 5, quality: 4, motion: false, flash: true, saveOriginal: true, preTextOn: false, preText: 'Bereit machen', length: 6, reverse: true, clipLen: 2, speed: '0.5x', soundtracks: [], overlays: [], size: '720p-16:9', intro: '', outro: '' },
     video: { countdown: 5, quality: 4, saveOriginal: true, preTextOn: false, preText: 'Bereit machen', overlays: [], size: '720p-16:9', intro: '', outro: '' },
     robot: { enabled: false, cut: 'scene', names: true, themes: ['classic', 'caricature', 'superhero', 'football', 'astronaut', 'rockstar'], custom: [], guestPick: true, random: false, header: 'Wähle ein Thema' }, // Zeichenroboter: Aufnahme-Art „Zeichnung“ (Einmessen an der Fotobox unter Extras → Zeichenroboter); themes = Kennungen aus DRAW_THEMES, custom = eigene {id, name, prompt}
-    voice: { style: 'de-frau', randombefore: false, randomafter: false, files: { start: '', effect: '', countdown: '', before: [], after: [], signature: '', processing: '', done: '' } },
+    voice: {}, // anim, bg, touch, steps, media, rnd – Vorgaben und Lese-Regeln stehen in advisor-anim.js
     fx: { mode: 'guest', lut: '', stickerStyle: 'standard', stickers: [] },
     bg: { smooth: 11 },
     survey: { questions: [], prev: 'Vorherige', next: 'Weiter', done: 'Fertig' },
@@ -637,7 +637,7 @@
     };
     const aiInLib = p => Array.isArray(ai.lib) && ai.lib.some(x => x.prompt === p.prompt);
     // Kategorien der KI-Stile (Reihenfolge der Gruppen); neue Stile bekommen die im Formular gewählte, sonst „Sonstiges“
-    const AI_CATS = ['Berufe', 'Urlaub & Reise', 'Städte & Wahrzeichen', 'Luxus & Lifestyle', 'Feier & Party', 'Gala & Glamour', 'Hochzeit & Liebe', 'Weihnachten & Winter', 'Epochen & Geschichte', 'Retro 80er & 90er', 'Western & Cowboys', 'Superhelden', 'Film & Fantasy', 'Verrückt & Lustig', 'Musik & Bühne', 'Kunst & Malerei', 'Karikatur & Comic', 'Foto-Effekte', 'Sport & Action', 'Tiere & Natur', 'Sonstiges'];
+    const AI_CATS = ['Berufe', 'Urlaub & Reise', 'Städte & Wahrzeichen', 'Luxus & Lifestyle', 'Feier & Party', 'Gala & Glamour', 'Hochzeit & Liebe', 'Weihnachten & Winter', 'Epochen & Geschichte', '20er Jahre', 'Retro 80er & 90er', 'Western & Cowboys', 'Superhelden', 'Film & Fantasy', 'Verrückt & Lustig', 'Musik & Bühne', 'Kunst & Malerei', 'Karikatur & Comic', 'Foto-Effekte', 'Sport & Action', 'Tiere & Natur', 'Sonstiges'];
     async function aiLibSave(item) {
       if (!Array.isArray(ai.lib)) return ctx.toast('„Meine KI-Stile“ ist noch nicht bereit.', 5000);
       if (aiInLib(item)) return ctx.toast('Dieser Stil ist schon in „Meine KI-Stile“.');
@@ -660,7 +660,7 @@
       } catch (error) { console.warn('Einsendungen:', error); cariT.list = cariT.list || []; }
       if (page === 'cari') render();
     }
-    setInterval(() => { if (page === 'cari' && document.visibilityState === 'visible' && !ctx.demo) cariLoad(); }, 10000);
+    const cariTakt = setInterval(() => { if (!document.body.contains(root)) return clearInterval(cariTakt); if (page === 'cari' && document.visibilityState === 'visible' && !ctx.demo) cariLoad(); }, 10000); // endet mit dem Ereignis-Fenster
     const imgOf = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
     async function cariShow() {
       try {
@@ -780,7 +780,7 @@
     });
     $(root, '.navshade').addEventListener('click', () => root.classList.remove('navopen'));
     // Hilfe-Suche (hilfe.js, dieselbe wie in der Fotobox): Stichwort eintippen → wie man es einstellt, „Hingehen“ öffnet die Seite
-    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261125-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261126-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const closeEditor = () => close(); // Editor schließen (für Themen auf den Hauptseiten, z. B. „Meine Lizenzen“)
     async function openHelp() {
       try { await helpLib(); } catch { return ctx.toast('Die Hilfe konnte nicht geladen werden.'); }
@@ -931,18 +931,17 @@
       if (e.target.closest('[data-s-on="voice"]')) { S.voice = true; save(); render(); ctx.toast('Virtueller Berater eingeschaltet.', 3000); return; }
       const va = e.target.closest('[data-vapick],[data-vadel],[data-vadelm],[data-vaup]');
       if (va) {
-        const V = S.x.voice = S.x.voice || {}, steps = { ...AdvisorAnim.DEFAULT_STEPS, ...(V.steps || {}) };
+        const V = S.x.voice = S.x.voice || {}, steps = AdvisorAnim.allSteps(V);
         if (va.dataset.vapick) {
-          const k = va.dataset.vapick, multi = !!AdvisorAnim.STEPS.find(x => x[0] === k)[2];
-          const r = await AdvisorAnim.pick({ style: V.anim || 'neon', selected: steps[k] || [], multi, step: k }); if (!r) return;
+          const k = va.dataset.vapick, r = await AdvisorAnim.pick({ style: V.anim, selected: steps[k] || [], step: k }); if (!r) return;
           V.anim = r.style; V.steps = { ...steps, [k]: r.ids };
         } else if (va.dataset.vadel) { const [k, id] = va.dataset.vadel.split(':'); V.steps = { ...steps, [k]: (steps[k] || []).filter(x => x !== id) }; }
         else if (va.dataset.vadelm) { const [k, i] = va.dataset.vadelm.split(':'); const l = [...(V.media?.[k] || [])]; l.splice(+i, 1); V.media = { ...(V.media || {}), [k]: l }; }
         else {
-          const k = va.dataset.vaup, f = await pick('audio/*,video/mp4,video/webm,.mp3,.mp4'); if (!f) return;
-          if (f.size > 150 * 1024 * 1024) { ctx.toast('Datei ist zu groß (max. 150 MB).', 4000); return; }
+          const k = va.dataset.vaup, f = await pick(AdvisorAnim.MEDIA.accept); if (!f) return;
+          if (f.size > AdvisorAnim.MEDIA.maxBytes) { ctx.toast('Datei ist zu groß (max. 150 MB).', 4000); return; }
           status('Lädt ' + f.name + ' hoch …');
-          try { const url = await ctx.uploadFile(f), multi = !!AdvisorAnim.STEPS.find(x => x[0] === k)[2], m = { url, name: f.name, type: f.type.startsWith('video') ? 'video' : 'audio' };
+          try { const url = await ctx.uploadFile(f), multi = AdvisorAnim.isMulti(k), m = { url, name: f.name, type: f.type.startsWith('video') ? 'video' : 'audio' };
             V.media = { ...(V.media || {}), [k]: multi ? [...(V.media?.[k] || []), m] : [m] }; }
           catch (err) { ctx.toast('Hochladen fehlgeschlagen: ' + err.message, 5000); status(''); return; }
         }
@@ -962,7 +961,7 @@
         return;
       }
       if (a === 'sa-pick') {
-        const A = S.x.startAnim || {}, r = await AdvisorAnim.pick({ style: A.style || 'neon', selected: [AdvisorAnim.byId(A.id) ? A.id : 'touch'], multi: false, step: 'touch', title: 'Animation für den Startbildschirm' });
+        const A = AdvisorAnim.startOf(S.x.startAnim), r = await AdvisorAnim.pick({ style: A.style, selected: [A.id], step: 'touch', title: 'Animation für den Startbildschirm' });
         if (!r || !r.ids.length) return;
         S.x.startAnim = { id: r.ids[0], style: r.style }; save(); render(); return;
       }
@@ -1271,7 +1270,7 @@
       if (a === 'uplogo') { const f = await pick('image/*'); if (f) { status('Lädt Logo hoch …'); E.logo_url = await ctx.uploadFile(f); save(); render(); } }
       if (a === 'dellogo') { E.logo_url = null; save(); render(); }
       if (a === 'editscreen') { editScreen(t.dataset.o === 'landscape' ? 'landscape' : 'portrait'); return; }
-      if (a === 'valib') { AdvisorAnim.pick({ style: S.x.voice?.anim || 'neon', selected: [] }); return; }
+      if (a === 'valib') { AdvisorAnim.pick({ style: S.x.voice?.anim, selected: [] }); return; }
       if (a === 'editshare') { editShare(t.dataset.o === 'landscape' ? 'landscape' : 'portrait'); return; }
       if (a === 'resetshare') { if (await (G.pmConfirm || (async t => confirm(t)))('Gestaltung des Bildschirms zum Teilen (Hoch- und Querformat) verwerfen? Danach ordnet die Fotobox die Schaltflächen wieder automatisch an.', 'Zurücksetzen')) { S.shareScreen = null; S.shareScreen2 = null; save(); render(); } return; }
       if (a === 'resetscreen') { if (await (G.pmConfirm || (async t => confirm(t)))('Gestaltung des Startbildschirms (Hoch- und Querformat) verwerfen?', 'Zurücksetzen')) { S.startScreen = null; S.startScreen2 = null; save(); render(); } return; }
@@ -1833,11 +1832,10 @@
         </div>${previewBox()}</div>`;
       },
       voice() { // Stil, je Schritt Animationen aus der Bibliothek (Live-Vorschau) und eigene Dateien
-        const V = S.x.voice || {}, style = V.anim || 'neon', steps = { ...AdvisorAnim.DEFAULT_STEPS, ...(V.steps || {}) };
-        const rnd = k => V.rnd?.[k] ?? (k === 'pre' || k === 'post');
+        const V = S.x.voice || {}, style = AdvisorAnim.styleOf(V.anim);
         const cards = AdvisorAnim.STEPS.map(([k, name, multi]) => {
-          const anims = (steps[k] || []).filter(id => AdvisorAnim.byId(id)), media = V.media?.[k] || [];
-          return `<div class="card vacard ${multi ? 'wide' : ''}"><div class="between"><b>${name}</b>${multi ? `<label class="row" style="gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" data-varnd="${k}" ${rnd(k) ? 'checked' : ''}> Randomisieren</label>` : ''}</div>
+          const anims = AdvisorAnim.stepIds(V, k), media = V.media?.[k] || [];
+          return `<div class="card vacard ${multi ? 'wide' : ''}"><div class="between"><b>${name}</b>${multi ? `<label class="row" style="gap:6px;font-size:13px;cursor:pointer"><input type="checkbox" data-varnd="${k}" ${AdvisorAnim.rndOn(V, k) ? 'checked' : ''}> Randomisieren</label>` : ''}</div>
             ${k === 'touch' ? `<label class="l" style="margin-top:4px">Auf dem Startbildschirm zeigen</label><select data-s="x.voice.touch" data-rerender="1"><option value="anim" ${V.touch !== 'video' ? 'selected' : ''}>Animation des Beraters</option><option value="video" ${V.touch === 'video' ? 'selected' : ''}>Startvideo (Standard-Video mit Logo bzw. eigenes Video)</option></select>
               <small style="color:#6b6b78">${V.touch === 'video' ? 'Der Startbildschirm zeigt dein Startvideo – die Animationen hier laufen dort nicht. Die übrigen Schritte des Beraters bleiben aktiv.' : 'Läuft in Schleife auf dem Startbildschirm, bis jemand tippt.'}</small>` : k === 'proc' ? '<small style="color:#6b6b78">Läuft, bis das Foto fertig ist.</small>' : ''}
             <div class="vatiles">${anims.map(id => `<div class="vatile" data-anim="${id}"><button class="vax" data-vadel="${k}:${id}" title="Entfernen">×</button><span>${esc(AdvisorAnim.byId(id).name)}</span></div>`).join('')}${media.map((m, i) => `<div class="vamedia">${m.type === 'video' ? '🎬' : '🎵'} ${esc(m.name || 'Datei')}<button class="vax" data-vadelm="${k}:${i}" title="Entfernen">×</button></div>`).join('')}${anims.length || media.length ? '' : '<small style="color:#999">Nichts ausgewählt</small>'}</div>
@@ -1878,7 +1876,7 @@
         };
         // Eigene Animation für den Startbildschirm (Bibliothek des Virtuellen Beraters) – läuft in Schleife, auch ohne Berater
         const startAnimCard = () => {
-          const A = S.x.startAnim || {}, id = AdvisorAnim.byId(A.id) ? A.id : 'touch', st = A.style || 'neon';
+          const { id, style: st } = AdvisorAnim.startOf(S.x.startAnim);
           return `<div style="margin-top:12px;padding:12px;border:1px solid #eee;border-radius:10px">
             <div class="row" style="align-items:flex-start;gap:14px;flex-wrap:wrap"><div class="vatile" id="saTile" data-anim="${id}" style="width:120px"><span>${esc(AdvisorAnim.byId(id).name)}</span></div>
             <div style="flex:1;min-width:180px"><label class="l" style="margin-top:0">Stil</label><select data-s="x.startAnim.style" data-rerender="1">${AdvisorAnim.STYLES.map(x => `<option value="${x.id}" ${x.id === st ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
@@ -2478,8 +2476,10 @@
       drawPreview(true);
       if (page === 'start') startAnimPreview();
       vaStops.splice(0).forEach(f => f()); // Animations-Kacheln des Virtuellen Beraters
-      if (page === 'start') { const t = main.querySelector('#saTile'); if (t) vaStops.push(AdvisorAnim.tile(t, t.dataset.anim, S.x.startAnim?.style || 'neon', I18N.t(AdvisorAnim.byId(t.dataset.anim).text, S.x.lang?.guest || window.PM_LANG || 'de'))); }
-      if (page === 'voice') main.querySelectorAll('.vatile').forEach(t => vaStops.push(AdvisorAnim.tile(t, t.dataset.anim, S.x.voice?.anim || 'neon', I18N.t(AdvisorAnim.byId(t.dataset.anim).text, S.x.lang?.guest || window.PM_LANG || 'de'))));
+      if (page === 'start' || page === 'voice') { // Kacheln in der Sprache der Gäste (auf „Startbildschirm“ gibt es nur die eine, #saTile)
+        const st = page === 'start' ? S.x.startAnim?.style : S.x.voice?.anim;
+        main.querySelectorAll('.vatile').forEach(t => vaStops.push(AdvisorAnim.tile(t, t.dataset.anim, st, kT(AdvisorAnim.byId(t.dataset.anim).text))));
+      }
       if (page === 'layout') G.StudioPage?.eventLink(main.querySelector('#studioEvLink'), { id: ev.id, name: E.name }, ctx); // BoothDesigner-Link (studio.js)
       if (page === 'layout') S.layouts.forEach(L => FBR.preloadLayout(L).then(() => { const img = main.querySelector(`.lay[data-id="${L.id}"] img`); if (img) img.src = layoutThumb(L);
         const big = L.id === sub.laySel && main.querySelector('#wsLayImg'); if (big) big.src = layoutThumb(L, 760); }));
@@ -2534,6 +2534,7 @@
       const { error } = await persistNow().catch(e => ({ error: e }));
       if (error && !await (G.pmConfirm || (async x => confirm(x)))('Speichern hat nicht geklappt. Trotzdem schließen? Die letzten Änderungen gehen dann verloren.', 'Trotzdem schließen')) return save();
       clearInterval(pollT); removeEventListener('online', saveOnline); removeEventListener('beforeunload', saveLeave);
+      vaStops.splice(0).forEach(f => f()); // Animations-Kacheln nicht ohne Fenster weiterlaufen lassen
       root.remove(); ctx.onClose?.();
     }
 

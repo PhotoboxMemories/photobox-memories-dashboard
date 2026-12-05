@@ -1,6 +1,94 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.131": {
+   "date": "2026-12-05",
+   "notes": {
+    "de": [
+     "AI-Fotos: „Ohne KI weiter“ steht jetzt bei jeder Auswahl an erster Stelle oben links – auch dann, wenn Gäste zuerst ein Thema gewählt haben.",
+     "AI-Fotos: Neues Thema „20er Jahre“ mit 16 fertigen Stilen samt Vorschaubildern – von der Ballsaal-Party bis zum Kaffeehaus."
+    ],
+    "en": [
+     "AI photos: “Continue without AI” is now always the first choice at the top left – even after guests have picked a theme first.",
+     "AI photos: New theme “1920s” with 16 ready-made styles including preview images – from the ballroom party to the coffee house."
+    ],
+    "tr": [
+     "AI fotoğrafları: “AI olmadan devam et” artık her seçimde sol üstte ilk sırada – misafirler önce bir tema seçmiş olsa bile.",
+     "AI fotoğrafları: Önizleme görselleriyle 16 hazır stil içeren yeni “1920'ler” teması – balo salonu partisinden kahvehaneye kadar."
+    ],
+    "fr": [
+     "Photos IA : « Continuer sans IA » est désormais toujours le premier choix en haut à gauche – même lorsque les invités ont d’abord choisi un thème.",
+     "Photos IA : nouveau thème « Années 20 » avec 16 styles prêts à l’emploi et leurs images d’aperçu – de la fête en salle de bal au café."
+    ],
+    "es": [
+     "Fotos con IA: «Continuar sin IA» aparece ahora siempre en primer lugar, arriba a la izquierda, también cuando los invitados han elegido antes un tema.",
+     "Fotos con IA: nuevo tema «Años 20» con 16 estilos listos e imágenes de vista previa: desde la fiesta en el salón de baile hasta el café."
+    ],
+    "it": [
+     "Foto AI: «Continua senza AI» è ora sempre la prima scelta in alto a sinistra – anche quando gli ospiti hanno scelto prima un tema.",
+     "Foto AI: nuovo tema «Anni '20» con 16 stili pronti e immagini di anteprima – dalla festa in sala da ballo al caffè."
+    ]
+   }
+  },
+  "1.18.130": {
+   "date": "2026-12-05",
+   "notes": {
+    "de": [
+     "Schärfere Fotos: Die Kamera stellt jetzt bei jedem Foto beim Auslösen scharf und macht das Foto erst, wenn die Schärfe sitzt – wie beim Druck auf den Auslöser.",
+     "Startbildschirm: Nach jedem Gast und nach dem Schließen der Einstellungen läuft „Tippen zum Starten“ wieder von selbst an.",
+     "Virtueller Berater: Die Animationen brauchen weniger Rechenleistung – die Fotobox läuft flüssiger.",
+     "Hochladen: Mehrere Ereignisse ohne Internet hintereinander sind kein Problem – jedes Foto wartet und kommt danach in die Galerie seines Ereignisses. Ein Ereignis lässt sich ohne Internet jetzt auch wählen oder anlegen, wenn die Fotobox nur mit dem Lizenzschlüssel angemeldet ist. Die Status-Seite zeigt wartende Fotos je Ereignis.",
+     "Drucken: Ist das Drucklimit erreicht, verschwindet die Drucken-Taste – die Gäste sehen keine Meldung „Drucklimit erreicht“ mehr.",
+     "Live-Karikatur: Die Zeichnung entsteht jetzt wie von Hand – ein Stift fährt die Linien nach, danach wird Fläche für Fläche ausgemalt.",
+     "Live-Karikatur: Ein gezeichneter Karikaturist begrüßt jetzt die Gäste am Startbildschirm und zeichnet, solange das Bild entsteht. Danach erscheint die Karikatur Strich für Strich auf einem großen Blatt – vor allen Gästen."
+    ],
+    "en": [
+     "Sharper photos: the camera now focuses for every photo when it fires and only takes the photo once it is in focus – just like pressing the shutter button.",
+     "Start screen: after every guest and after closing the settings, “Tap to start” starts running again by itself.",
+     "Virtual advisor: the animations need less computing power – the photo booth runs more smoothly.",
+     "Uploading: several events in a row without internet are no problem – every photo waits and then goes to the gallery of its own event. An event can now also be chosen or created without internet when the photo booth is signed in with the licence key only. The status page shows waiting photos per event.",
+     "Printing: when the print limit is reached, the print button disappears – guests no longer see a “Print limit reached” message.",
+     "Live caricature: the drawing now appears as if drawn by hand – a pencil traces the lines, then the colour is painted in area by area.",
+     "Live caricature: an animated caricature artist now greets the guests on the start screen and draws while the picture is being created. Then the caricature appears stroke by stroke on a large sheet – in front of all guests."
+    ],
+    "tr": [
+     "Daha net fotoğraflar: Makine artık her fotoğrafta çekim anında netleme yapar ve fotoğrafı ancak netlik oturduğunda çeker – deklanşöre basmak gibi.",
+     "Başlangıç ekranı: Her misafirden sonra ve ayarlar kapatıldıktan sonra “Başlamak için dokun” yeniden kendiliğinden çalışır.",
+     "Sanal danışman: Animasyonlar daha az işlem gücü kullanır – fotoğraf kabini daha akıcı çalışır.",
+     "Yükleme: Art arda internetsiz birkaç etkinlik sorun değil – her fotoğraf bekler ve sonra kendi etkinliğinin galerisine gider. Fotoğraf kabini yalnızca lisans anahtarıyla oturum açmışken de artık internetsiz etkinlik seçilebilir veya oluşturulabilir. Durum sayfası bekleyen fotoğrafları etkinliğe göre gösterir.",
+     "Yazdırma: Baskı limiti dolduğunda yazdır düğmesi kaybolur – misafirler artık “Baskı limitine ulaşıldı” mesajını görmez.",
+     "Canlı karikatür: Çizim artık elle çizilmiş gibi oluşuyor – bir kalem çizgilerin üzerinden geçiyor, ardından alan alan boyanıyor.",
+     "Canlı karikatür: Artık animasyonlu bir karikatürist başlangıç ekranında misafirleri selamlıyor ve resim oluşurken çiziyor. Ardından karikatür büyük bir kâğıt üzerinde çizgi çizgi beliriyor – tüm misafirlerin önünde."
+    ],
+    "fr": [
+     "Des photos plus nettes : l’appareil fait désormais la mise au point à chaque photo au moment du déclenchement et ne prend la photo qu’une fois la netteté trouvée – comme en appuyant sur le déclencheur.",
+     "Écran d’accueil : après chaque invité et après la fermeture des réglages, « Touchez pour commencer » redémarre tout seul.",
+     "Conseiller virtuel : les animations demandent moins de puissance de calcul – la photobooth fonctionne plus fluidement.",
+     "Envoi : plusieurs événements de suite sans Internet ne posent aucun problème – chaque photo attend puis arrive dans la galerie de son événement. Un événement peut désormais aussi être choisi ou créé sans Internet lorsque la photobooth n’est connectée qu’avec la clé de licence. La page d’état affiche les photos en attente par événement.",
+     "Impression : lorsque la limite d’impression est atteinte, le bouton d’impression disparaît – les invités ne voient plus de message « Limite d’impression atteinte ».",
+     "Caricature en direct : le dessin apparaît désormais comme fait à la main – un crayon suit les traits, puis la couleur est appliquée zone par zone.",
+     "Caricature en direct : un caricaturiste animé salue désormais les invités sur l’écran d’accueil et dessine pendant que l’image se crée. Ensuite, la caricature apparaît trait par trait sur une grande feuille – devant tous les invités."
+    ],
+    "es": [
+     "Fotos más nítidas: la cámara ahora enfoca en cada foto al disparar y solo hace la foto cuando el enfoque está logrado, como al pulsar el disparador.",
+     "Pantalla de inicio: después de cada invitado y al cerrar los ajustes, «Toca para empezar» vuelve a ponerse en marcha por sí solo.",
+     "Asesor virtual: las animaciones necesitan menos potencia de cálculo; el fotomatón funciona con más fluidez.",
+     "Subida: varios eventos seguidos sin internet no son un problema: cada foto espera y después llega a la galería de su evento. Ahora también se puede elegir o crear un evento sin internet cuando el fotomatón solo ha iniciado sesión con la clave de licencia. La página de estado muestra las fotos en espera por evento.",
+     "Impresión: cuando se alcanza el límite de impresión, el botón de imprimir desaparece; los invitados ya no ven el mensaje «Límite de impresión alcanzado».",
+     "Caricatura en vivo: el dibujo aparece ahora como hecho a mano: un lápiz recorre las líneas y después se colorea zona por zona.",
+     "Caricatura en vivo: ahora un caricaturista animado saluda a los invitados en la pantalla de inicio y dibuja mientras se crea la imagen. Después, la caricatura aparece trazo a trazo en una hoja grande, ante todos los invitados."
+    ],
+    "it": [
+     "Foto più nitide: ora la fotocamera mette a fuoco a ogni foto al momento dello scatto e scatta solo quando il fuoco è corretto – come premendo il pulsante di scatto.",
+     "Schermata iniziale: dopo ogni ospite e dopo la chiusura delle impostazioni, «Tocca per iniziare» riparte da solo.",
+     "Consulente virtuale: le animazioni richiedono meno potenza di calcolo – il photobooth funziona in modo più fluido.",
+     "Caricamento: più eventi di seguito senza internet non sono un problema – ogni foto attende e poi arriva nella galleria del proprio evento. Ora un evento si può scegliere o creare senza internet anche quando il photobooth è connesso solo con la chiave di licenza. La pagina di stato mostra le foto in attesa per evento.",
+     "Stampa: quando il limite di stampa è raggiunto, il pulsante di stampa scompare – gli ospiti non vedono più il messaggio «Limite di stampa raggiunto».",
+     "Caricatura dal vivo: il disegno ora nasce come fatto a mano – una matita ripassa le linee, poi il colore viene steso zona per zona.",
+     "Caricatura dal vivo: ora un caricaturista animato saluta gli ospiti nella schermata iniziale e disegna mentre l’immagine prende forma. Poi la caricatura appare tratto dopo tratto su un grande foglio – davanti a tutti gli ospiti."
+    ]
+   }
+  },
   "1.18.129": {
    "date": "2026-11-25",
    "notes": {
