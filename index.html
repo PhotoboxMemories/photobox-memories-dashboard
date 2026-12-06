@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261205-2';</script>
+<script>window.I18N_V = '20261206-1';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
   window.PM_LANG = l; document.documentElement.lang = l; if (l !== 'de') document.write('<script src="lang/' + l + '.js?v=' + I18N_V + '"><\/script>'); })();</script>
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
-<script src="ad.js?v=20261125-1"></script>
+<script src="ad.js?v=20261206-1"></script>
 <script src="shop.js?v=20261023-2"></script>
 <script src="render.js?v=20261121-1"></script>
 <script src="advisor-anim.js?v=20261126-1"></script>
@@ -30,7 +30,7 @@
 <script src="designs.js?v=20261123-1"></script>
 <script src="foto-aufgaben.js?v=20261108-1"></script>
 <script src="fernwartung.js?v=20261113-2"></script>
-<script src="event.js?v=20261205-1"></script>
+<script src="event.js?v=20261206-1"></script>
 <script src="studio.js?v=20261114-1"></script>
 <script src="vendor/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <style>
@@ -1150,18 +1150,26 @@ function deviceDetails(d, online, mine) {
   const newCmds = !!st.sync && 'applied' in st.sync, syncSt = devSyncState(d); // ältere Fotoboxen kennen die neuen Befehle nicht
   const cmdLine = st.cmd?.id ? `<p class="small" style="margin-top:10px">Letzter Befehl: <b>${esc(CMD_NAMES[st.cmd.type] || st.cmd.type || '')}</b> · ${new Date(st.cmd.at).toLocaleTimeString('de-DE', { timeStyle: 'short' })} · <span style="color:${st.cmd.ok ? '#1a7f37' : '#d23b3b'}">${st.cmd.ok ? '✓' : '✗'} ${esc(st.cmd.text)}</span></p>` : st.last ? `<p class="small" style="margin-top:10px">Letzte Rückmeldung der Fotobox: <b>${esc(st.last)}</b></p>` : '';
   const updT = st.upd?.state === 'ready' ? `Update ${st.upd.version || ''} liegt bereit und wird beim nächsten Start installiert` : st.upd?.state === 'downloading' ? `Update ${st.upd.version || ''} wird geladen` : st.upd?.state === 'error' ? `Update-Fehler: ${st.upd.message || ''}` : '';
+  // AI-Fotos an der Fotobox (seit 1.18.133): was die Gäste gewählt haben und was daraus wurde – Summen, meistgewählte Stile, letzter Fehler, letzte Einträge
+  const ai = st.ai && (N(st.ai.ok) || N(st.ai.skip) || N(st.ai.stop) || N(st.ai.fail)) ? st.ai : null;
+  const aiLines = !ai ? '' : `<details style="margin:-4px 0 12px"><summary class="small" style="cursor:pointer"><span>AI-Fotos: gewählte Stile und letzte Aufnahmen</span></summary><p class="small" style="margin:6px 0 0">${
+    [].concat(ai.top || []).length ? `<b><span>Meistgewählte Stile</span>:</b> ${[].concat(ai.top).map(x => `${esc(x[0] || '–')} (${N(x[1])})`).join(', ')}<br>` : ''}${
+    ai.lastFail ? `<b style="color:#d23b3b"><span>Letzter KI-Fehler</span>:</b> <span translate="no">${esc(ai.lastFail)}</span><br>` : ''}${
+    [].concat(ai.log || []).slice().reverse().map(l => `<span translate="no">${esc(l)}</span>`).join('<br>')}</p></details>`;
   const up = st.up || null, upMb = n => n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.round(n / 1024) + ' KB';
   const notes = [st.gallery === false ? 'Online-Galerie ist bei diesem Ereignis ausgeschaltet – Fotos werden nicht hochgeladen.' : '', up?.err ? 'Hochladen: ' + up.err : '', N(up?.fb) ? N(up.fb) + ' Foto(s) sind schon in der Galerie (Notfall-Kopie) und werden noch in den Hauptspeicher verschoben.' : '', up?.hz ? 'Foto-Speicher: ' + up.hz : '', up?.skip ? 'Foto nicht in der Warteschlange: ' + up.skip : '', N(up?.blocked) ? N(up.blocked) + ' Foto(s) lehnt der Server ab: Ereignis gelöscht oder anderes Konto' : '',
     st.camera?.err ? 'Kamera: ' + st.camera.err : '', st.printer?.state ? 'Drucker: ' + st.printer.state : '', [].concat(st.printer?.missing || []).length ? 'Druckertreiber fehlt: ' + [].concat(st.printer.missing).join(', ') : '', updT,
     st.robot ? (st.robot.connected ? (st.robot.homed ? 'Zeichenroboter bereit' : 'Zeichenroboter verbunden, Grundstellung fehlt') : 'Zeichenroboter nicht verbunden') : ''].filter(Boolean);
   return `<div class="stats" style="margin:6px 0 14px${ori || up ? ';grid-template-columns:repeat(auto-fit,minmax(170px,1fr))' : ''}">
       ${up ? `<div class="card"><b>${N(st.uploads)}</b><span>Warten auf den Upload</span><span class="small muted">${N(up.done)} hochgeladen bei diesem Ereignis${N(up.bytes) ? ' · noch ' + upMb(N(up.bytes)) : ''}${N(up.orig) ? ' · ' + N(up.orig) + ' Originale' : ''}</span>${up.now ? `<span class="small muted" translate="no">⬆️ ${esc(up.now)}</span>` : ''}</div>` : ''}
+      ${ai ? `<div class="card"><b>${N(ai.ok)}</b><span>AI-Fotos bei diesem Ereignis</span><span class="small muted">${N(ai.skip)} <span>ohne KI gewählt</span> · ${N(ai.stop)} <span>abgebrochen</span> · ${N(ai.fail)} <span>Fehler</span></span></div>` : ''}
       <div class="card"><b>${N(st.prints)}${N(st.printLimit) ? ` <span style="font-size:16px">/ ${N(st.printLimit)}</span>` : ''}</b><span>Ausdrucke bei diesem Ereignis</span><span class="small muted">${N(st.printLimit) ? 'noch ' + Math.max(0, N(st.printLimit) - N(st.prints)) + ' übrig' : 'kein Limit eingestellt'}</span></div>
       <div class="card"><b style="font-size:17px">${esc(st.camera?.name || '–')}</b><span>Kamera</span><span class="small">${ok(st.camera?.ready)}</span></div>
       <div class="card"><b style="font-size:17px">${esc(st.printer?.name || '–')}</b><span>Drucker</span><span class="small">${ok(st.printer?.ok)}${N(st.printer?.code) ? ' · Windows-Statuscode ' + N(st.printer.code) : ''}</span>${[].concat(st.media || []).filter(m => m && N(m.size)).map(m => `<span class="small" style="display:block;margin-top:4px${N(m.left) <= 30 ? ';color:#d33;font-weight:600' : ''}">${(st.media || []).length > 1 ? `<span translate="no">${esc(m.printer)}</span>: ` : ''}<span>Druckerrolle</span> · <span>Noch ${N(m.left)} von ${N(m.size)} Drucken</span>${N(m.left) <= 30 ? ' · <span>Rolle fast leer</span>' : ''}</span>`).join('')}</div>
       <div class="card"><b style="font-size:17px">${esc(scr)}</b><span>Bildschirm</span><span class="small muted">${esc(st.event || 'kein Ereignis')} · gemeldet vor ${age < 120 ? age + ' s' : Math.round(age / 60) + ' min'}</span></div>
       ${ori}
     </div>
+    ${aiLines}
     ${dp?.forced ? `<p class="small" style="margin:-6px 0 12px;color:#b8860b">⚠️ ${dp.orient === 'portrait'
       ? 'Die Ausrichtung ist an dieser Fotobox fest auf Hochformat eingestellt – sie folgt nicht dem Bildschirm. Ändern an der Fotobox unter Einstellungen → Allgemein.'
       : 'Die Ausrichtung ist an dieser Fotobox fest auf Querformat eingestellt – sie folgt nicht dem Bildschirm. Ändern an der Fotobox unter Einstellungen → Allgemein.'}</p>` : ''}

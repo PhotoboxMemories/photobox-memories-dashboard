@@ -141,5 +141,5 @@
     const [pm, own] = await Promise.all([fetchAd(brand, cfg), ownAd]);
     return pm || own ? withContact(pm, own) : null;
   }
-  G.PM_AD = { normalize, has, html, addCss, path, publicUrl, ownerOf, load, withContact, button, paint, contrast };
+  G.PM_AD = { normalize, has, html, css: CSS, addCss, path, publicUrl, ownerOf, load, withContact, button, paint, contrast };
 })(typeof window !== 'undefined' ? window : globalThis);

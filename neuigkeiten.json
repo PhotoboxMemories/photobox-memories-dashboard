@@ -1,6 +1,53 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.133": {
+   "date": "2026-12-05",
+   "notes": {
+    "de": [
+     "AI-Fotos: Während das AI-Foto entsteht, gibt es jetzt die Taste „Ohne KI weiter“. Wer nicht warten möchte, bekommt sofort das normale Foto.",
+     "Die Größe des fertigen Fotos hat jetzt eine eigene Einstellung: Einstellungen → Kamera → „Größe des fertigen Fotos“ – bei jeder Kamera, auch mit Webcam. „Kompakt“ bleibt die Vorgabe.",
+     "AI-Fotos: Im Dashboard unter Geräte → Details sehen Sie jetzt, welche Stile die Gäste gewählt haben, wie oft „ohne KI“ gewählt oder abgebrochen wurde und ob ein Fehler auftrat.",
+     "Zeichenroboter: Neue Vorgabe „Schlichte Strichzeichnung“ – der Arm zeichnet die Gäste so, wie sie auf dem Foto sind. Die Karikatur mit Szene bleibt wählbar.",
+     "QR-Code ohne Internet: Die Fotoseite, die Gäste im WLAN der Fotobox öffnen, zeigt jetzt Ihr Logo und Ihre Kontaktdaten – wie die Online-Seite."
+    ],
+    "en": [
+     "AI photos: while the AI photo is being created there is now a “Continue without AI” button. Guests who don’t want to wait get the normal photo straight away.",
+     "The size of the finished photo now has its own setting: Settings → Camera → “Size of the finished photo” – for every camera, including webcams. “Compact” remains the default.",
+     "AI photos: in the dashboard under Devices → Details you can now see which styles guests chose, how often they chose “no AI” or cancelled, and whether an error occurred.",
+     "Drawing robot: new default “Simple line drawing” – the arm draws guests as they are in the photo. The caricature with scene remains available.",
+     "QR code without internet: the photo page guests open in the photo booth’s Wi-Fi now shows your logo and contact details – like the online page."
+    ],
+    "tr": [
+     "AI fotoğrafları: AI fotoğrafı oluşturulurken artık “AI olmadan devam et” düğmesi var. Beklemek istemeyenler hemen normal fotoğrafı alır.",
+     "Bitmiş fotoğrafın boyutunun artık kendi ayarı var: Ayarlar → Kamera → “Bitmiş fotoğrafın boyutu” – web kamerası dahil her kamerada. “Kompakt” varsayılan olarak kalır.",
+     "AI fotoğrafları: Panelde Cihazlar → Ayrıntılar altında artık misafirlerin hangi stilleri seçtiğini, kaç kez “AI'sız” seçildiğini veya iptal edildiğini ve bir hata olup olmadığını görürsünüz.",
+     "Çizim robotu: Yeni varsayılan “Sade çizgi çizim” – kol, misafirleri fotoğraftaki gibi çizer. Sahneli karikatür seçilebilir kalır.",
+     "İnternetsiz QR kod: Misafirlerin fotoğraf kabininin Wi-Fi ağında açtığı fotoğraf sayfası artık logonuzu ve iletişim bilgilerinizi gösterir – çevrimiçi sayfa gibi."
+    ],
+    "fr": [
+     "Photos IA : pendant la création de la photo IA, il y a maintenant le bouton « Continuer sans IA ». Ceux qui ne veulent pas attendre obtiennent tout de suite la photo normale.",
+     "La taille de la photo terminée a désormais son propre réglage : Réglages → Appareil photo → « Taille de la photo terminée » – pour tous les appareils, webcam comprise. « Compact » reste le réglage par défaut.",
+     "Photos IA : dans le tableau de bord, sous Appareils → Détails, vous voyez maintenant quels styles les invités ont choisis, combien de fois « sans IA » a été choisi ou annulé et si une erreur est survenue.",
+     "Robot dessinateur : nouveau réglage par défaut « Dessin au trait simple » – le bras dessine les invités tels qu’ils sont sur la photo. La caricature avec scène reste disponible.",
+     "QR code sans Internet : la page photo que les invités ouvrent dans le Wi-Fi du photobooth affiche désormais votre logo et vos coordonnées – comme la page en ligne."
+    ],
+    "es": [
+     "Fotos con IA: mientras se crea la foto con IA, ahora hay un botón «Continuar sin IA». Quien no quiera esperar recibe enseguida la foto normal.",
+     "El tamaño de la foto terminada tiene ahora su propio ajuste: Ajustes → Cámara → «Tamaño de la foto terminada», con cualquier cámara, también con webcam. «Compacto» sigue siendo el ajuste predeterminado.",
+     "Fotos con IA: en el panel, en Dispositivos → Detalles, ahora ve qué estilos eligieron los invitados, cuántas veces eligieron «sin IA» o cancelaron y si hubo algún error.",
+     "Robot dibujante: nuevo ajuste predeterminado «Dibujo de líneas sencillo»: el brazo dibuja a los invitados tal como aparecen en la foto. La caricatura con escena sigue disponible.",
+     "Código QR sin internet: la página de la foto que los invitados abren en el wifi del fotomatón muestra ahora su logotipo y sus datos de contacto, como la página en línea."
+    ],
+    "it": [
+     "Foto AI: mentre la foto AI viene creata, ora c’è il pulsante «Continua senza AI». Chi non vuole aspettare riceve subito la foto normale.",
+     "La dimensione della foto finita ha ora una propria impostazione: Impostazioni → Fotocamera → «Dimensione della foto finita» – con ogni fotocamera, anche con la webcam. «Compatto» resta l’impostazione predefinita.",
+     "Foto AI: nella dashboard, in Dispositivi → Dettagli, ora vede quali stili hanno scelto gli ospiti, quante volte è stato scelto «senza AI» o annullato e se si è verificato un errore.",
+     "Robot disegnatore: nuova impostazione predefinita «Disegno a tratto semplice» – il braccio disegna gli ospiti come sono nella foto. La caricatura con scena resta disponibile.",
+     "Codice QR senza internet: la pagina della foto che gli ospiti aprono nel Wi-Fi del photobooth mostra ora il vostro logo e i vostri contatti – come la pagina online."
+    ]
+   }
+  },
   "1.18.132": {
    "date": "2026-12-05",
    "notes": {
