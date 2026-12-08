@@ -202,7 +202,7 @@
       x: 'Sprache des Menüs und der Gäste, Flaggen auf dem Startbildschirm und welche Sprachen angeboten werden.',
       a: 'lang', d: 'lang' },
     { t: 'Sicherheitspin und Sperren', k: 'pin_sicherheitspin_sperren_sperre_passwort_schuetzen_code_menue_gesperrt',
-      x: 'Mit einem PIN kommen Gäste nicht ins Menü. „Sperren“ auf der Startseite sperrt die Fotobox sofort.',
+      x: 'Mit einem PIN kommen Gäste nicht ins Menü. „Sperren“ auf der Startseite sperrt die Fotobox sofort. Ohne PIN fragt „Sperren“ nach einem neuen.',
       a: 'general#sPin', d: '' },
     { t: 'Bildschirmtastatur', k: 'tastatur_bildschirmtastatur_touch_keyboard_eingeben_tippen_schreiben_osk_buchstaben',
       x: 'Beim Antippen eines Textfelds blendet die Fotobox die Windows-Tastatur ein. Kommt sie nicht, hilft der Knopf „⌨ Tastatur“ unten rechts.',

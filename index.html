@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261206-1';</script>
+<script>window.I18N_V = '20261208-1';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
@@ -30,7 +30,7 @@
 <script src="designs.js?v=20261123-1"></script>
 <script src="foto-aufgaben.js?v=20261108-1"></script>
 <script src="fernwartung.js?v=20261113-2"></script>
-<script src="event.js?v=20261206-1"></script>
+<script src="event.js?v=20261208-1"></script>
 <script src="studio.js?v=20261114-1"></script>
 <script src="vendor/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <style>
@@ -1855,7 +1855,7 @@ async function loadMyCredits() {
   const [w, jobs, led, pk] = await Promise.all([
     sb.from('ai_wallets').select('balance').eq('owner_id', me.id).maybeSingle(),
     sb.from('ai_jobs').select('event_id,cost,status,created_at').eq('owner_id', me.id).eq('status', 'succeeded').order('created_at', { ascending: false }).limit(10000),
-    sb.from('ai_ledger').select('amount,note,created_at').eq('owner_id', me.id).gt('amount', 0).order('created_at', { ascending: false }).limit(30),
+    sb.from('ai_ledger').select('amount,note,created_at').eq('owner_id', me.id).or('amount.gt.0,cents.lt.0').order('created_at', { ascending: false }).limit(30), // cents < 0: Rücknahme nach einer Erstattung (ai_refund)
     sb.functions.invoke('credits-checkout', { body: { action: 'packs' } }).catch(error => ({ error }))]);
   const bal = w.data?.balance ?? 0, ok = jobs.data || [], sum = l => l.reduce((a, j) => a + (j.cost || 0), 0), d30 = Date.now() - 30 * 864e5;
   const day = t => new Date(t).toLocaleDateString('de-DE'), tile = (n, t, sub) => `<div class="card"><b>${n}</b><span>${t}</span><span class="small muted">${sub}</span></div>`;
@@ -1867,7 +1867,7 @@ async function loadMyCredits() {
   const evName = id => (events || []).find(e => e.id === id)?.name || 'Gelöschtes Ereignis';
   $('#creditUse').innerHTML = [...by].sort((a, b) => b[1].c - a[1].c).map(([id, r]) => `<tr><td data-l="Ereignis"><b>${esc(evName(id))}</b></td><td data-l="KI-Bilder">${r.n}</td><td data-l="Credits">${r.c}</td><td data-l="Zuletzt">${day(r.last)}</td></tr>`).join('')
     || '<tr><td colspan="4" class="muted">Noch keine KI-Bilder.</td></tr>';
-  $('#creditLog').innerHTML = (led.data || []).map(x => `<tr><td data-l="Datum">${day(x.created_at)}</td><td data-l="Vorgang">${esc(x.note || 'Gutschrift')}</td><td data-l="Credits">+${x.amount}</td></tr>`).join('')
+  $('#creditLog').innerHTML = (led.data || []).map(x => `<tr><td data-l="Datum">${day(x.created_at)}</td><td data-l="Vorgang">${esc(x.note || 'Gutschrift')}</td><td data-l="Credits">${x.amount > 0 ? '+' : ''}${x.amount}</td></tr>`).join('')
     || '<tr><td colspan="3" class="muted">Noch keine Käufe oder Gutschriften.</td></tr>';
   const { data, error } = pk, packs = [].concat(data?.packs || []);
   $('#creditPacks').innerHTML = packs.map(p => `<div class="card" style="display:flex;flex-direction:column;gap:8px">

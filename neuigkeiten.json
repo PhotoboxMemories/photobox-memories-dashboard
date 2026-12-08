@@ -1,6 +1,88 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.135": {
+   "date": "2026-12-08",
+   "notes": {
+    "de": [
+     "Ruhiger Start für neue Ereignisse: Filter, Aufkleber und das Zeichnen auf dem Foto sind in einem neuen Ereignis zuerst ausgeschaltet – genau wie der Virtuelle Berater. Wer sie möchte, schaltet sie mit einem Klick ein.",
+     "Sperren mit einem Fingertipp: Ist noch kein Sicherheitspin eingetragen, fragt „Sperren“ jetzt direkt nach einem neuen PIN und sperrt die Fotobox sofort. So können Gäste nichts verstellen.",
+     "Neu installierte Fotoboxen starten im Fenster und wechseln erst mit „Event starten“ ins Vollbild. So finden Sie sich beim Einrichten leichter zurecht."
+    ],
+    "en": [
+     "A calm start for new events: filters, stickers and drawing on the photo are switched off at first in a new event – just like the virtual assistant. If you want them, switch them on with one click.",
+     "Lock with one tap: if no security PIN has been set yet, “Lock” now asks for a new PIN right away and locks the photo booth immediately. Guests can no longer change anything.",
+     "Newly installed photo booths start in a window and only switch to full screen with “Start event”. This makes setting up easier."
+    ],
+    "tr": [
+     "Yeni etkinlikler için sakin başlangıç: Filtreler, çıkartmalar ve fotoğrafa çizim yeni bir etkinlikte önce kapalıdır – sanal asistan gibi. İsteyen tek tıkla açar.",
+     "Tek dokunuşla kilitleme: Henüz güvenlik PIN'i yoksa “Kilitle” artık hemen yeni bir PIN sorar ve fotoğraf kabinini anında kilitler. Misafirler hiçbir şeyi değiştiremez.",
+     "Yeni kurulan fotoğraf kabinleri pencerede başlar ve ancak “Etkinliği başlat” ile tam ekrana geçer. Böylece kurulum daha kolay olur."
+    ],
+    "fr": [
+     "Un démarrage tranquille pour les nouveaux événements : les filtres, les autocollants et le dessin sur la photo sont d’abord désactivés dans un nouvel événement – comme l’assistant virtuel. Un clic suffit pour les activer.",
+     "Verrouiller d’un seul geste : si aucun code PIN de sécurité n’est encore défini, « Verrouiller » demande maintenant directement un nouveau code et verrouille aussitôt le photobooth. Les invités ne peuvent plus rien modifier.",
+     "Les photobooths nouvellement installés démarrent dans une fenêtre et ne passent en plein écran qu’avec « Démarrer l’événement ». L’installation est ainsi plus simple."
+    ],
+    "es": [
+     "Un comienzo tranquilo para los eventos nuevos: los filtros, las pegatinas y el dibujo sobre la foto están primero desactivados en un evento nuevo, igual que el asistente virtual. Quien los quiera, los activa con un clic.",
+     "Bloquear con un toque: si todavía no hay un PIN de seguridad, «Bloquear» pide ahora directamente un PIN nuevo y bloquea el fotomatón al instante. Los invitados ya no pueden cambiar nada.",
+     "Los fotomatones recién instalados se inician en una ventana y solo pasan a pantalla completa con «Iniciar evento». Así es más fácil configurarlos."
+    ],
+    "it": [
+     "Un avvio tranquillo per i nuovi eventi: filtri, adesivi e disegno sulla foto sono inizialmente disattivati in un nuovo evento, proprio come l’assistente virtuale. Chi li vuole li attiva con un clic.",
+     "Blocco con un tocco: se non è ancora impostato un PIN di sicurezza, «Blocca» ora chiede subito un nuovo PIN e blocca immediatamente il photo booth. Gli ospiti non possono più modificare nulla.",
+     "I photo booth appena installati si avviano in una finestra e passano a schermo intero solo con «Avvia evento». Così la configurazione è più semplice."
+    ]
+   }
+  },
+  "1.18.134": {
+   "date": "2026-12-06",
+   "notes": {
+    "de": [
+     "QR-Code bei schwachem Internet: Mit eingeschaltetem „WLAN für Gäste“ merkt die Fotobox jetzt viel schneller, wenn das Internet ausfällt oder sehr langsam ist. Sie zeigt dann die zwei QR-Codes für das WLAN der Fotobox – Ihre Gäste bekommen ihr Foto sofort, ohne zu warten.",
+     "QR-Code ohne Internet erscheint schneller: Das WLAN der Fotobox ist schon bereit, bevor der QR-Code gebraucht wird.",
+     "Das Foto der Gäste, die gerade mit dem Handy darauf warten, wird jetzt immer zuerst hochgeladen.",
+     "Der Hinweis unter den zwei QR-Codes ist größer und besser lesbar, und das Fenster bleibt länger offen.",
+     "Die Fotoseite im WLAN der Fotobox zeigt Ihr Logo jetzt auch dann, wenn die Logo-Datei sehr groß ist."
+    ],
+    "en": [
+     "QR code with weak internet: with “Wi-Fi for guests” switched on, the photo booth now notices much faster when the internet drops out or is very slow. It then shows the two QR codes for the photo booth’s own Wi-Fi – your guests get their photo straight away, without waiting.",
+     "The QR code without internet appears faster: the photo booth’s Wi-Fi is ready before the QR code is needed.",
+     "The photo of the guests who are waiting for it on their phone is now always uploaded first.",
+     "The note below the two QR codes is larger and easier to read, and the window stays open longer.",
+     "The photo page in the photo booth’s Wi-Fi now shows your logo even if the logo file is very large."
+    ],
+    "tr": [
+     "Zayıf internette QR kodu: “Misafirler için Wi-Fi” açıkken fotoğraf kabini, internet kesildiğinde veya çok yavaşladığında bunu artık çok daha hızlı fark eder. Ardından kabinin kendi Wi-Fi ağı için iki QR kodunu gösterir – misafirleriniz fotoğraflarını beklemeden hemen alır.",
+     "İnternetsiz QR kodu daha hızlı görünür: Kabinin Wi-Fi ağı, QR kodu gerekmeden önce hazırdır.",
+     "Telefonuyla fotoğrafını bekleyen misafirlerin fotoğrafı artık her zaman önce yüklenir.",
+     "İki QR kodunun altındaki açıklama daha büyük ve daha okunaklı, pencere de daha uzun açık kalır.",
+     "Kabinin Wi-Fi ağındaki fotoğraf sayfası, logo dosyası çok büyük olsa bile artık logonuzu gösterir."
+    ],
+    "fr": [
+     "QR code avec une connexion internet faible : avec « Wi-Fi pour les invités » activé, le photobooth remarque désormais beaucoup plus vite quand internet est coupé ou très lent. Il affiche alors les deux QR codes du Wi-Fi du photobooth – vos invités reçoivent leur photo tout de suite, sans attendre.",
+     "Le QR code sans internet s’affiche plus vite : le Wi-Fi du photobooth est déjà prêt avant que le QR code soit nécessaire.",
+     "La photo des invités qui l’attendent sur leur téléphone est désormais toujours envoyée en premier.",
+     "L’indication sous les deux QR codes est plus grande et plus lisible, et la fenêtre reste ouverte plus longtemps.",
+     "La page photo dans le Wi-Fi du photobooth affiche désormais votre logo même si le fichier est très volumineux."
+    ],
+    "es": [
+     "Código QR con internet débil: con «Wi-Fi para invitados» activado, el fotomatón detecta ahora mucho más rápido cuándo se cae internet o va muy lento. Entonces muestra los dos códigos QR de la Wi-Fi propia del fotomatón: sus invitados reciben su foto al instante, sin esperar.",
+     "El código QR sin internet aparece más rápido: la Wi-Fi del fotomatón ya está lista antes de que se necesite el código QR.",
+     "La foto de los invitados que la están esperando en el móvil ahora siempre se sube primero.",
+     "La indicación debajo de los dos códigos QR es más grande y se lee mejor, y la ventana permanece abierta más tiempo.",
+     "La página de la foto en la Wi-Fi del fotomatón ahora muestra su logotipo aunque el archivo sea muy grande."
+    ],
+    "it": [
+     "Codice QR con internet debole: con «Wi-Fi per gli ospiti» attivato, il photobooth si accorge ora molto più in fretta quando internet cade o è molto lento. Mostra allora i due codici QR del Wi-Fi del photobooth: i vostri ospiti ricevono subito la foto, senza aspettare.",
+     "Il codice QR senza internet compare più velocemente: il Wi-Fi del photobooth è già pronto prima che serva il codice QR.",
+     "La foto degli ospiti che la stanno aspettando sul telefono ora viene sempre caricata per prima.",
+     "L’indicazione sotto i due codici QR è più grande e più leggibile, e la finestra resta aperta più a lungo.",
+     "La pagina della foto nel Wi-Fi del photobooth ora mostra il vostro logo anche se il file è molto grande."
+    ]
+   }
+  },
   "1.18.133": {
    "date": "2026-12-05",
    "notes": {

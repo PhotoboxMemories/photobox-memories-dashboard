@@ -780,7 +780,7 @@
     });
     $(root, '.navshade').addEventListener('click', () => root.classList.remove('navopen'));
     // Hilfe-Suche (hilfe.js, dieselbe wie in der Fotobox): Stichwort eintippen → wie man es einstellt, „Hingehen“ öffnet die Seite
-    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261126-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261208-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const closeEditor = () => close(); // Editor schließen (für Themen auf den Hauptseiten, z. B. „Meine Lizenzen“)
     async function openHelp() {
       try { await helpLib(); } catch { return ctx.toast('Die Hilfe konnte nicht geladen werden.'); }
@@ -2632,7 +2632,7 @@
   // Countdown und Aufnahme-Arten NICHT (Betreiber 21.11.2026: „neues Ereignis nur Aufnahme-Art Foto an und Countdown immer 5 Sekunden,
   // Kunden sollen später selber ändern können“) – die setzt der Dialog für jedes neue Ereignis (NEW_EVENT)
   const FLOW_KEYS = ['countdownNext', 'between', 'autoReturn', 'sound', 'mirror', 'mirrorPhoto', 'cropLive', 'faces', 'liveView', 'gifFrames', 'gifDelay',
-    'gifReverse', 'boomerangLen', 'videoSecs', 'videoAudio', 'gifFromPhotos', 'guestLayouts', 'filtersOn', 'filters', 'stickers', 'share', 'autoPrint', 'printButton', 'askCopies',
+    'gifReverse', 'boomerangLen', 'videoSecs', 'videoAudio', 'gifFromPhotos', 'guestLayouts', 'filters', 'share', 'autoPrint', 'printButton', 'askCopies',
     'maxCopies', 'printLimit', 'showPrintsLeft', 'copies'];
   const FLOW_X = { share: ['originals', 'deleteBtn', 'cloud', 'uploadOriginals', 'origUp'], gallery: ['link', 'guests', 'downloadAll'], lang: ['guest', 'pick', 'list'],
     video: ['quality', 'saveOriginal'], gif: ['size', 'reverse', 'delay'] };
@@ -2687,6 +2687,10 @@
       const set = base ? withSecret(deepMerge(base, structuredClone(t[5]))) : structuredClone(t[5]); m.remove();
       if (!def) { if (set.countdown == null) set.countdown = NEW_EVENT.countdown; if (!set.modes) set.modes = structuredClone(NEW_EVENT.modes); } // ohne Standard-Voreinstellung: 5 s, nur Foto
       if (!set.modes) set.modes = structuredClone(NEW_EVENT.modes); // neues Ereignis: nur „Foto“ an, alles andere schaltet der Betreiber selbst ein
+      // Filter, Aufkleber/Zeichnen und Virtueller Berater sind in jedem neuen Ereignis erst einmal aus (Betreiber 08.12.2026: „von Anfang an aus,
+      // wer möchte, soll selber einschalten“) – auch nicht vom letzten Ereignis geerbt (FLOW_KEYS). Eigene Werte der Ereignis-Art (GLAM: Filter,
+      // MIRROR: Berater) und einer Standard-Voreinstellung bleiben.
+      for (const k of ['filtersOn', 'stickers', 'voice']) if (set[k] === undefined) set[k] = false;
       if (def?.logo_url) { if (t[1] === 'cari') { set.x.caricature.secret = Caricature.newSecret(); return onPick(set, def.logo_url, null, 'Live-Karikatur', 'cari'); }
         return onPick(set, def.logo_url, null, t[3], t[1] === 'robot' ? 'robot' : undefined); }
       if (t[1] === 'cari') { set.x.caricature.secret = Caricature.newSecret(); return onPick(set, null, null, 'Live-Karikatur', 'cari'); } // gleich auf der Karikatur-Seite öffnen
