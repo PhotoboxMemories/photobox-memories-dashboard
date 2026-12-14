@@ -1,6 +1,35 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.136": {
+   "date": "2026-12-14",
+   "notes": {
+    "de": [
+     "Fotostreifen sitzen mittig: Werden zwei Streifen auf ein Blatt gedruckt und vom Drucker geschnitten, ist der Rand links und rechts jetzt gleich breit. Das gilt auch für Ihre vorhandenen Vorlagen.",
+     "Testdruck wie beim Ereignis: Ein Fotostreifen aus dem Layout-Editor wird beim Testdruck jetzt genauso geschnitten wie später bei den Gästen."
+    ],
+    "en": [
+     "Photo strips are centered: when two strips are printed on one sheet and cut by the printer, the margins on the left and right are now equally wide. This also applies to your existing templates.",
+     "Test prints just like at the event: a photo strip from the layout editor is now cut in the test print exactly as it will be for your guests."
+    ],
+    "tr": [
+     "Fotoğraf şeritleri ortalı: İki şerit tek sayfaya basılıp yazıcı tarafından kesildiğinde sol ve sağ kenar boşluğu artık eşit genişlikte. Bu, mevcut şablonlarınız için de geçerlidir.",
+     "Etkinlikteki gibi test baskısı: Düzen editöründeki bir fotoğraf şeridi, test baskısında artık misafirlerde olduğu gibi kesilir."
+    ],
+    "fr": [
+     "Des bandes photo bien centrées : lorsque deux bandes sont imprimées sur une feuille et coupées par l’imprimante, les marges gauche et droite sont maintenant de même largeur. Cela vaut aussi pour vos modèles existants.",
+     "Un test d’impression comme pendant l’événement : une bande photo de l’éditeur de mise en page est maintenant coupée lors du test exactement comme pour vos invités."
+    ],
+    "es": [
+     "Tiras de fotos centradas: cuando se imprimen dos tiras en una hoja y la impresora las corta, los márgenes izquierdo y derecho ahora tienen el mismo ancho. Esto también se aplica a sus plantillas existentes.",
+     "Impresión de prueba como en el evento: una tira de fotos del editor de diseños ahora se corta en la prueba igual que para sus invitados."
+    ],
+    "it": [
+     "Strisce di foto centrate: quando due strisce vengono stampate su un foglio e tagliate dalla stampante, i margini sinistro e destro ora hanno la stessa larghezza. Vale anche per i modelli già esistenti.",
+     "Stampa di prova come all’evento: una striscia di foto dell’editor di layout ora viene tagliata nella prova proprio come per i vostri ospiti."
+    ]
+   }
+  },
   "1.18.135": {
    "date": "2026-12-08",
    "notes": {

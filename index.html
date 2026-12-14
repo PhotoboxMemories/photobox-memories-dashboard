@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261208-1';</script>
+<script>window.I18N_V = '20261214-1';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
@@ -579,7 +579,7 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
 
 <script>
 // Notfall-Kopie: antwortet der Foto-Speicher (Hetzner) nicht, Vorschaubilder von der Ersatzadresse laden
-document.addEventListener('error', e => { const el = e.target; if (!/^(IMG|VIDEO)$/.test(el?.tagName)) return; if (window.FOTOBOX_PHOTOS?.retry?.(el)) return; if (el.dataset.alt) return; const a = window.FOTOBOX_PHOTOS?.altSrc?.(el.currentSrc || el.src); if (a) { el.dataset.alt = '1'; el.src = a; } }, true);
+document.addEventListener('error', e => { const el = e.target; if (!/^(IMG|VIDEO)$/.test(el?.tagName)) return; if (window.FOTOBOX_PHOTOS?.retry?.(el)) return; if (coverGone(el)) return; if (el.dataset.alt) return; const a = window.FOTOBOX_PHOTOS?.altSrc?.(el.currentSrc || el.src); if (a) { el.dataset.alt = '1'; el.src = a; } }, true);
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -928,23 +928,41 @@ $('#helpDlg').onclick = e => { if (e.target.id === 'helpDlg') helpClose(); };
 async function loadEvents() {
   let q = sb.from('events').select('*').order('event_date', { ascending: false, nullsFirst: true });
   if (profile.is_admin) q = q.eq('owner_id', me.id); // Admin sieht hier nur die eigenen Events
+  const covers = loadPhotoCovers(); // gleichzeitig mit den Ereignissen
   const { data, error } = await q;
   if (error) return toast('Fehler: ' + error.message);
+  // Erst zeichnen, wenn die Fotos bekannt sind: Sonst wird für jedes Ereignis zuerst sein Layout gemalt (lädt alle Layout-Bilder in
+  // Druckgröße) und gleich danach durch das Foto ersetzt. Antwortet die Foto-Abfrage nicht, geht es nach 2 s ohne sie weiter.
+  const ready = await Promise.race([covers.then(() => true), new Promise(r => setTimeout(r, 2000, false))]);
   events = data; renderEvents();
-  loadPhotoCovers();
+  if (!ready) covers.then(() => renderEvents());
 }
-// Die Kachel zeigt das neueste Foto des Ereignisses, sobald es Fotos in der Online-Galerie gibt
+// Die Kachel zeigt das erste Foto des Ereignisses (Betreiber 14.12.2026: „zeige das erste Bild vom Ereignis“). Eine Abfrage liefert es für
+// alle Ereignisse auf einmal – vorher wurden die 800 neuesten Fotos geholt, ein großes Ereignis verdrängte darin alle anderen.
+// Ausgeblendete Fotos (Papierkorb der Kunden-Galerie) und Videos zählen nicht. Bei einem Fehler bleiben die bisherigen Bilder.
 let photoCovers = {};
 async function loadPhotoCovers() {
   if (DEMO) return;
   try {
-    if (!events.length) return;
-    const { data, error } = await sb.from('photos').select('event_id,thumb,path,kind').in('event_id', events.map(e => e.id)).order('created_at', { ascending: false }).limit(800);
+    const P = { referencedTable: 'photos' };
+    let q = sb.from('events').select('id,photos(thumb,path)').is('photos.hidden_at', null).or('kind.is.null,kind.neq.video', P).order('created_at', { ...P, ascending: true }).limit(1, P);
+    if (profile.is_admin) q = q.eq('owner_id', me.id); // wie loadEvents
+    const { data, error } = await q;
     if (error || !data) return;
     const next = {};
-    for (const x of data) if (!next[x.event_id] && x.kind !== 'video') next[x.event_id] = window.FOTOBOX_PHOTOS ? FOTOBOX_PHOTOS.url(x.thumb || x.path) : sb.storage.from('photos').getPublicUrl(x.thumb || x.path).data.publicUrl;
-    photoCovers = next; if (Object.keys(next).length) renderEvents();
+    for (const e of data) { const x = e.photos?.[0], f = x && (x.thumb || x.path); if (f) next[e.id] = window.FOTOBOX_PHOTOS ? FOTOBOX_PHOTOS.url(f) : sb.storage.from('photos').getPublicUrl(f).data.publicUrl; }
+    photoCovers = next;
   } catch {}
+}
+// Ereignisse ohne Foto zeigen ihr Layout – gezeichnet erst, wenn die Kachel ins Bild kommt (je Kachel mehrere große Bilder)
+const coverSeen = new IntersectionObserver(L => { for (const x of L) if (x.isIntersecting) {
+  coverSeen.unobserve(x.target); const e = events.find(v => v.id === x.target.closest('.evc')?.dataset.id); if (e) x.target.src = eventCover(e); } }, { rootMargin: '300px' });
+// Foto nicht mehr da (Lösch-Frist abgelaufen, von Hand gelöscht) – gerufen, wenn alle neuen Ladeversuche (FOTOBOX_PHOTOS.retry) aufgegeben
+// sind: statt einer leeren Kachel das Layout. true = war eine Ereignis-Kachel
+function coverGone(img) {
+  const id = img.closest('.evc')?.dataset.id; if (!id || !photoCovers[id]) return false;
+  delete photoCovers[id]; img.closest('.cv').classList.remove('photo'); const e = events.find(v => v.id === id); if (e) img.src = eventCover(e);
+  return true;
 }
 // Vorschaubild eines Events: erstes Layout (oder Standard-Vorlage)
 const coverCache = {}, coverLoaded = new Set();
@@ -958,7 +976,7 @@ function eventCover(e) {
   const k = 320 / Math.max(big.width, big.height), c = document.createElement('canvas');
   c.width = Math.round(big.width * k); c.height = Math.round(big.height * k); c.getContext('2d').drawImage(big, 0, 0, c.width, c.height);
   // Nur einmal pro Stand neu zeichnen – sonst ruft sich die Vorschau endlos selbst auf, sobald die Bilder geladen sind.
-  if (L && !coverLoaded.has(key)) FBR.preloadLayout(L).then(() => { coverLoaded.add(key); delete coverCache[key]; const img = document.querySelector(`.evc[data-id="${e.id}"] img`); if (img) img.src = eventCover(e); });
+  if (L && !coverLoaded.has(key)) FBR.preloadLayout(L).then(() => { coverLoaded.add(key); delete coverCache[key]; const img = document.querySelector(`.evc[data-id="${e.id}"] img`); if (img && !photoCovers[e.id]) img.src = eventCover(e); });
   return coverCache[key] = c.toDataURL('image/jpeg', .8);
 }
 // Suche nach Name oder Datum: „3.11.2026“, „03.11.26“, „3.11.“, „11.2026“, „2026“, „2026-11-03“ – auch zusammen („hochzeit 3.11.“)
@@ -1002,9 +1020,10 @@ function renderEvents() {
   const locPass = e => !evLocSel || evLocSel === '__group' ? true : evLocSel === '__none' ? !locOf(e) : locKey(locOf(e)) === locKey(evLocSel);
   const localDay = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10), today = localDay(Date.now()); // Kalendertag vor Ort, nicht UTC
   const list = events.filter(e => evMatch(e, q) && locPass(e));
+  const lay = e => { const c = coverCache[e.id + (e.updated_at || '')]; return c ? `<img src="${c}" alt="">` : '<img data-lay alt="">'; }; // schon gezeichnet (Suche, Abgleich): gleich zeigen
   const card = e => {
     const n = devices.filter(d => d.event_id === e.id).length;
-    return `<div class="evc" data-id="${e.id}"><button class="evdel" data-del="${e.id}" title="Ereignis löschen" aria-label="Ereignis löschen">${ICON('trash', 16)}</button><div class="cv ${photoCovers[e.id] ? 'photo' : ''}"><img src="${photoCovers[e.id] || eventCover(e)}" alt=""></div>
+    return `<div class="evc" data-id="${e.id}"><button class="evdel" data-del="${e.id}" title="Ereignis löschen" aria-label="Ereignis löschen">${ICON('trash', 16)}</button><div class="cv ${photoCovers[e.id] ? 'photo' : ''}">${photoCovers[e.id] ? `<img loading="lazy" src="${esc(photoCovers[e.id])}" alt="">` : lay(e)}</div>
       <b>${esc(e.name)}</b><small>${fmtDate(e.event_date)}${n ? ` · 📸 ${n}` : ''}${locOn() && locOf(e) ? ` · 📍 <span translate="no">${esc(locOf(e))}</span>` : ''}</small></div>`;
   };
   // Ein Ereignis, dem eine Fotobox zugewiesen ist, läuft noch – auch wenn sein Datum vorbei ist (mehrere Tage, Betreiber 04.11.2026)
@@ -1024,6 +1043,7 @@ function renderEvents() {
     + (evLocSel === '__group' ? byLoc() : (next.length ? head('Als Nächstes') + next.map(card).join('') : '') + (later.length ? head('In Zukunft') + later.map(card).join('') : '') + (none.length ? head('Ohne Datum') + none.map(card).join('') : '')
     + (stale.length ? head('Datum vorbei, Fotobox noch zugewiesen') + stale.map(card).join('') : ''));
   $('#eventDone').innerHTML = done.map(card).join('') || `<div class="small muted">${q || (evLocSel && evLocSel !== '__group') ? 'Kein Ereignis gefunden.' : 'Noch keine abgeschlossenen Ereignisse.'}</div>`;
+  coverSeen.disconnect(); $$('.evc img[data-lay]').forEach(i => coverSeen.observe(i));
   $$('.evc[data-id]').forEach(c => c.onclick = async ev => {
     const e = events.find(x => x.id === c.dataset.id);
     if (ev.target.closest('[data-del]')) { ev.stopPropagation(); if (await deleteEventFull(e)) loadEvents(); return; } // Mülleimer an der Kachel
