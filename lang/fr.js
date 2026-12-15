@@ -993,6 +993,7 @@ I18N.add('fr', {
 "Das Video ist zu groß. Bitte höchstens 30 Sekunden aufnehmen.": "La vidéo est trop lourde. Enregistre 30 secondes maximum.",
 "Das Video läuft als Startbildschirm und wird wiederholt. Ein Tipp auf das Video startet direkt die Aufnahme.": "La vidéo sert d'écran d'accueil et tourne en boucle. Toucher la vidéo lance directement la prise de vue.",
 "Das weitere Handy ist eingerichtet.": "Le téléphone supplémentaire est configuré.",
+"Das Wichtigste": "L’essentiel",
 "Das WLAN-Passwort braucht mindestens 8 Zeichen, ohne Umlaute.": "Le mot de passe Wi-Fi doit compter au moins 8 caractères, sans accents.",
 "Dashboard": "Tableau de bord",
 "Dashboard ist in dieser Version nicht eingerichtet (config.js).": "Le tableau de bord n'est pas configuré dans cette version (config.js).",

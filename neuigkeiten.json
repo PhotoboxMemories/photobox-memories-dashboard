@@ -1,6 +1,64 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.138": {
+   "date": "2026-12-15",
+   "notes": {
+    "de": [
+     "Design installieren direkt im Editor: Auch wenn schon eine Vorlage angelegt ist, finden Sie den Knopf „Design installieren“ jetzt oben in der Leiste des Fotolayout-Editors, gleich neben „Vorlage hinzufügen“."
+    ],
+    "en": [
+     "Install designs right in the editor: even once a template exists, the “Install design” button is now in the top bar of the photo layout editor, right next to “Add template”."
+    ],
+    "tr": [
+     "Tasarımı doğrudan düzenleyicide yükleyin: Bir şablon zaten oluşturulmuş olsa bile, “Tasarım yükle” düğmesi artık fotoğraf düzeni düzenleyicisinin üst çubuğunda, “Şablon ekle” düğmesinin hemen yanında."
+    ],
+    "fr": [
+     "Installer un design directement dans l’éditeur : même si un modèle existe déjà, le bouton « Installer un design » se trouve maintenant dans la barre supérieure de l’éditeur de mise en page, juste à côté de « Ajouter un modèle »."
+    ],
+    "es": [
+     "Instalar diseños directamente en el editor: aunque ya exista una plantilla, el botón «Instalar diseño» está ahora en la barra superior del editor de diseño de fotos, junto a «Añadir plantilla»."
+    ],
+    "it": [
+     "Installare un design direttamente nell’editor: anche se esiste già un modello, il pulsante «Installa design» si trova ora nella barra in alto dell’editor del layout foto, accanto a «Aggiungi modello»."
+    ]
+   }
+  },
+  "1.18.137": {
+   "date": "2026-12-14",
+   "notes": {
+    "de": [
+     "Deutlich flüssiger auf schwächeren PCs: Das Livebild im Countdown ruckelt weniger, und Tasten reagieren schneller.",
+     "Schneller zum nächsten Foto: Mit Hintergrund-Entfernung geht es nach jedem Foto zügiger weiter, und auch der erste Gast startet ohne Verzögerung.",
+     "Das Wichtigste zuerst: Bildschirm-Editor, Fotolayout, Drucker und Kamera stehen jetzt als Liste ganz am Anfang der Startseite."
+    ],
+    "en": [
+     "Much smoother on less powerful PCs: the live view during the countdown stutters less, and buttons respond faster.",
+     "Faster to the next photo: with background removal, things move on more quickly after each photo, and the first guest also starts without delay.",
+     "The essentials first: screen editor, photo layout, printer and camera are now in a list right at the top of the home page."
+    ],
+    "tr": [
+     "Daha zayıf bilgisayarlarda çok daha akıcı: Geri sayımdaki canlı görüntü daha az takılır ve düğmeler daha hızlı tepki verir.",
+     "Sonraki fotoğrafa daha hızlı: Arka plan kaldırma açıkken her fotoğraftan sonra daha çabuk devam edilir ve ilk misafir de beklemeden başlar.",
+     "En önemliler önce: Ekran düzenleyici, fotoğraf düzeni, yazıcı ve kamera artık ana sayfanın en başında bir listede."
+    ],
+    "fr": [
+     "Nettement plus fluide sur les PC moins puissants : l’aperçu en direct pendant le compte à rebours saccade moins et les boutons réagissent plus vite.",
+     "Plus vite à la photo suivante : avec la suppression de l’arrière-plan, tout s’enchaîne plus rapidement après chaque photo, et le premier invité démarre lui aussi sans attendre.",
+     "L’essentiel d’abord : éditeur d’écran, mise en page photo, imprimante et appareil photo figurent maintenant dans une liste tout au début de la page d’accueil."
+    ],
+    "es": [
+     "Mucho más fluido en PC menos potentes: la imagen en directo durante la cuenta atrás se entrecorta menos y los botones responden más rápido.",
+     "Más rápido a la siguiente foto: con la eliminación del fondo, todo continúa antes después de cada foto, y el primer invitado también empieza sin retraso.",
+     "Lo más importante primero: editor de pantalla, diseño de foto, impresora y cámara aparecen ahora en una lista al principio de la página de inicio."
+    ],
+    "it": [
+     "Molto più fluido sui PC meno potenti: l’immagine dal vivo durante il conto alla rovescia scatta meno e i pulsanti rispondono più velocemente.",
+     "Più veloci alla foto successiva: con la rimozione dello sfondo si prosegue prima dopo ogni foto, e anche il primo ospite inizia senza ritardi.",
+     "Le cose principali per prime: editor schermo, layout foto, stampante e fotocamera sono ora in un elenco all’inizio della pagina iniziale."
+    ]
+   }
+  },
   "1.18.136": {
    "date": "2026-12-14",
    "notes": {

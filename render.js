@@ -870,21 +870,28 @@
   }
   // Layout zeichnen. o: { photos, values, filter, placeholders (Editor-Vorschau) }
   let onImg = null; // o.redraw der laufenden Zeichnung: wird aufgerufen, sobald ein noch fehlendes Symbol geladen ist
+  // Sind alle Bilder des Layouts geladen? (Die Fotobox merkt sich die fertige Vorlage erst dann fürs Livebild.)
+  const layoutReady = L => L.elements.every(e => { if (e.type !== 'image' || e.hidden) return true; const i = imgCache.get(e.src); return !!(i && i.complete && i.naturalWidth); });
+  // o.from/o.to: nur die Elemente von … bis (Nummer in L.elements) zeichnen; o.over: auf die vorhandene Leinwand, ohne Hintergrund und
+  // ohne die Größe zu ändern; o.clear: durchsichtiger statt farbiger Hintergrund; o.flat: Fotofelder ohne Schatten (er ist schon da);
+  // o.bare: von diesem Fotofeld (Nummer in L.elements) nur den Schatten.
+  // Damit zeichnet das Livebild der Fotobox je Kamerabild nur noch das eine Fotofeld statt der ganzen Vorlage.
   function renderLayout(L, o = {}, into) {
     onImg = o.redraw || null;
     const c = into || document.createElement('canvas');
     const sc = o.scale || 1, cw = Math.round(L.w * sc), ch = Math.round(L.h * sc); SHS = sc;
-    if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
-    const x = hq(c.getContext('2d'));
+    if (!o.over && (c.width !== cw || c.height !== ch)) { c.width = cw; c.height = ch; }
+    const x = hq(c.getContext('2d')), from = o.from || 0, to = o.to == null ? Infinity : o.to;
     x.setTransform(sc, 0, 0, sc, 0, 0);
-    if (L.screen) drawScreenBg(x, L, o); else { x.fillStyle = L.bg || '#ffffff'; x.fillRect(0, 0, L.w, L.h); }
+    if (o.over) { /* steht schon */ } else if (o.clear) x.clearRect(0, 0, L.w, L.h);
+    else if (L.screen) drawScreenBg(x, L, o); else { x.fillStyle = L.bg || '#ffffff'; x.fillRect(0, 0, L.w, L.h); }
     const photos = o.photos || [];
     const slots = L.elements.filter(e => e.type === 'photo').map(e => [e.x, e.y, e.w, e.h]);
     const texts = L.elements.filter(e => e.type === 'text');
     const band = texts.length ? (() => { const x0 = Math.min(...texts.map(t => t.x)), y0 = Math.min(...texts.map(t => t.y));
       const x1 = Math.max(...texts.map(t => t.x + t.w)), y1 = Math.max(...texts.map(t => t.y + t.h)); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; })() : null;
-    for (const e of L.elements) {
-      if (e.hidden) continue;
+    for (const [ei, e] of L.elements.entries()) {
+      if (e.hidden || ei < from || ei > to) continue;
       if (e.type === 'deco') {
         const t = byId(e.tpl), fn = e.layer === 'over' ? t.over : t.under;
         if (fn) { x.save(); fn(x, { x: 0, y: 0, w: L.w, h: L.h }, Math.min(L.w, L.h) / 1200, band, slots); x.restore(); }
@@ -895,7 +902,8 @@
       x.globalAlpha = e.opacity != null ? e.opacity : 1;
       if (e.type === 'photo') {
         const rad = e.radius || 0;
-        if (e.shadow) { x.save(); setShadow(x, e, w, h); x.fillStyle = '#fff'; rr(x, -w / 2, -h / 2, w, h, rad); x.fill(); x.restore(); }
+        if (e.shadow && !o.flat) { x.save(); setShadow(x, e, w, h); x.fillStyle = '#fff'; rr(x, -w / 2, -h / 2, w, h, rad); x.fill(); x.restore(); }
+        if (o.bare === ei) { x.restore(); continue; }
         x.save(); rr(x, -w / 2, -h / 2, w, h, rad); x.clip();
         // Feld mit „Hintergrund behalten“ (nobg): die Fassung ohne Hintergrund-Entfernung, wenn es eine eigene gibt (o.photosPlain)
         const pi = photos.length ? ((e.n || 1) - 1) % photos.length : 0, img = photos.length ? (e.nobg && o.photosPlain && o.photosPlain[pi]) || photos[pi] : null;
@@ -966,6 +974,6 @@
   }
 
   G.FBR = { FONTS, FONT_NAMES, LAYOUTS, TEMPLATES, templateById: byId, render, drawBand, drawCover, placeholder, setResolver,
-    FORMATS, SIZE_LIST, formatKey, layoutOrient, pickForOrient, sheetOf, PRESETS, presetSlots, createLayout, photoCount, renderLayout, renderSheet, loadImg, preloadLayout, fillText, uid,
+    FORMATS, SIZE_LIST, formatKey, layoutOrient, pickForOrient, sheetOf, PRESETS, presetSlots, createLayout, photoCount, renderLayout, layoutReady, renderSheet, loadImg, preloadLayout, fillText, uid,
     SCREEN_SIZES, SCREEN_THEMES, createScreen, adaptScreen, applyTheme, screenSys, screenStrip, createShare, shareSys, snapMove, SHARE_BTNS };
 })(window);

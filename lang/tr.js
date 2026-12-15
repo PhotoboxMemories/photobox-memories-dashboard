@@ -993,6 +993,7 @@ I18N.add('tr', {
 "Das Video ist zu groß. Bitte höchstens 30 Sekunden aufnehmen.": "Video çok büyük. Lütfen en fazla 30 saniye kaydet.",
 "Das Video läuft als Startbildschirm und wird wiederholt. Ein Tipp auf das Video startet direkt die Aufnahme.": "Video başlangıç ekranı olarak döngüde oynar. Videoya dokunmak çekimi hemen başlatır.",
 "Das weitere Handy ist eingerichtet.": "Ek telefon kuruldu.",
+"Das Wichtigste": "En önemliler",
 "Das WLAN-Passwort braucht mindestens 8 Zeichen, ohne Umlaute.": "Wi-Fi şifresi en az 8 karakter olmalı, özel harf içermemeli.",
 "Dashboard": "Panel",
 "Dashboard ist in dieser Version nicht eingerichtet (config.js).": "Bu sürümde panel kurulu değil (config.js).",

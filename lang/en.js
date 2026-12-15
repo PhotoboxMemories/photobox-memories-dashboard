@@ -993,6 +993,7 @@ I18N.add('en', {
 "Das Video ist zu groß. Bitte höchstens 30 Sekunden aufnehmen.": "The video is too large. Please record no more than 30 seconds.",
 "Das Video läuft als Startbildschirm und wird wiederholt. Ein Tipp auf das Video startet direkt die Aufnahme.": "The video plays as the start screen and loops. Tapping the video starts the capture straight away.",
 "Das weitere Handy ist eingerichtet.": "The additional phone is set up.",
+"Das Wichtigste": "The essentials",
 "Das WLAN-Passwort braucht mindestens 8 Zeichen, ohne Umlaute.": "The Wi-Fi password needs at least 8 characters, no special letters.",
 "Dashboard": "Dashboard",
 "Dashboard ist in dieser Version nicht eingerichtet (config.js).": "Dashboard isn't set up in this version (config.js).",

@@ -491,7 +491,7 @@
       const sel = `<select data-lib="sel" title="Fotolayout wählen">${lib.list().map(l => `<option value="${esc(l.id)}" ${l.id === L.id ? 'selected' : ''}>${esc(l.name || 'Layout')}</option>`).join('')}</select>`;
       const B = (k, ic, n, a) => inline ? `<button class="lb2" ${a ? `data-a="${k}"` : `data-lib="${k}"`} title="${n}">${ICON(ic, 20)}<span>${n}</span></button>`
         : `<button class="tb" ${a ? `data-a="${k}"` : `data-lib="${k}"`} title="${n}">${ICON(ic, 15)}<span class="lb">${n}</span></button>`;
-      const btns = B('new', 'plus', 'Vorlage hinzufügen') + B('saveas', 'copy', 'Speichern unter') + B('import', 'upload', 'Importieren') + B('export', 'download', 'Exportieren');
+      const btns = B('new', 'plus', 'Vorlage hinzufügen') + (lib.design ? B('design', 'sparkles', 'Design installieren') : '') + B('saveas', 'copy', 'Speichern unter') + B('import', 'upload', 'Importieren') + B('export', 'download', 'Exportieren');
       const tail = B('print', 'printer', 'Testdruck') + B('del', 'trash', 'Vorlage löschen');
       if (inline && bar) { bar.innerHTML = sel + btns + B('undo', 'undo', 'Rückgängig', 1) + B('redo', 'redo', 'Wiederholen', 1) + tail + '<span class="st" data-a="status"></span>'; updUndo(); }
       else { const n = q('[data-a=lib]'); if (n) n.innerHTML = sel + btns + tail; }
@@ -518,7 +518,7 @@
     }
     async function libAct(k) {
       if (!lib) return;
-      if (k === 'new') { const l = await lib.pick(); if (!l) return; await flush(); await lib.add(l); load(l); return; }
+      if (k === 'new' || k === 'design') { const l = await (k === 'new' ? lib.pick() : lib.design()); if (!l) return; await flush(); await lib.add(l); load(l); return; } // design: Betreiber 15.12.2026 – „Design installieren“ fehlte, sobald es eine Vorlage gibt
       if (k === 'saveas') {
         const name = await ask('Name der neuen Vorlage', (L.name || 'Layout') + ' (Kopie)'); if (name == null) return;
         await flush(); const c = out(); c.id = FBR.uid(); c.name = name.trim() || c.name; await lib.add(c); load(c); return;

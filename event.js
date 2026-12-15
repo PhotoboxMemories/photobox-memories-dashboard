@@ -2487,12 +2487,14 @@
 
     // ---------- Layouts ----------
     // Fotolayouts im Editor verwalten: Auswahl, Vorlage hinzufügen, Speichern unter, Import/Export, Testdruck, Löschen
-    let layRest = null; // weitere Formate eines Designs aus „Vorlage hinzufügen“, kommen mit add hinter das gewählte
+    let layRest = null, layZip = false; // weitere Formate eines Designs aus „Vorlage hinzufügen“/„Design installieren“, kommen mit add hinter das gewählte; layZip: aus einer ZIP-Datei
     const layLib = {
       list: () => S.layouts.map(l => ({ id: l.id, name: l.name })),
       get: id => { const l = S.layouts.find(x => x.id === id); return l ? structuredClone(l) : null; },
-      add: async l => { const more = layRest || []; layRest = null; S.layouts.push(l, ...more); if (more.length) S.guestLayouts = true; sub.laySel = l.id; save(); },
-      pick: () => { layRest = null; return new Promise(res => pickTemplate(vals(), (L, all) => { layRest = all?.length > 1 ? all.slice(1) : null; res(L); }, tplOpts())); }, // mehrere Formate: Gäste wählen
+      add: async l => { const more = layRest || [], zip = layZip; layRest = null; layZip = false; S.layouts.push(l, ...more); if (more.length && !zip) S.guestLayouts = true; sub.laySel = l.id; save(); },
+      pick: () => { layRest = null; layZip = false; return new Promise(res => pickTemplate(vals(), (L, all) => { layRest = all?.length > 1 ? all.slice(1) : null; res(L); }, tplOpts())); }, // mehrere Formate: Gäste wählen
+      design: () => { layRest = null; layZip = false; return new Promise(res => G.DesignKatalog.open({ upload: ctx.uploadFile, canUse: pro(), lockedText: 'Designs installieren gibt es ab dem Tarif Pro.',
+        onInstall: (Ls, o) => { layRest = Ls.length > 1 ? Ls.slice(1) : null; layZip = !!o?.zip; res(Ls[0]); } })); }, // wie „Design installieren“ über der Liste
       remove: async id => {
         if (!await (G.pmConfirm || (async t => confirm(t)))('Dieses Fotolayout löschen?', 'Löschen')) return false;
         S.layouts = S.layouts.filter(l => l.id !== id); if (sub.laySel === id) sub.laySel = S.layouts[0]?.id; save(); return true;
