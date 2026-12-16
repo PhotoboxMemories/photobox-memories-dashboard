@@ -1,6 +1,41 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.140": {
+   "date": "2026-12-16",
+   "notes": {
+    "de": [
+     "„Teilen“ jetzt auch unter „Das Wichtigste“: Die Einstellungen für QR-Code, E-Mail und Online-Galerie erreichen Sie direkt von der Startseite.",
+     "Originalfotos ohne Rahmen: Gespeichert und hochgeladen werden jetzt die Fotos, wie die Kamera sie aufgenommen hat – ohne Rahmen bzw. Logo-Overlay und ohne getauschten Hintergrund.",
+     "Vergleich mit und ohne KI: Auf der Seite, die Gäste per QR-Code öffnen, können sie zwischen ihrem AI-Foto und dem normalen Foto wechseln und beide speichern. Ein- und ausschalten unter AI-Fotos → An der Fotobox."
+    ],
+    "en": [
+     "“Share” is now also under “The essentials”: you can reach the settings for QR code, email and online gallery directly from the home page.",
+     "Original photos without a frame: the photos are now saved and uploaded exactly as the camera took them – without the frame or logo overlay and without a replaced background.",
+     "Compare with and without AI: on the page guests open via QR code, they can switch between their AI photo and the normal photo and save both. Turn it on or off under AI photos → At the photo booth."
+    ],
+    "tr": [
+     "“Paylaş” artık “En önemliler” altında da: QR kodu, e-posta ve çevrimiçi galeri ayarlarına doğrudan ana sayfadan ulaşabilirsiniz.",
+     "Çerçevesiz orijinal fotoğraflar: Fotoğraflar artık kameranın çektiği haliyle kaydedilip yükleniyor – çerçeve veya logo katmanı olmadan ve arka planı değiştirilmeden.",
+     "Yapay zekâ ile ve olmadan karşılaştırma: Misafirler QR kodla açtıkları sayfada AI fotoğrafı ile normal fotoğraf arasında geçiş yapıp ikisini de kaydedebilir. AI fotoğrafları → Fotoğraf kabininde bölümünden açıp kapatabilirsiniz."
+    ],
+    "fr": [
+     "« Partager » figure désormais aussi dans « L’essentiel » : les réglages du code QR, de l’e-mail et de la galerie en ligne sont accessibles directement depuis la page d’accueil.",
+     "Photos originales sans cadre : les photos sont désormais enregistrées et envoyées telles que l’appareil les a prises – sans cadre ni logo superposé et sans arrière-plan remplacé.",
+     "Comparer avec et sans IA : sur la page que les invités ouvrent via le code QR, ils peuvent passer de leur photo IA à la photo normale et enregistrer les deux. À activer ou désactiver dans Photos IA → Au photobooth."
+    ],
+    "es": [
+     "«Compartir» ahora también está en «Lo más importante»: los ajustes de código QR, correo electrónico y galería online están directamente en la página de inicio.",
+     "Fotos originales sin marco: ahora las fotos se guardan y se suben tal como las hizo la cámara, sin marco ni logotipo superpuesto y sin fondo cambiado.",
+     "Comparar con y sin IA: en la página que los invitados abren con el código QR pueden cambiar entre su foto con IA y la foto normal y guardar ambas. Se activa o desactiva en Fotos IA → En el fotomatón."
+    ],
+    "it": [
+     "«Condividi» ora è anche tra «Le cose principali»: le impostazioni di codice QR, e-mail e galleria online sono raggiungibili direttamente dalla pagina iniziale.",
+     "Foto originali senza cornice: ora le foto vengono salvate e caricate così come le ha scattate la fotocamera, senza cornice o logo sovrapposto e senza sfondo sostituito.",
+     "Confronto con e senza IA: nella pagina che gli ospiti aprono con il codice QR possono passare dalla foto AI a quella normale e salvarle entrambe. Si attiva o disattiva in Foto AI → Al photobooth."
+    ]
+   }
+  },
   "1.18.138": {
    "date": "2026-12-15",
    "notes": {
