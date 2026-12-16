@@ -1,6 +1,35 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.143": {
+   "date": "2026-12-16",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Die Karikaturen sehen den Gästen jetzt deutlich ähnlicher – Gesicht und Frisur wie auf dem Foto, gleiche Reihenfolge der Personen, nichts Erfundenes im Gesicht.",
+     "Zeichenroboter: Szenen wie Gebäude werden schlicht mit wenigen Linien gezeichnet, und alle Themen haben neue Vorschaubilder."
+    ],
+    "en": [
+     "Drawing robot: the caricatures now look much more like your guests – face and hairstyle as in the photo, people in the same order, nothing made up in the face.",
+     "Drawing robot: scenes such as buildings are drawn simply with few lines, and all themes have new preview images."
+    ],
+    "tr": [
+     "Çizim robotu: Karikatürler artık misafirlere çok daha fazla benziyor – yüz ve saç fotoğraftaki gibi, kişiler aynı sırada, yüze uydurma bir şey eklenmiyor.",
+     "Çizim robotu: Binalar gibi sahneler birkaç çizgiyle sade çiziliyor ve tüm temaların yeni önizleme resimleri var."
+    ],
+    "fr": [
+     "Robot dessinateur : les caricatures ressemblent désormais bien plus à vos invités – visage et coiffure comme sur la photo, personnes dans le même ordre, rien d’inventé sur le visage.",
+     "Robot dessinateur : les décors comme les bâtiments sont dessinés simplement, avec peu de traits, et tous les thèmes ont de nouvelles images d’aperçu."
+    ],
+    "es": [
+     "Robot dibujante: las caricaturas ahora se parecen mucho más a tus invitados – cara y peinado como en la foto, las personas en el mismo orden, nada inventado en la cara.",
+     "Robot dibujante: los escenarios como los edificios se dibujan de forma sencilla con pocas líneas y todos los temas tienen nuevas imágenes de vista previa."
+    ],
+    "it": [
+     "Robot disegnatore: le caricature ora somigliano molto di più ai vostri ospiti – viso e acconciatura come nella foto, persone nello stesso ordine, nulla di inventato sul viso.",
+     "Robot disegnatore: gli sfondi come gli edifici vengono disegnati in modo semplice con poche linee e tutti i temi hanno nuove immagini di anteprima."
+    ]
+   }
+  },
   "1.18.142": {
    "date": "2026-12-16",
    "notes": {
