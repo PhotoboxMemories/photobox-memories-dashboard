@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261216-1';</script>
+<script>window.I18N_V = '20261216-3';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
@@ -30,7 +30,7 @@
 <script src="designs.js?v=20261123-1"></script>
 <script src="foto-aufgaben.js?v=20261108-1"></script>
 <script src="fernwartung.js?v=20261113-2"></script>
-<script src="event.js?v=20261216-1"></script>
+<script src="event.js?v=20261216-2"></script>
 <script src="studio.js?v=20261114-1"></script>
 <script src="vendor/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <style>
@@ -167,6 +167,11 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
 .checks{display:flex;flex-wrap:wrap;gap:6px 16px}
 .checks label{display:flex;gap:6px;align-items:center;color:var(--fg);font-size:14px;margin:0}
 .evgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px}
+.evstats{display:flex;gap:12px;flex-wrap:wrap;margin:-8px 0 20px}
+.evst{display:flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:14px;border:1px solid #e5e3da;background:#fff;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.evst b{font-size:22px;line-height:1}.evst span{font-size:14px;color:#6b6b78}
+.evcnt{display:inline-block;min-width:1.6em;padding:1px 8px;margin-left:4px;border-radius:999px;background:rgba(0,0,0,.07);font-size:.7em;font-weight:600;text-align:center;vertical-align:middle}
+.evcnt:empty{display:none}
 .evc{cursor:pointer;position:relative}
 .helpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 .helpc{background:#fff;border:1px solid #e3e3ea;border-radius:14px;padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
@@ -282,8 +287,9 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
         <p class="small hidden" id="startMail" style="margin-top:14px">📧 Den Download-Link haben wir dir auch per Mail geschickt.</p>
       </div>
       <div class="pagehead"><h1>Laufende Ereignisse</h1><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn" id="creditChip" type="button" title="KI-Guthaben ansehen und kaufen">✨ <b id="creditChipN">–</b> KI-Credits</button><select id="evLoc" class="hidden" title="Nach Location filtern" style="max-width:230px"></select><datalist id="locList"></datalist><input id="evSearch" placeholder="🔍 Name oder Datum" style="max-width:260px"></div></div>
+      <div class="evstats" id="evStats"></div>
       <div class="evgrid" id="eventList"></div>
-      <h1 style="margin:28px 0 16px">Abgeschlossene Ereignisse</h1>
+      <h1 style="margin:28px 0 16px" id="evDoneHead">Abgeschlossene Ereignisse <span class="evcnt" id="evDoneN"></span></h1>
       <div class="evgrid" id="eventDone"></div>
     </div>
 
@@ -1032,7 +1038,7 @@ function renderEvents() {
   // Termine (Betreiber 05.11.2026): die nächsten 7 Tage zuerst, dann die späteren nach Datum, ohne Datum. Datum vorbei, aber noch eine Fotobox
   // zugewiesen: eigene Gruppe – eine Fotobox bleibt oft einfach auf ihrem letzten Ereignis, das gehört nicht zu „Als Nächstes“.
   const in7 = localDay(Date.now() + 7 * 864e5), soon = e => e.event_date && e.event_date >= today && e.event_date <= in7;
-  const byDate = (a, b) => a.event_date.localeCompare(b.event_date), head = t => `<h2 style="grid-column:1/-1;margin:14px 0 0;font-size:18px">${t}</h2>`;
+  const byDate = (a, b) => a.event_date.localeCompare(b.event_date), head = (t, n) => `<h2 style="grid-column:1/-1;margin:14px 0 0;font-size:18px"${n != null ? ` data-grp="${n.k}"` : ''}>${t}${n != null ? ` <span class="evcnt">${n.n}</span>` : ''}</h2>`;
   const next = running.filter(soon).sort(byDate), later = running.filter(e => e.event_date > in7).sort(byDate), none = running.filter(e => !e.event_date),
     stale = running.filter(e => e.event_date && e.event_date < today).sort((a, b) => b.event_date.localeCompare(a.event_date));
   // „Nach Location gruppiert“: laufende Ereignisse je Location unter einer Überschrift (nächster Termin zuerst), ohne Location am Ende
@@ -1040,8 +1046,14 @@ function renderEvents() {
     return locs.map(x => { const l = run.filter(e => locKey(locOf(e)) === locKey(x)); return l.length ? head(`📍 <span translate="no">${esc(x)}</span>`) + l.map(card).join('') : ''; }).join('')
       + (run.some(e => !locOf(e)) ? head('Ohne Location') + run.filter(e => !locOf(e)).map(card).join('') : ''); };
   $('#eventList').innerHTML = `<div class="evc evnew" id="newEventCard"><div class="cv"><span>+</span>Erstellen Sie ein neues Ereignis</div></div>`
-    + (evLocSel === '__group' ? byLoc() : (next.length ? head('Als Nächstes') + next.map(card).join('') : '') + (later.length ? head('In Zukunft') + later.map(card).join('') : '') + (none.length ? head('Ohne Datum') + none.map(card).join('') : '')
-    + (stale.length ? head('Datum vorbei, Fotobox noch zugewiesen') + stale.map(card).join('') : ''));
+    + (evLocSel === '__group' ? byLoc() : (next.length ? head('Als Nächstes', { k: 'next', n: next.length }) + next.map(card).join('') : '') + (later.length ? head('In Zukunft', { k: 'later', n: later.length }) + later.map(card).join('') : '') + (none.length ? head('Ohne Datum', { k: 'none', n: none.length }) + none.map(card).join('') : '')
+    + (stale.length ? head('Datum vorbei, Fotobox noch zugewiesen', { k: 'stale', n: stale.length }) + stale.map(card).join('') : ''));
+  // Zahlen (Betreiber 16.12.2026: „gesamte Ereignisanzahl sehen, als Nächstes und die, die fertig sind“) – bei Suche bzw. Location-Filter: die gefundenen
+  const stat = (k, t, n) => `<button type="button" class="evst" data-go="${k}"><b>${n}</b><span>${t}</span></button>`;
+  $('#evStats').innerHTML = stat('all', 'Gesamt', list.length) + stat('next', 'Als Nächstes', next.length) + stat('done', 'Abgeschlossen', done.length);
+  $('#evDoneN').textContent = done.length || '';
+  document.querySelectorAll('#evStats [data-go]').forEach(b => b.onclick = () => { const k = b.dataset.go;
+    const el = k === 'done' ? $('#evDoneHead') : (k === 'next' && $('#eventList [data-grp="next"]')) || $('#eventList'); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('#eventDone').innerHTML = done.map(card).join('') || `<div class="small muted">${q || (evLocSel && evLocSel !== '__group') ? 'Kein Ereignis gefunden.' : 'Noch keine abgeschlossenen Ereignisse.'}</div>`;
   coverSeen.disconnect(); $$('.evc img[data-lay]').forEach(i => coverSeen.observe(i));
   $$('.evc[data-id]').forEach(c => c.onclick = async ev => {

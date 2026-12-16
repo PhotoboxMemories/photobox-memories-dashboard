@@ -1,6 +1,70 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.142": {
+   "date": "2026-12-16",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Der neue Stil „Einfache Karikatur“ zeichnet die Gäste mit großem Kopf und wenigen, dicken Linien – der Arm ist damit meist in zwei bis drei Minuten fertig. Er ist jetzt die Vorgabe.",
+     "Zeichenroboter: Unter „Eigene Stile und Themen“ im Dashboard legen Sie eigene Stile mit Ihrem eigenen Text an, sehen eine Vorschau und die Gäste wählen sie an der Fotobox und am iPad aus.",
+     "Die KI-Strichzeichnung für den Zeichenroboter ist deutlich schneller fertig."
+    ],
+    "en": [
+     "Drawing robot: the new “Simple caricature” style draws guests with a big head and a few thick lines – the arm usually finishes in two to three minutes. It is now the default.",
+     "Drawing robot: under “Own styles and themes” in the dashboard you create your own styles with your own text, see a preview, and guests choose them at the photo booth and on the iPad.",
+     "The AI line drawing for the drawing robot is ready much faster."
+    ],
+    "tr": [
+     "Çizim robotu: Yeni „Basit karikatür“ stili misafirleri büyük kafa ve birkaç kalın çizgiyle çizer – kol genellikle iki ila üç dakikada biter. Artık varsayılan budur.",
+     "Çizim robotu: Dashboard'daki „Kendi stiller ve temalar“ bölümünde kendi metninizle kendi stillerinizi oluşturur, önizlemeyi görürsünüz; misafirler bunları fotoğraf kabininde ve iPad'de seçer.",
+     "Çizim robotu için yapay zekâ çizimi çok daha hızlı hazır."
+    ],
+    "fr": [
+     "Robot dessinateur : le nouveau style « Caricature simple » dessine les invités avec une grosse tête et peu de traits épais – le bras termine en général en deux à trois minutes. C'est désormais le réglage par défaut.",
+     "Robot dessinateur : dans « Styles et thèmes personnels » du tableau de bord, vous créez vos propres styles avec votre texte, voyez un aperçu, et les invités les choisissent sur la photobooth et sur l'iPad.",
+     "Le dessin IA pour le robot dessinateur est prêt bien plus vite."
+    ],
+    "es": [
+     "Robot de dibujo: el nuevo estilo «Caricatura sencilla» dibuja a los invitados con cabeza grande y pocas líneas gruesas; el brazo suele terminar en dos a tres minutos. Ahora es el estilo por defecto.",
+     "Robot de dibujo: en «Estilos y temas propios» del panel crea sus propios estilos con su propio texto, ve una vista previa y los invitados los eligen en el fotomatón y en el iPad.",
+     "El dibujo de IA para el robot de dibujo está listo mucho más rápido."
+    ],
+    "it": [
+     "Robot disegnatore: il nuovo stile «Caricatura semplice» disegna gli ospiti con testa grande e poche linee spesse – il braccio di solito finisce in due-tre minuti. Ora è l'impostazione predefinita.",
+     "Robot disegnatore: in «Stili e temi personali» della dashboard create stili personali con il vostro testo, vedete un'anteprima e gli ospiti li scelgono sulla photo booth e sull'iPad.",
+     "Il disegno IA per il robot disegnatore è pronto molto più in fretta."
+    ]
+   }
+  },
+  "1.18.141": {
+   "date": "2026-12-16",
+   "notes": {
+    "de": [
+     "Weißabgleich bei allen Canon-Kameras: Auch Kameras, die ihre Werte nicht selbst melden, zeigen auf der Kamera-Seite jetzt die Auswahl Automatisch, Tageslicht, Schatten, Bewölkt, Kunstlicht, Leuchtstofflampe und Blitz.",
+     "Im Dashboard sehen Sie auf der Seite Ereignisse jetzt auf einen Blick, wie viele Ereignisse es insgesamt gibt, wie viele als Nächstes anstehen und wie viele abgeschlossen sind."
+    ],
+    "en": [
+     "White balance on all Canon cameras: cameras that don't report their values themselves now also show the choice Automatic, Daylight, Shade, Cloudy, Tungsten, Fluorescent and Flash on the camera page.",
+     "In the dashboard, the Events page now shows at a glance how many events there are in total, how many are coming up next and how many are completed."
+    ],
+    "tr": [
+     "Tüm Canon kameralarda beyaz dengesi: Değerlerini kendisi bildirmeyen kameralar da kamera sayfasında artık Otomatik, Gün ışığı, Gölge, Bulutlu, Tungsten, Floresan ve Flaş seçeneklerini gösteriyor.",
+     "Panelde Etkinlikler sayfası artık toplam kaç etkinlik olduğunu, kaçının sırada olduğunu ve kaçının tamamlandığını bir bakışta gösteriyor."
+    ],
+    "fr": [
+     "Balance des blancs sur tous les appareils Canon : les appareils qui n’indiquent pas eux-mêmes leurs valeurs proposent désormais aussi Automatique, Lumière du jour, Ombre, Nuageux, Tungstène, Fluorescent et Flash sur la page Appareil photo.",
+     "Dans le tableau de bord, la page Événements montre maintenant d’un coup d’œil le nombre total d’événements, ceux à venir et ceux terminés."
+    ],
+    "es": [
+     "Balance de blancos en todas las cámaras Canon: las cámaras que no indican sus valores por sí mismas ahora también muestran Automático, Luz de día, Sombra, Nublado, Tungsteno, Fluorescente y Flash en la página de la cámara.",
+     "En el panel, la página Eventos muestra ahora de un vistazo cuántos eventos hay en total, cuántos vienen a continuación y cuántos están terminados."
+    ],
+    "it": [
+     "Bilanciamento del bianco su tutte le fotocamere Canon: anche le fotocamere che non comunicano da sole i propri valori mostrano ora nella pagina Fotocamera la scelta Automatico, Luce diurna, Ombra, Nuvoloso, Tungsteno, Fluorescente e Flash.",
+     "Nella dashboard la pagina Eventi mostra ora a colpo d’occhio quanti eventi ci sono in totale, quanti sono i prossimi e quanti sono conclusi."
+    ]
+   }
+  },
   "1.18.140": {
    "date": "2026-12-16",
    "notes": {
