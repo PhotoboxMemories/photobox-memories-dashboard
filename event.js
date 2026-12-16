@@ -2738,7 +2738,7 @@
     ['doctor', 'Arzt', '🩺', '#16a085,#1abc9c', 'Zeige die Personen als Ärzte im Kittel mit Stethoskop.'],
     ['firefighter', 'Feuerwehr', '🚒', '#c0392b,#e74c3c', 'Zeige die Personen als Feuerwehrleute in Einsatzjacke und Helm, Schlauch in der Hand.'],
     ['police', 'Polizei', '👮', '#1f4e79,#2e86de', 'Zeige die Personen als Polizisten in Uniform mit Mütze.'],
-    ['soldier', 'Soldat', '🪖', '#4b5320,#8a9a5b', 'Zeige die Personen als Soldaten in Tarnuniform mit Helm, aufrechte Haltung.'],
+    ['soldier', 'Soldat', '🪖', '#4b5320,#8a9a5b', 'Zeige die Personen als Soldaten in Tarnuniform mit Helm, aufrechte Haltung, ohne Waffen und ohne Granaten.'],
     ['rockstar', 'Rockstar', '🎸', '#1a1a1a,#ff0066', 'Zeige die Personen als Rockstars mit E-Gitarre auf der Bühne, wilde Frisur, Lederjacke.'],
     ['dj', 'DJ', '🎧', '#12c2e9,#c471ed', 'Zeige die Personen als DJs mit Kopfhörern hinter dem Mischpult, eine Hand in der Luft.'],
     ['wedding', 'Hochzeit', '💍', '#f5e6cc,#d4af37', 'Zeige die Personen festlich als Brautpaar oder Hochzeitsgäste in Kleid und Anzug, kleine Blumen.'],
@@ -2764,7 +2764,7 @@
     ['captain', 'Kapitän', '⚓', '#0b2545,#13315c', 'Zeige die Personen als Kapitäne mit Mütze und Steuerrad, Wellen angedeutet.'],
     ['detective', 'Detektiv', '🕵️', '#2b1055,#7597de', 'Zeige die Personen als Detektive mit Hut, Mantel und Lupe.'],
     ['angel', 'Engel', '😇', '#fdfbfb,#ebedee', 'Zeige die Personen als Engel mit Flügeln und Heiligenschein, kleine Wolken.'],
-  ].map(([id, name, icon, bg, prompt]) => ({ id, name, icon, bg, prompt, thumb: 'draw-themes/' + id + '.jpg', kw: DRAW_KW[id] || '' })); // Vorschaubild: einmal mit dem Testpaar erzeugt (14.11.2026)
+  ].map(([id, name, icon, bg, prompt]) => ({ id, name, icon, bg, prompt, thumb: 'draw-themes/' + id + '.jpg', kw: DRAW_KW[id] || '' })); // Vorschaubild: mit dem Testpaar erzeugt (14.11.2026, seit 16.12.2026 im Stil „Einfache Karikatur“, quality low)
   // Eigene Themen: Hilfsfelder „ganzer Körper / Porträt“ und „Hintergrund“ werden an die Beschreibung gehängt (Fotobox, iPad und Vorschau im Dashboard gleich)
   // Eigenes Thema wie im Sketchbot-Vorbild (Betreiber 14.11.2026): Zeichenstil, Ausschnitt, Kleidung übernehmen, Figur, Handlung, Szene, Hintergrund.
   // Alles wird zu Sätzen an die Beschreibung gehängt (Fotobox, iPad und Vorschau im Dashboard gleich). Leere Felder fallen weg.
