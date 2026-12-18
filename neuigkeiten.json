@@ -1,6 +1,52 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.145": {
+   "date": "2026-12-17",
+   "notes": {
+    "de": [
+     "Ohne Internet: Die Fotobox legt jetzt auch die nächsten Ereignisse mit allen Bildern ihrer Vorlagen auf dem PC bereit. Wechselt man ohne Internet das Ereignis, sind die Vorlagen vollständig da. Vorlagen, die man ohne Internet an der Fotobox ändert, bleiben erhalten und kommen ins Dashboard, sobald die Fotobox wieder online ist."
+    ],
+    "en": [
+     "Without internet: the photo booth now also keeps the next events with all images of their templates ready on the PC. If you switch the event without internet, the templates are complete. Templates you change at the photo booth without internet are kept and go to the dashboard as soon as the photo booth is back online."
+    ],
+    "tr": [
+     "İnternet olmadan: Fotoğraf kabini artık sonraki etkinlikleri de şablonlarının tüm görselleriyle birlikte bilgisayarda hazır tutar. İnternet olmadan etkinlik değiştirildiğinde şablonlar eksiksiz olarak hazırdır. Fotoğraf kabininde internet olmadan değiştirilen şablonlar korunur ve fotoğraf kabini tekrar çevrimiçi olur olmaz panoya aktarılır."
+    ],
+    "fr": [
+     "Sans internet : le photobooth garde désormais aussi les prochains événements prêts sur le PC, avec toutes les images de leurs modèles. Si l’on change d’événement sans internet, les modèles sont complets. Les modèles modifiés sur le photobooth sans internet sont conservés et arrivent dans le tableau de bord dès que le photobooth est de nouveau en ligne."
+    ],
+    "es": [
+     "Sin internet: el fotomatón ahora también deja preparados en el PC los próximos eventos con todas las imágenes de sus plantillas. Si se cambia de evento sin internet, las plantillas están completas. Las plantillas que se cambian en el fotomatón sin internet se conservan y llegan al panel en cuanto el fotomatón vuelve a estar conectado."
+    ],
+    "it": [
+     "Senza internet: il photobooth ora tiene pronti sul PC anche i prossimi eventi con tutte le immagini dei loro modelli. Se si cambia evento senza internet, i modelli sono completi. I modelli modificati al photobooth senza internet restano salvati e arrivano nella dashboard appena il photobooth torna online."
+    ]
+   }
+  },
+  "1.18.144": {
+   "date": "2026-12-16",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Neue Übersicht „Alle Zeichnungen“ an der Fotobox (Einstellungen → Zeichenroboter) – jedes Foto mit seiner Zeichnung. Mit „Nochmal zeichnen“ zeichnet der Arm dieselbe Zeichnung noch einmal, ohne neue KI und ohne Kosten. Mit iPad steht der Knopf direkt unter jedem Foto."
+    ],
+    "en": [
+     "Drawing robot: new overview “All drawings” at the photo booth (Settings → Drawing robot) – every photo with its drawing. With “Draw again” the arm draws the same drawing once more, without new AI and at no cost. With the iPad, the button is right below each photo."
+    ],
+    "tr": [
+     "Çizim robotu: Fotoğraf kabininde yeni „Tüm çizimler“ görünümü (Ayarlar → Çizim robotu) – her fotoğraf çizimiyle birlikte. „Tekrar çiz“ ile kol aynı çizimi bir kez daha çizer, yeni yapay zekâ olmadan ve ücretsiz. iPad ile düğme her fotoğrafın hemen altındadır."
+    ],
+    "fr": [
+     "Robot dessinateur : nouvel aperçu « Tous les dessins » au photobooth (Paramètres → Robot dessinateur) – chaque photo avec son dessin. Avec « Redessiner », le bras dessine encore une fois le même dessin, sans nouvelle IA et sans frais. Avec l’iPad, le bouton se trouve directement sous chaque photo."
+    ],
+    "es": [
+     "Robot dibujante: nueva vista «Todos los dibujos» en el fotomatón (Ajustes → Robot dibujante) – cada foto con su dibujo. Con «Dibujar de nuevo» el brazo dibuja el mismo dibujo una vez más, sin nueva IA y sin coste. Con el iPad, el botón está justo debajo de cada foto."
+    ],
+    "it": [
+     "Robot disegnatore: nuova panoramica «Tutti i disegni» al photobooth (Impostazioni → Robot disegnatore) – ogni foto con il suo disegno. Con «Disegna di nuovo» il braccio disegna ancora una volta lo stesso disegno, senza nuova IA e senza costi. Con l’iPad il pulsante si trova direttamente sotto ogni foto."
+    ]
+   }
+  },
   "1.18.143": {
    "date": "2026-12-16",
    "notes": {
