@@ -1,6 +1,105 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.148": {
+   "date": "2026-12-19",
+   "notes": {
+    "de": [
+     "Neu: „Testlauf“ auf der Startseite der Fotobox. Nach dem Aufbau probieren Sie alles genau wie beim Ereignis aus. Tippen Sie danach auf „Event starten“, fragt die Fotobox, ob die Testfotos entfernt werden sollen – aus der Galerie, vom QR-Code und aus der Zählung.",
+     "Zeichenroboter: neuer Stil „Großer Kopf, kleiner Körper“. Die KI zeichnet nur die Köpfe der Gäste, gut erkennbar, darunter kommt ein fertiger kleiner Körper zum gewählten Thema – zum Beispiel Fußballer, Astronaut oder Brautpaar. Der Arm braucht etwa eine Minute pro Person.",
+     "Zeichenroboter: Die Linien werden glatter gezeichnet, mit weniger Zittern und Knubbeln.",
+     "Zeichenroboter: Ist er eingeschaltet, zeichnet die Fotobox nur noch – Foto, GIF und Video sind dann aus. Jede Zeichnung erscheint in der Galerie auf dem Startbildschirm, und die Gäste holen sie per QR-Code aufs Handy.",
+     "Zeichenroboter: Gäste können auch ein Foto vom eigenen Handy zeichnen lassen. Auf dem Startbildschirm erscheint dann ein QR-Code: scannen, Foto machen oder auswählen, Thema wählen – und auf dem Handy sehen, wann der Roboter zeichnet. Der Code gilt nur für das laufende Ereignis."
+    ],
+    "en": [
+     "New: “Test run” on the photo booth start page. After setting up, try everything exactly as at the event. When you then tap “Start event”, the photo booth asks whether to remove the test photos – from the gallery, from the QR code and from the counts.",
+     "Drawing robot: new style “Big head, small body”. The AI draws only the guests' heads, easy to recognise, and below them comes a ready-made small body for the chosen theme – for example a footballer, an astronaut or a bridal couple. The arm needs about one minute per person.",
+     "Drawing robot: lines are drawn more smoothly, with less wobble and fewer blobs.",
+     "Drawing robot: when it is switched on, the photo booth only draws – photo, GIF and video are then off. Every drawing appears in the gallery on the start screen, and guests get it on their phone via QR code.",
+     "Drawing robot: guests can also have a photo from their own phone drawn. A QR code then appears on the start screen: scan it, take or choose a photo, pick a theme – and see on the phone when the robot draws. The code is only valid for the current event."
+    ],
+    "tr": [
+     "Yeni: Fotoğraf kabininin başlangıç sayfasında „Deneme çekimi“. Kurulumdan sonra her şeyi tam etkinlikteki gibi deneyin. Ardından „Etkinliği başlat“a dokunduğunuzda fotoğraf kabini test fotoğraflarının kaldırılıp kaldırılmayacağını sorar – galeriden, QR koddan ve sayımdan.",
+     "Çizim robotu: yeni stil „Büyük kafa, küçük vücut“. Yapay zekâ yalnızca misafirlerin kafalarını kolayca tanınacak şekilde çizer, altına seçilen temaya uygun hazır küçük bir vücut gelir – örneğin futbolcu, astronot veya gelin ve damat. Kol kişi başına yaklaşık bir dakikaya ihtiyaç duyar.",
+     "Çizim robotu: çizgiler daha az titreme ve daha az düğümle, daha düzgün çizilir.",
+     "Çizim robotu: Açıkken fotoğraf kabini yalnızca çizer – fotoğraf, GIF ve video kapalıdır. Her çizim başlangıç ekranındaki galeride görünür ve misafirler onu QR kod ile telefonlarına alır.",
+     "Çizim robotu: Misafirler kendi telefonlarındaki bir fotoğrafı da çizdirebilir. Başlangıç ekranında bir QR kod görünür: tara, fotoğraf çek veya seç, temayı seç – ve robotun ne zaman çizeceğini telefonda gör. Kod yalnızca devam eden etkinlik için geçerlidir."
+    ],
+    "fr": [
+     "Nouveau : « Essai » sur la page d'accueil de la photobooth. Après l'installation, testez tout exactement comme pendant l'événement. Quand vous touchez ensuite « Démarrer l'événement », la photobooth demande s'il faut supprimer les photos de test – de la galerie, du QR code et des compteurs.",
+     "Robot dessinateur : nouveau style « Grosse tête, petit corps ». L'IA dessine uniquement la tête des invités, bien reconnaissable, et en dessous vient un petit corps tout prêt pour le thème choisi – par exemple un footballeur, un astronaute ou un couple de mariés. Le bras met environ une minute par personne.",
+     "Robot dessinateur : les lignes sont tracées plus régulièrement, avec moins de tremblements et de petits pâtés.",
+     "Robot dessinateur : quand il est activé, la photobooth ne fait plus que dessiner – photo, GIF et vidéo sont alors désactivés. Chaque dessin apparaît dans la galerie de l’écran d’accueil, et les invités le récupèrent sur leur téléphone via QR code.",
+     "Robot dessinateur : les invités peuvent aussi faire dessiner une photo de leur propre téléphone. Un QR code apparaît alors sur l’écran d’accueil : le scanner, prendre ou choisir une photo, choisir un thème – et voir sur le téléphone quand le robot dessine. Le code n’est valable que pour l’événement en cours."
+    ],
+    "es": [
+     "Nuevo: “Prueba” en la página de inicio del fotomatón. Después del montaje, pruébelo todo exactamente como en el evento. Cuando luego toque “Iniciar evento”, el fotomatón pregunta si se deben eliminar las fotos de prueba: de la galería, del código QR y de los recuentos.",
+     "Robot dibujante: nuevo estilo “Cabeza grande, cuerpo pequeño”. La IA dibuja solo las cabezas de los invitados, fáciles de reconocer, y debajo va un cuerpo pequeño ya hecho para el tema elegido, por ejemplo un futbolista, un astronauta o una pareja de novios. El brazo necesita alrededor de un minuto por persona.",
+     "Robot dibujante: las líneas se dibujan de forma más suave, con menos temblores y menos manchas.",
+     "Robot dibujante: si está activado, el fotomatón solo dibuja; foto, GIF y vídeo quedan desactivados. Cada dibujo aparece en la galería de la pantalla de inicio y los invitados se lo llevan al móvil con código QR.",
+     "Robot dibujante: los invitados también pueden hacer que se dibuje una foto de su propio móvil. En la pantalla de inicio aparece un código QR: escanearlo, hacer o elegir una foto, escoger el tema y ver en el móvil cuándo dibuja el robot. El código solo vale para el evento en curso."
+    ],
+    "it": [
+     "Novità: “Prova” nella pagina iniziale della photo booth. Dopo il montaggio provate tutto esattamente come durante l'evento. Quando poi toccate “Avvia evento”, la photo booth chiede se rimuovere le foto di prova – dalla galleria, dal codice QR e dai conteggi.",
+     "Robot disegnatore: nuovo stile “Testa grande, corpo piccolo”. L'IA disegna solo le teste degli ospiti, ben riconoscibili, e sotto arriva un piccolo corpo già pronto per il tema scelto – per esempio un calciatore, un astronauta o una coppia di sposi. Il braccio impiega circa un minuto a persona.",
+     "Robot disegnatore: le linee vengono tracciate in modo più morbido, con meno tremolii e meno macchie.",
+     "Robot disegnatore: quando è attivo, la photo booth disegna soltanto – foto, GIF e video sono disattivati. Ogni disegno compare nella galleria della schermata iniziale e gli ospiti lo portano sul telefono con il codice QR.",
+     "Robot disegnatore: gli ospiti possono far disegnare anche una foto dal proprio telefono. Nella schermata iniziale compare un codice QR: scansionarlo, scattare o scegliere una foto, scegliere il tema – e vedere sul telefono quando disegna il robot. Il codice vale solo per l’evento in corso."
+    ]
+   }
+  },
+  "1.18.147": {
+   "date": "2026-12-18",
+   "notes": {
+    "de": [
+     "Neue Ereignisse und Ereignisse ohne eigene Auswahl starten immer nur mit der Aufnahme-Art „Foto“. GIF, Boomerang, Video, Fotostreifen und Collage schalten Sie bei Bedarf selbst ein.",
+     "Fehlen auf der Seite „Kamera“ ISO, Blende und Verschlusszeit, zeigt die Fotobox jetzt, worauf das Modus-Rad der Kamera steht. Drehen Sie es auf M – die Werte erscheinen von selbst wieder. Der Hinweis steht auch im Dashboard unter „Geräte“."
+    ],
+    "en": [
+     "New events, and events without their own selection, always start with only the “Photo” capture mode. Switch on GIF, Boomerang, Video, photo strip and collage yourself when needed.",
+     "If ISO, aperture and shutter speed are missing on the “Camera” page, the photo booth now shows what the camera's mode dial is set to. Turn it to M – the values come back by themselves. The hint also appears in the dashboard under “Devices”."
+    ],
+    "tr": [
+     "Yeni etkinlikler ve kendi seçimi olmayan etkinlikler her zaman yalnızca „Fotoğraf“ çekim türüyle başlar. GIF, Boomerang, Video, fotoğraf şeridi ve kolajı gerektiğinde kendiniz açın.",
+     "„Kamera“ sayfasında ISO, diyafram ve enstantane hızı eksikse, fotoğraf kabini artık kameranın mod tekerleğinin hangi konumda olduğunu gösterir. Onu M konumuna çevirin – değerler kendiliğinden geri gelir. Uyarı kontrol panelinde „Cihazlar“ altında da görünür."
+    ],
+    "fr": [
+     "Les nouveaux événements, et ceux sans sélection propre, démarrent toujours avec le seul mode de prise de vue « Photo ». Activez vous-même GIF, Boomerang, Vidéo, bande photo et collage si besoin.",
+     "Si l'ISO, l'ouverture et la vitesse d'obturation manquent sur la page « Appareil photo », la photobox indique désormais la position de la molette de mode. Tournez-la sur M – les valeurs reviennent d'elles-mêmes. L'indication figure aussi dans le tableau de bord sous « Appareils »."
+    ],
+    "es": [
+     "Los eventos nuevos, y los que no tienen selección propia, empiezan siempre solo con el modo de captura «Foto». Active usted mismo GIF, Boomerang, Vídeo, tira de fotos y collage cuando lo necesite.",
+     "Si en la página «Cámara» faltan el ISO, la apertura y la velocidad de obturación, el fotomatón muestra ahora en qué posición está el dial de modos de la cámara. Gírelo a M: los valores vuelven solos. El aviso también aparece en el panel, en «Dispositivos»."
+    ],
+    "it": [
+     "I nuovi eventi, e quelli senza una selezione propria, partono sempre solo con la modalità di scatto «Foto». GIF, Boomerang, Video, striscia di foto e collage si attivano a mano quando servono.",
+     "Se nella pagina «Fotocamera» mancano ISO, diaframma e tempo di scatto, la photo booth ora mostra su cosa è la ghiera dei modi della fotocamera. Basta ruotarla su M: i valori tornano da soli. L'avviso compare anche nella dashboard alla voce «Dispositivi»."
+    ]
+   }
+  },
+  "1.18.146": {
+   "date": "2026-12-18",
+   "notes": {
+    "de": [
+     "Farbauswahl mit Pipette: Mit „Farbe vom Bildschirm nehmen“ tippen Sie auf eine Stelle, zum Beispiel im Hintergrundbild, und übernehmen genau diese Farbe – in der Fotobox und im Dashboard."
+    ],
+    "en": [
+     "Color picker with eyedropper: with “Pick a color from the screen” you tap a spot, for example in the background image, and take exactly that color – in the photo booth and in the dashboard."
+    ],
+    "tr": [
+     "Damlalıklı renk seçici: “Ekrandan renk al” ile bir noktaya, örneğin arka plan resmine dokunur ve tam olarak o rengi alırsınız – fotoğraf kabininde ve panelde."
+    ],
+    "fr": [
+     "Sélecteur de couleur avec pipette : avec « Prendre une couleur à l’écran », vous touchez un endroit, par exemple dans l’image de fond, et reprenez exactement cette couleur – dans le photobooth et dans le tableau de bord."
+    ],
+    "es": [
+     "Selector de color con cuentagotas: con «Tomar un color de la pantalla» toca un punto, por ejemplo en la imagen de fondo, y toma exactamente ese color, en el fotomatón y en el panel."
+    ],
+    "it": [
+     "Selettore di colore con contagocce: con «Prendi un colore dallo schermo» tocchi un punto, ad esempio nell’immagine di sfondo, e prendi esattamente quel colore – nella photobooth e nella dashboard."
+    ]
+   }
+  },
   "1.18.145": {
    "date": "2026-12-17",
    "notes": {

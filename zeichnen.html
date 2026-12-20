@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Zeichnung">
 <meta name="theme-color" content="#0e0e0d">
 <title>Zeichnung</title>
-<script>window.I18N_V = '20261217-1';</script>
+<script>window.I18N_V = '20261219-2';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache: ?l=… (von der Fotobox), sonst gemerkt, sonst die des iPads
 (function () { var q = new URLSearchParams(location.search).get('l'), m = ''; try { m = localStorage.getItem('pm_draw_lang') || ''; } catch (e) {}
@@ -73,6 +73,7 @@
   #setup input{width:100%;font:700 30px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-align:center;text-transform:uppercase;background:#111114;color:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin:16px 0;-webkit-user-select:text;user-select:text}
   .err{color:#ff8a8a;font-weight:600;min-height:1.4em}
   [hidden]{display:none!important}
+  #pickBtn{min-width:0;padding:12px 22px;font-size:18px}
 </style>
 </head>
 <body>
@@ -99,6 +100,7 @@
   <div class="bottom" id="shootBar">
     <button class="shutter" id="shoot" type="button" aria-label="Foto machen">📸</button>
     <div class="hint" id="shootHint">Tippe auf den Auslöser – nach 3 Sekunden wird das Foto gemacht.</div>
+    <label class="btn ghost" id="pickBtn" hidden>🖼️ <span>Foto aus dem Handy wählen</span><input type="file" accept="image/*" id="pickIn" hidden></label>
     <div class="small">Dein Foto wird nur für diese Zeichnung verwendet.</div>
   </div>
   <div class="bottom" id="revBar" hidden>
@@ -107,7 +109,8 @@
   </div>
   <div id="camErr" hidden><div style="font-size:64px">📷</div><h2 id="camErrT">Die Kamera ist nicht freigegeben.</h2>
     <p class="muted" id="camErrH">Bitte erlaube den Zugriff auf die Kamera: in Safari auf „aA“ → Website-Einstellungen → Kamera → Erlauben.</p>
-    <button class="btn" id="camRetry" type="button">Erneut versuchen</button></div>
+    <button class="btn" id="camRetry" type="button">Erneut versuchen</button>
+    <label class="btn ghost" id="pickBtn2" hidden>🖼️ <span>Foto aus dem Handy wählen</span><input type="file" accept="image/*" id="pickIn2" hidden></label></div>
 </section>
 
 <!-- Thema wählen (wie an der Fotobox) -->
@@ -155,6 +158,27 @@
   let idleT = 0; // Vorschau/Themen ohne Antwort: nach einer Minute zurück zur Kamera
   function idle() { clearTimeout(idleT); if (scr === 'themes' || (scr === 'cam' && !$('#revBar').hidden)) idleT = setTimeout(toCam, 60000); }
 
+  // ---------- Handy der Gäste (19.12.2026) ----------
+  // Der QR-Code auf dem Startbildschirm der Fotobox führt mit dem Gäste-Code hierher (SQL 202612190001: gilt nur für das laufende Ereignis).
+  // pad_robot_state meldet guest = true: dann „Foto aus dem Handy wählen“, keine Hinweise für das Team, und ein ungültiger Code heißt
+  // „QR-Code gilt nicht mehr“ statt Kopplungs-Bildschirm.
+  let guest = store.get('pm_draw_guest') === '1';
+  function setGuest(g) { guest = !!g; store.set('pm_draw_guest', guest ? '1' : null); $('#pickBtn').hidden = $('#pickBtn2').hidden = !guest; }
+  const pickPhoto = async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const u = URL.createObjectURL(f), im = new Image(); im.src = u; await im.decode(); // Bilder vom Handy: richtig gedreht (EXIF), höchstens 1600 px
+      const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      photo = c.toDataURL('image/jpeg', .86);
+    } catch (err) { photo = ''; }
+    if (!photo) { alert(T('Dieses Bild lässt sich nicht öffnen. Bitte ein anderes wählen.')); return; }
+    stopCam(); $('#camErr').hidden = true; show('cam'); // auch ohne freigegebene Kamera (Fenster „Kamera nicht freigegeben“ liegt sonst darüber)
+    $('#still').src = photo; $('#still').hidden = false; $('#shootBar').hidden = true; $('#revBar').hidden = false; idle();
+  };
+  $('#pickIn').addEventListener('change', pickPhoto); $('#pickIn2').addEventListener('change', pickPhoto);
+
   // ---------- Kopplung ----------
   let code = clean((location.hash.match(/[#&]c=([A-Za-z0-9-]+)/) || [])[1]) || clean(store.get('pm_draw_code'));
   function keepHash() { // Adresse mit Code, damit „Zum Home-Bildschirm“ ihn mitnimmt (der Home-Bildschirm hat einen eigenen Speicher)
@@ -167,11 +191,15 @@
     const c = clean($('#codeIn').value); $('#setupErr').textContent = '';
     if (c.length !== 12) { $('#setupErr').textContent = T('Der Code hat 12 Zeichen.'); return; }
     $('#codeGo').disabled = true;
-    try { const r = await rpc('pad_robot_state', { p_code: c }); if (!r || !r.ok) throw new Error('code'); setCode(c); state = r; await start(); }
+    try { const r = await rpc('pad_robot_state', { p_code: c }); if (!r || !r.ok) throw new Error('code'); setCode(c); state = r; setGuest(r.guest === true); await start(); }
     catch (e) { $('#setupErr').textContent = e.message === 'code' ? T('Diesen Code kennt die Fotobox nicht. Bitte noch einmal prüfen.') : T('Keine Internetverbindung. Bitte prüfen und noch einmal versuchen.'); }
     $('#codeGo').disabled = false;
   };
-  function toSetup(msg) { setCode(''); stopCam(); show('setup'); $('#setupErr').textContent = msg || ''; }
+  function toSetup(msg) {
+    const g = guest; setCode(''); stopCam(); show('setup'); $('#setupErr').textContent = g ? '' : msg || '';
+    if (g) { store.set('pm_draw_guest', null); // Hinweis jetzt zeigen; nach dem Neuladen wieder der normale Kopplungs-Bildschirm (falls doch ein iPad den Gäste-Code gescannt hatte)
+      $('#setup h2').textContent = T('Dieser QR-Code gilt nicht mehr.'); $('#setup .muted').textContent = T('Bitte scanne den QR-Code auf dem Bildschirm der Fotobox.'); $('#codeIn').hidden = $('#codeGo').hidden = true; }
+  }
   // neuer QR-Code gescannt, während die Seite offen ist (nur das # ändert sich, die Seite lädt nicht neu)
   window.addEventListener('hashchange', () => { const c = clean((location.hash.match(/[#&]c=([A-Za-z0-9-]+)/) || [])[1]); if (c.length === 12 && c !== code) { setCode(c); state = null; shot = null; start(); } });
 
@@ -191,7 +219,7 @@
       stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1440 } } });
       const v = $('#live'); v.srcObject = stream; v.classList.toggle('mirror', facing === 'user'); await Promise.race([v.play().catch(() => {}), sleep(3000)]); // play() kann im Hintergrund ewig warten
       return true;
-    } catch (e) { camErr(T('Die Kamera ist nicht freigegeben.'), T('Bitte erlaube den Zugriff auf die Kamera: in Safari auf „aA“ → Website-Einstellungen → Kamera → Erlauben.')); return false; }
+    } catch (e) { camErr(T('Die Kamera ist nicht freigegeben.'), guest ? T('Bitte erlaube den Zugriff auf die Kamera in den Einstellungen des Browsers – oder wähle ein Foto aus dem Handy.') : T('Bitte erlaube den Zugriff auf die Kamera: in Safari auf „aA“ → Website-Einstellungen → Kamera → Erlauben.')); return false; }
   }
   function camErr(t, h) { $('#camErrT').textContent = t; $('#camErrH').textContent = h; $('#camErr').hidden = false; }
   $('#camRetry').onclick = () => startCam();
@@ -226,7 +254,7 @@
     else t = T('Bereit');
     p.className = 'pill ' + cls; $('#pillT').textContent = t;
     // Warum nicht bereit (Betreiber 16.11.2026: „am iPad steht nur ‚gerade nicht bereit‘“): Die Fotobox schickt den Grund mit (padState in index.html)
-    const why = state && s.online && i.state === 'off' ? WHY[i.why] || '' : '';
+    const why = state && s.online && i.state === 'off' && !guest ? WHY[i.why] || '' : ''; // Gäste: keine Hinweise für das Team
     $('#pillWhy').hidden = !why; $('#pillWhy').textContent = why ? T(why) : '';
     $('#title').textContent = T('Lass dich vom Roboter zeichnen!');
     $('#shoot').disabled = !!state && (!s.online || n >= 6);
@@ -239,7 +267,7 @@
       try {
         const r = await rpc('pad_robot_state', { p_code: code, p_shot: shot ? shot.id : null });
         if (r && r.ok === false && r.error === 'code') { polling = false; toSetup(T('Die Kopplung wurde an der Fotobox aufgehoben. Bitte den neuen QR-Code scannen.')); return; }
-        if (r && r.ok) { state = r; if (shot && r.shot) shot = { ...shot, ...r.shot }; }
+        if (r && r.ok) { state = r; if (shot && r.shot) shot = { ...shot, ...r.shot }; if ((r.guest === true) !== guest) setGuest(r.guest === true); }
       } catch (e) { state = state ? { ...state, online: false } : { online: false }; }
       polling = false;
       pill(); if (scr === 'wait') showWait();
@@ -273,7 +301,7 @@
     $('#thTitle').textContent = i.header ? i.header : T('Wähle ein Thema');
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     $('#grid').innerHTML = i.themes.map((t, k) => { const bg = String(t.bg || '').split(',').filter(c => /^#[0-9a-f]{3,8}$/i.test(c.trim()));
-      const th = /^(https:\/\/\S+|draw-themes\/[a-z0-9-]+\.jpg)$/.test(t.thumb || '') ? t.thumb : ''; // Vorschaubild des Themas (seit 14.11.2026)
+      const th = /^(https:\/\/\S+|(draw|mini)-themes\/[a-z0-9-]+\.jpg)$/.test(t.thumb || '') ? t.thumb : ''; // Vorschaubild des Themas (seit 14.11.2026)
       if (th) return `<button class="tile pic" type="button" data-k="${k}" aria-label="${esc(t.custom ? t.name : T(t.name))}"><img src="${esc(th)}" alt="">${i.names === false ? '' : `<span ${t.custom ? 'translate="no"' : ''}>${esc(t.custom ? t.name : T(t.name))}</span>`}</button>`;
       return `<button class="tile" type="button" data-k="${k}" style="background:${bg.length > 1 ? `linear-gradient(150deg,${bg[0]},${bg[1]})` : bg[0] || '#F9CB38'}"><span class="e">${esc(t.icon || '✏️')}</span><span ${t.custom ? 'translate="no"' : ''}>${esc(t.custom ? t.name : T(t.name))}</span></button>`; }).join('');
     $('#grid').onclick = e => { const b = e.target.closest('.tile'); if (b) send(i.themes[+b.dataset.k].id); };
@@ -317,9 +345,9 @@
     }
     else if (s.status === 'taken') set('✨', T('Deine Zeichnung wird vorbereitet …'), T('Schau gleich zum Roboter!'), 0);
     else if (s.status === 'drawing') set('✏️', T('Der Roboter zeichnet dich …'), Math.round((s.progress || 0) * 100) + ' %', s.progress || 0);
-    else if (s.status === 'done') set('🎉', T('Fertig! Nimm deine Zeichnung mit.'), '', 1);
+    else if (s.status === 'done') set('🎉', guest ? T('Fertig! Hol dir deine Zeichnung am Roboter ab.') : T('Fertig! Nimm deine Zeichnung mit.'), guest ? T('Deine Zeichnung findest du auch in der Galerie auf dem Bildschirm der Fotobox.') : '', 1);
     else if (s.status === 'failed' || s.status === 'canceled') set('😕', T('Die Zeichnung hat leider nicht geklappt.'), T('Bitte wende dich an das Team.'), null);
-    $('#next').textContent = '📸 ' + T(end ? 'Neues Foto' : 'Nächstes Foto');
+    $('#next').textContent = '📸 ' + T(guest ? 'Noch ein Foto' : end ? 'Neues Foto' : 'Nächstes Foto');
     // fertig: nach 10 s von selbst zurück zur Kamera (nur einmal stellen – die Abfrage alle 2 s ruft das hier immer wieder auf)
     if (!end) { clearTimeout(backT); backT = 0; }
     else if (scr === 'wait' && !backT) backT = setTimeout(() => { backT = 0; if (scr === 'wait') { shot = null; toCam(); } }, s.status === 'error' ? 15000 : 10000);
@@ -331,6 +359,7 @@
   async function start() {
     keepHash(); toCam(); wake(); poll();
   }
+  setGuest(guest);
   if (!CFG.supabaseUrl) { show('setup'); $('#setupErr').textContent = 'config'; }
   else if (code.length === 12) start();
   else show('setup');

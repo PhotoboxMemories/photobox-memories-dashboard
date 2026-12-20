@@ -471,7 +471,8 @@
     title: '', subtitle: '', location: '', startText: 'Tippen zum Starten', startScreen: null, startScreen2: null, shareScreen: null, shareScreen2: null, attractP: null, attractL: null, accent: '#F7C838', attractUrl: '', attractType: '', attractFit: 'cover', startDisplay: 'media', font: 'modern', frame: '#ffffff', textColor: '#222222', template: 'classic',
     layouts: [], guestLayouts: false, gifFromPhotos: false,
     countdown: 3, countdownNext: 3, between: 2, autoReturn: 30, sound: true, mirror: true, mirrorPhoto: false, cropLive: true, faces: true, liveView: 'template',
-    modes: { single: true, strip: true, grid: true, gif: true, boomerang: true, video: true }, gifFrames: 4, gifDelay: 600, gifReverse: false, boomerangLen: 'mittel', videoSecs: 10, videoAudio: true,
+    // Aufnahme-Arten ohne Wert im Ereignis: nur „Foto“ (Betreiber 18.12.2026: „immer von Anfang an nur Foto“), gleich in der Fotobox (DASH_DEF)
+    modes: { single: true, strip: false, grid: false, gif: false, boomerang: false, video: false }, gifFrames: 4, gifDelay: 600, gifReverse: false, boomerangLen: 'mittel', videoSecs: 10, videoAudio: true,
     voice: false, beauty: false, beautyStrength: 40, filtersOn: true, filters: FILTERS.map(f => f[0]), stickers: true,
     bgMode: 'off', keyStrength: 50, bgUrls: [], bgGuestChoice: true,
     form: { enabled: false, name: true, email: true, phone: false, newsletter: false, text: 'Ich bin einverstanden, dass meine Fotos gespeichert und für dieses Event verwendet werden.' },
@@ -482,7 +483,7 @@
     gif: { size: '720p-16:9', reverse: false, overlays: [], delay: 300 },
     slowmo: { enabled: false, countdown: 5, quality: 4, motion: false, flash: true, saveOriginal: true, preTextOn: false, preText: 'Bereit machen', length: 6, reverse: true, clipLen: 2, speed: '0.5x', soundtracks: [], overlays: [], size: '720p-16:9', intro: '', outro: '' },
     video: { countdown: 5, quality: 4, saveOriginal: true, preTextOn: false, preText: 'Bereit machen', overlays: [], size: '720p-16:9', intro: '', outro: '' },
-    robot: { enabled: false, cut: 'simple', names: true, themes: ['classic', 'caricature', 'superhero', 'football', 'astronaut', 'rockstar'], custom: [], guestPick: true, random: false, header: 'Wähle ein Thema' }, // Zeichenroboter: Aufnahme-Art „Zeichnung“ (Einmessen an der Fotobox unter Extras → Zeichenroboter); themes = Kennungen aus DRAW_THEMES, custom = eigene {id, name, prompt}
+    robot: { enabled: false, phone: false, cut: 'simple', names: true, themes: ['classic', 'caricature', 'superhero', 'football', 'astronaut', 'rockstar'], custom: [], guestPick: true, random: false, header: 'Wähle ein Thema' }, // Zeichenroboter: Aufnahme-Art „Zeichnung“ (Einmessen an der Fotobox unter Extras → Zeichenroboter); themes = Kennungen aus DRAW_THEMES, custom = eigene {id, name, prompt}
     voice: {}, // anim, bg, touch, steps, media, rnd – Vorgaben und Lese-Regeln stehen in advisor-anim.js
     fx: { mode: 'guest', lut: '', stickerStyle: 'standard', stickers: [] },
     bg: { smooth: 11 },
@@ -780,7 +781,7 @@
     });
     $(root, '.navshade').addEventListener('click', () => root.classList.remove('navopen'));
     // Hilfe-Suche (hilfe.js, dieselbe wie in der Fotobox): Stichwort eintippen → wie man es einstellt, „Hingehen“ öffnet die Seite
-    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261217-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261219-2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const closeEditor = () => close(); // Editor schließen (für Themen auf den Hauptseiten, z. B. „Meine Lizenzen“)
     async function openHelp() {
       try { await helpLib(); } catch { return ctx.toast('Die Hilfe konnte nicht geladen werden.'); }
@@ -900,8 +901,8 @@
     const rbSel = () => { const cs = rbCustom(), ids = (Array.isArray(S.x.robot.themes) ? S.x.robot.themes : []).filter(id => DRAW_THEMES.some(t => t.id === id) || cs.some(c => c.id === id));
       cs.forEach(c => { if (!c.off && !ids.includes(c.id)) ids.push(c.id); }); return ids; };
     const rbSet = ids => { S.x.robot.themes = ids; rbCustom().forEach(c => { c.off = !ids.includes(c.id); }); save(); render(); };
-    const rbThumb = u => /^(https:\/\/[^'"()\s\\]+|draw-themes\/[a-z0-9_-]+\.jpg)$/i.test(String(u || '')) ? String(u) : ''; // nur sichere Bildadressen in url('…')
-    const rbItem = id => { const t = DRAW_THEMES.find(x => x.id === id); if (t) return { id, name: t.name, icon: t.icon, thumb: rbThumb(t.thumb), kw: (t.name + ' ' + t.kw).toLowerCase() };
+    const rbThumb = u => /^(https:\/\/[^'"()\s\\]+|(draw|mini)-themes\/[a-z0-9_-]+\.jpg)$/i.test(String(u || '')) ? String(u) : ''; // nur sichere Bildadressen in url('…')
+    const rbItem = id => { const t = DRAW_THEMES.find(x => x.id === id); if (t) return { id, name: t.name, icon: t.icon, thumb: rbThumb(S.x.robot.cut === 'mini' ? t.mthumb : t.thumb), kw: (t.name + ' ' + t.kw).toLowerCase() };
       const c = rbCustom().find(x => x.id === id); return c && { id, name: c.name || 'Eigenes Thema', icon: '✨', thumb: rbThumb(c.thumb), kw: [c.name, c.kw, c.figure, c.scene, c.prompt, 'eigen'].map(v => String(v || '')).join(' ').toLowerCase(), custom: true }; };
     main.addEventListener('dragstart', e => { const b = e.target.closest?.('.rbt[data-rbid]'); if (b) { rbDrag = { id: b.dataset.rbid, from: b.closest('.rbsel') ? 'sel' : 'av' }; e.dataTransfer.effectAllowed = 'move'; } });
     main.addEventListener('dragover', e => { if (!rbDrag) return; const z = e.target.closest?.('.rbsel, .rbav'); if (!z) return; e.preventDefault(); main.querySelectorAll('.rbt.drop').forEach(n => n.classList.remove('drop')); e.target.closest?.('.rbsel .rbt')?.classList.add('drop'); });
@@ -1816,7 +1817,7 @@
             <h2>Soundtracks</h2><div class="card">${upList('x.slowmo.soundtracks', 'audio/mpeg', 'Soundtrack hinzufügen (MP3, max. 3 MB)')}</div>
             <h2>Overlays</h2><div class="card">${sel('x.slowmo.size', 'Ausgabegröße', sizes)}${upList('x.slowmo.overlays', 'image/png', 'Overlay hinzufügen (PNG)')}</div>
             <h2>Intro/Outro</h2><div class="card">${up('x.slowmo.intro', 'Intro-Video', 'video/mp4', 'MP4, max. 15 MB, 1280×720')}${up('x.slowmo.outro', 'Outro-Video', 'video/mp4', 'MP4, max. 15 MB, 1280×720')}</div>`
-          : sub.mode === 'robot' ? `<div class="card">${sw('x.robot.enabled', 'Zeichenroboter aktivieren', 'Ein Roboterarm zeichnet das Gästefoto live als Strichzeichnung auf Papier')}
+          : sub.mode === 'robot' ? `<div class="card">${sw('x.robot.enabled', 'Zeichenroboter aktivieren', 'Ein Roboterarm zeichnet das Gästefoto live als Strichzeichnung auf Papier. Ist er an, gibt es für die Gäste nur die Zeichnung.')}
               <p style="color:#777;font-size:13px">Themen, „Nur die Köpfe“ und eigene Themen stellst du auf der eigenen Seite „Zeichenroboter“ ein (im Menü unter Aufnahme, direkt nach AI-Fotos).</p>
               <button class="btn pri" data-a="go" data-pg="robot">Zum Zeichenroboter ›</button></div>`
           : `<div class="card">${sw('modes.video', 'Videomodus aktivieren', 'Nehmen Sie ein Video mit Ton auf')}</div>
@@ -1923,11 +1924,12 @@
       },
       // Zeichenroboter mit eigener Seite (Betreiber 14.11.2026: „in AI auch einen Platz nur für Zeichenroboter-Sachen“)
       robot() {
-        return `${titleSw('Zeichenroboter')}<p class="sub" style="margin:-6px 0 14px;color:#6b6b78">Der Arm zeichnet die Gäste live als Strichzeichnung – mit Themen wie bei den AI-Fotos</p>` + `<div class="card">${sw('x.robot.enabled', 'Zeichenroboter aktivieren', 'Ein Roboterarm zeichnet das Gästefoto live als Strichzeichnung auf Papier')}
-              <p style="color:#777;font-size:13px">Gäste wählen an der Fotobox „Zeichnung“, machen ein Foto, die KI macht daraus eine Strichzeichnung und der Arm zeichnet sie live aufs Blatt. Im Zeichnungs-Modus wird nicht gedruckt und nichts geteilt – die Gäste nehmen das Blatt mit.</p>
+        return `${titleSw('Zeichenroboter')}<p class="sub" style="margin:-6px 0 14px;color:#6b6b78">Der Arm zeichnet die Gäste live als Strichzeichnung – mit Themen wie bei den AI-Fotos</p>` + `<div class="card">${sw('x.robot.enabled', 'Zeichenroboter aktivieren', 'Ein Roboterarm zeichnet das Gästefoto live als Strichzeichnung auf Papier. Ist er an, gibt es für die Gäste nur die Zeichnung.')}
+              <p style="color:#777;font-size:13px">Gäste machen an der Fotobox ein Foto, die KI macht daraus eine Strichzeichnung und der Arm zeichnet sie live aufs Blatt. Ist das an, gibt es für die Gäste nur noch „Zeichnung“ (Foto, GIF und Video sind dann aus). Es wird nicht gedruckt – die Gäste nehmen das Blatt mit. Jede Zeichnung erscheint in der Galerie auf dem Startbildschirm und lässt sich per QR-Code aufs Handy holen.</p>
               <p style="color:#777;font-size:13px">Blatt, Stift, Versatz und Geschwindigkeit stellst du an der Fotobox ein: Einstellungen → Extras → Zeichenroboter (Arm per USB, Rotrics DexArm).</p></div>
-            <div class="card">${sel('x.robot.cut', 'Was wird gezeichnet?', [['simple', 'Einfache Karikatur (schnell gezeichnet)'], ['photo', 'Schlichte Strichzeichnung (wie auf dem Foto)'], ['scene', 'Karikatur mit Szene (wie ein Ausmalbild)'], ['heads', 'Nur die Köpfe'], ['bigheads', 'Ganzer Körper mit großen Köpfen']])}
-              <p style="color:#777;font-size:13px;margin:6px 0 0">${(S.x.robot.cut || 'simple') === 'simple' ? 'Die KI zeichnet die Gäste als lustige Karikatur mit großem Kopf und kleinem Körper – mit wenigen, dicken Linien. Der Arm ist damit meist in zwei bis drei Minuten fertig.' : S.x.robot.cut === 'photo' ? 'Der Arm zeichnet die Personen so, wie sie auf dem Foto sind – nur die Konturen, keine Karikatur. Das gewählte Thema kommt als Verkleidung dazu.' : S.x.robot.cut === 'scene' ? 'Die KI zeichnet die Personen als Karikatur mit großem Kopf und ganzer Figur, dazu eine einfache Szene zum gewählten Thema – wie ein Ausmalbild. Die Gesichter bleiben erkennbar.' : S.x.robot.cut === 'bigheads' ? 'Die Fotobox entfernt den Hintergrund, die KI zeichnet die ganze Person mit großem Kopf auf kleinem Körper – wie eine Karikatur. Danach kommt das gewählte Thema dazu.' : 'Die Fotobox erkennt die Gesichter auf dem Foto (auch vom iPad), schneidet auf die Köpfe zu und entfernt den Hintergrund. Erst dann bekommt das Bild das gewählte Thema.'}</p></div>
+            <div class="card">${sw('x.robot.phone', 'Gäste schicken ein Foto vom eigenen Handy', 'Auf dem Startbildschirm erscheint unten rechts ein QR-Code. Gäste scannen ihn, machen ein Foto oder wählen eins aus dem Handy, suchen das Thema aus und sehen ihren Platz in der Reihe. Der Code gilt nur für dieses Ereignis.')}</div>
+            <div class="card">${sel('x.robot.cut', 'Was wird gezeichnet?', [['simple', 'Einfache Karikatur (schnell gezeichnet)'], ['mini', 'Großer Kopf, kleiner Körper'], ['photo', 'Schlichte Strichzeichnung (wie auf dem Foto)'], ['scene', 'Karikatur mit Szene (wie ein Ausmalbild)'], ['heads', 'Nur die Köpfe'], ['bigheads', 'Ganzer Körper mit großen Köpfen']])}
+              <p style="color:#777;font-size:13px;margin:6px 0 0">${(S.x.robot.cut || 'simple') === 'simple' ? 'Die KI zeichnet die Gäste als lustige Karikatur mit großem Kopf und kleinem Körper – mit wenigen, dicken Linien. Der Arm ist damit meist in zwei bis drei Minuten fertig.' : S.x.robot.cut === 'mini' ? 'Die KI zeichnet nur die Köpfe der Gäste, gut erkennbar. Darunter kommt ein fertiger kleiner Körper zum gewählten Thema. Der Arm zeichnet erst die Köpfe, dann die Körper – etwa eine Minute pro Person. Eigene Themen werden als Einfache Karikatur gezeichnet.' : S.x.robot.cut === 'photo' ? 'Der Arm zeichnet die Personen so, wie sie auf dem Foto sind – nur die Konturen, keine Karikatur. Das gewählte Thema kommt als Verkleidung dazu.' : S.x.robot.cut === 'scene' ? 'Die KI zeichnet die Personen als Karikatur mit großem Kopf und ganzer Figur, dazu eine einfache Szene zum gewählten Thema – wie ein Ausmalbild. Die Gesichter bleiben erkennbar.' : S.x.robot.cut === 'bigheads' ? 'Die Fotobox entfernt den Hintergrund, die KI zeichnet die ganze Person mit großem Kopf auf kleinem Körper – wie eine Karikatur. Danach kommt das gewählte Thema dazu.' : 'Die Fotobox erkennt die Gesichter auf dem Foto (auch vom iPad), schneidet auf die Köpfe zu und entfernt den Hintergrund. Erst dann bekommt das Bild das gewählte Thema.'}</p></div>
             <h2>Themen für Gäste</h2><div class="card">${sw('x.robot.guestPick', 'Gäste wählen das Thema', 'Vor dem Foto erscheint die Themen-Auswahl. Aus: das erste gewählte Thema gilt')}${sw('x.robot.random', 'Zufälliges Thema', 'Ohne Gästewahl bekommt jeder Gast ein zufälliges Thema aus der Auswahl')}${sw('x.robot.names', 'Motiv-Namen anzeigen', 'Name unter jedem Bild in der Auswahl der Gäste (Fotobox und iPad)')}${text('x.robot.header', 'Überschrift der Auswahl', 'Wähle ein Thema')}
               ${(() => { const sel = rbSel(), av = [...DRAW_THEMES.map(t => t.id), ...rbCustom().map(c => c.id)].filter(id => !sel.includes(id)).map(rbItem).filter(Boolean);
                 const tile = (it, n) => `<button class="rbt" draggable="true" data-rbid="${esc(it.id)}" data-a="${n == null ? 'rb-add' : 'rb-none'}" data-id="${esc(it.id)}" data-kw="${esc(it.kw)}" ${n == null && rbq && !it.kw.includes(rbq) ? 'hidden' : ''} title="${n == null ? 'Antippen oder nach rechts ziehen' : 'Ziehen zum Umsortieren'}">
@@ -2631,8 +2633,7 @@
   // Ohne Standard-Voreinstellung übernimmt ein neues Ereignis dessen ABLAUF (lastFlow) – nur allgemeine Einstellungen, nichts was zu einem
   // bestimmten Ereignis gehört (Layouts, Start-/Teilen-Bilder, Mosaik-Bild, Begrüßungsvideo, Logos, Texte, Passwort, Codes).
   // Sonder-Ereignisse (Live-Karikatur, 360°, nur Zeichenroboter) zählen nicht – sonst wäre ein neues Foto-Ereignis plötzlich eins davon.
-  const PHOTO_MODES = ['single', 'strip', 'grid'];
-  const evSpecial = s => !!(s?.x?.caricature?.on || s?.x?.slowmo?.enabled || (s?.x?.robot?.enabled && !PHOTO_MODES.some(k => s?.modes?.[k])));
+  const evSpecial = s => !!(s?.x?.caricature?.on || s?.x?.slowmo?.enabled || s?.x?.robot?.enabled); // Zeichenroboter an = nur Zeichnung (19.12.2026)
   // Countdown und Aufnahme-Arten NICHT (Betreiber 21.11.2026: „neues Ereignis nur Aufnahme-Art Foto an und Countdown immer 5 Sekunden,
   // Kunden sollen später selber ändern können“) – die setzt der Dialog für jedes neue Ereignis (NEW_EVENT)
   const FLOW_KEYS = ['countdownNext', 'between', 'autoReturn', 'sound', 'mirror', 'mirrorPhoto', 'cropLive', 'faces', 'liveView', 'gifFrames', 'gifDelay',
@@ -2659,7 +2660,7 @@
     ['FOTO', 'mirror', 'smartphone', 'MIRROR BOOTH', 'Interaktive Sprachansagen und Animationen während der Aufnahme', { voice: true }],
     ['VIDEO', 'slowmo', 'film', '360 / SLOW-MO', 'Zeitlupen-Videos mit Tempo-Rampen', { modes: { single: false, strip: false, grid: false, gif: false, boomerang: false, video: false }, x: { slowmo: { enabled: true } } }],
     ['VIDEO', 'video', 'video', 'VIDEO BOOTH', 'Videos mit Ton aufnehmen – für ein Video-Gästebuch', { modes: { single: false, strip: false, grid: false, gif: false, boomerang: false, video: true }, videoSecs: 15, videoAudio: true }],
-    ['ZEICHNEN', 'robot', 'pen', 'ZEICHENROBOTER', 'Ein Roboterarm zeichnet die Gäste live als Strichzeichnung auf Papier – kein Druck, kein Teilen',
+    ['ZEICHNEN', 'robot', 'pen', 'ZEICHENROBOTER', 'Ein Roboterarm zeichnet die Gäste live als Strichzeichnung auf Papier – Zeichnungen per QR-Code aufs Handy',
       { modes: { single: false, strip: false, grid: false, gif: false, boomerang: false, video: false }, x: { robot: { enabled: true, cut: 'simple', guestPick: true } } }]
   ];
   function newEventDialog(events, onPick, opts = {}) {
@@ -2718,9 +2719,9 @@
   // gleich wie in der Fotobox (app/index.html, Test ai-event.test.js): Einfache Karikatur (Vorgabe seit 16.12.2026) und Grundsatz für „Eigener Stil“
   const RB_SIMPLE = 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: eine einfache, lustige Karikatur mit dickem Filzstift. Am wichtigsten: Jede Person ist sofort wiedererkennbar – eigene Kopf- und Gesichtsform, Frisur und Haarlänge wie auf dem Foto, Augen, Augenbrauen, Nase, Mund und Lächeln, Bart als Umrissform; im Gesicht nichts dazuerfinden. Reihenfolge von links nach rechts wie auf dem Foto. Wackelkopf-Figur: riesiger Kopf, größer als der restliche Körper, auf kleinem Körper. Kleidung und Gegenstände kommen vom Thema, nur als Umriss. Haare als große Form ohne Strähnen. Hintergrund nur, wenn das Thema ihn nennt, dann als grobe Silhouette ohne Fenster und Verzierungen; sonst weiß. Nur dicke, glatte, durchgehende schwarze Konturen, keine Punkte, Stoppeln, Schraffur, Grautöne oder Flächen, kein Text, keine Logos, weißer Rand, nichts angeschnitten.'; // 16.12.2026 abends (Betreiber: „die Personen sehen ganz anders aus“): Ähnlichkeit zuerst, Reihenfolge wie auf dem Foto, nichts dazuerfinden
   const RB_OWN = 'Wandle das Foto in eine saubere schwarze Strichzeichnung um, die ein Roboterarm mit einem Stift zeichnet: nur schwarze, glatte, durchgehende Konturen auf reinweißem Grund, so wenige Linien wie möglich, keine Schraffur, keine Grautöne, keine Flächen, keine Farben, kein Text, kein Rahmen, weißer Rand, nichts angeschnitten. Die Gesichter bleiben sofort erkennbar. Stil und Inhalt:';
-  const RB_CUTS = ['simple', 'scene', 'heads', 'bigheads', 'photo'];
+  const RB_CUTS = ['simple', 'mini', 'scene', 'heads', 'bigheads', 'photo'];
   // Grundstil eines eigenen Themas (c.base) oder des Ereignisses (x.robot.cut) – wie rbCut(theme) in der Fotobox
-  const rbCutOf = (c, R) => (c?.base === 'own' || RB_CUTS.includes(c?.base)) ? c.base : RB_CUTS.includes(R?.cut) ? R.cut : 'simple';
+  const rbCutOf = (c, R) => (c?.base === 'own' || RB_CUTS.includes(c?.base)) ? c.base : R?.cut === 'mini' ? 'simple' : RB_CUTS.includes(R?.cut) ? R.cut : 'simple'; // eigene Themen haben keinen fertigen Körper
   const RB_BIGHEADS = 'Zeige die Personen in ganzer Figur von Kopf bis Fuß, aber mit stark vergrößerten Köpfen auf einem kleinen Körper (der Kopf etwa so groß wie der restliche Körper), wie eine freundliche Karikatur; die Gesichter bleiben sofort erkennbar.'; // gleich wie in der Fotobox (index.html)
   const rbPromptFor = (cut, extra = '') => { const head = cut === 'own' ? RB_OWN : cut === 'scene' ? RB_SCENE : cut === 'simple' ? RB_SIMPLE : RB_PROMPT + (cut === 'bigheads' ? ' ' + RB_BIGHEADS : ''),
     tail = ['scene', 'simple', 'own'].includes(cut) ? '' : ' Die Verkleidung und Szene ebenfalls nur als saubere Konturen, ohne Flächen und Schraffur.', t = String(extra || '').trim(); // Szene/Einfach/Eigen: steht schon im Stil-Text, der Platz gehört dem Thema
@@ -2764,7 +2765,7 @@
     ['captain', 'Kapitän', '⚓', '#0b2545,#13315c', 'Zeige die Personen als Kapitäne mit Mütze und Steuerrad, Wellen angedeutet.'],
     ['detective', 'Detektiv', '🕵️', '#2b1055,#7597de', 'Zeige die Personen als Detektive mit Hut, Mantel und Lupe.'],
     ['angel', 'Engel', '😇', '#fdfbfb,#ebedee', 'Zeige die Personen als Engel mit Flügeln und Heiligenschein, kleine Wolken.'],
-  ].map(([id, name, icon, bg, prompt]) => ({ id, name, icon, bg, prompt, thumb: 'draw-themes/' + id + '.jpg', kw: DRAW_KW[id] || '' })); // Vorschaubild: mit dem Testpaar erzeugt (14.11.2026, seit 16.12.2026 im Stil „Einfache Karikatur“, quality low)
+  ].map(([id, name, icon, bg, prompt]) => ({ id, name, icon, bg, prompt, thumb: 'draw-themes/' + id + '.jpg', mthumb: 'mini-themes/' + id + '.jpg', kw: DRAW_KW[id] || '' })); // mthumb: Vorschau im Stil „Großer Kopf, kleiner Körper“ (19.12.2026) // Vorschaubild: mit dem Testpaar erzeugt (14.11.2026, seit 16.12.2026 im Stil „Einfache Karikatur“, quality low)
   // Eigene Themen: Hilfsfelder „ganzer Körper / Porträt“ und „Hintergrund“ werden an die Beschreibung gehängt (Fotobox, iPad und Vorschau im Dashboard gleich)
   // Eigenes Thema wie im Sketchbot-Vorbild (Betreiber 14.11.2026): Zeichenstil, Ausschnitt, Kleidung übernehmen, Figur, Handlung, Szene, Hintergrund.
   // Alles wird zu Sätzen an die Beschreibung gehängt (Fotobox, iPad und Vorschau im Dashboard gleich). Leere Felder fallen weg.
