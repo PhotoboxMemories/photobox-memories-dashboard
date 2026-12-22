@@ -1,6 +1,47 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.150": {
+   "date": "2026-12-22",
+   "notes": {
+    "de": [
+     "Die Fotobox reagiert schneller: Die Seiten im Menü öffnen deutlich zügiger, und jede Taste zeigt sofort, dass sie gedrückt wurde. Besonders auf älteren PCs ist das zu spüren.",
+     "„Event starten“ öffnet den Startbildschirm für die Gäste schneller, wenn die Kamera gerade eine Pause macht. Der Countdown läuft auf jedem PC genau im Sekundentakt.",
+     "Die Fotos im Hintergrund der Startseite stehen jetzt still. Das entlastet den PC.",
+     "Neue Versionen lädt die Fotobox von selbst nur noch herunter, wenn gerade keine Gäste da sind."
+    ],
+    "en": [
+     "The photo booth responds faster: menu pages open noticeably quicker, and every button shows immediately that it has been pressed. You will notice this most on older PCs.",
+     "“Start event” opens the guest start screen faster when the camera is taking a break. The countdown runs exactly second by second on every PC.",
+     "The photos in the background of the start page now stand still. This takes load off the PC.",
+     "The photo booth now downloads new versions on its own only when no guests are around."
+    ],
+    "tr": [
+     "Fotoğraf kabini daha hızlı tepki veriyor: Menü sayfaları belirgin şekilde daha çabuk açılıyor ve her düğme basıldığını hemen gösteriyor. Bu özellikle eski bilgisayarlarda fark edilir.",
+     "Etkinliği başlatma düğmesi, kamera moladayken misafirlerin başlangıç ekranını daha hızlı açıyor. Geri sayım her bilgisayarda tam saniyesinde ilerliyor.",
+     "Başlangıç sayfasının arka planındaki fotoğraflar artık sabit duruyor. Bu, bilgisayarın yükünü azaltıyor.",
+     "Fotoğraf kabini yeni sürümleri artık yalnızca o sırada misafir yokken kendiliğinden indiriyor."
+    ],
+    "es": [
+     "El fotomatón responde más rápido: las páginas del menú se abren con mucha más agilidad y cada botón muestra al instante que se ha pulsado. Se nota sobre todo en ordenadores antiguos.",
+     "El botón para iniciar el evento abre más rápido la pantalla de inicio para los invitados cuando la cámara está en pausa. La cuenta atrás avanza segundo a segundo con exactitud en cualquier ordenador.",
+     "Las fotos del fondo de la página de inicio ahora están quietas. Esto descarga el ordenador.",
+     "El fotomatón ahora solo descarga nuevas versiones por sí mismo cuando no hay invitados."
+    ],
+    "fr": [
+     "Le photobooth réagit plus vite : les pages du menu s'ouvrent nettement plus rapidement et chaque bouton montre aussitôt qu'il a été touché. C'est surtout sensible sur les PC plus anciens.",
+     "Le bouton pour démarrer l'événement ouvre plus vite l'écran d'accueil des invités lorsque l'appareil photo est en pause. Le compte à rebours avance exactement seconde par seconde sur tous les PC.",
+     "Les photos en arrière-plan de la page d'accueil sont désormais fixes. Cela soulage le PC.",
+     "Le photobooth ne télécharge plus de lui-même les nouvelles versions que lorsqu'il n'y a pas d'invités."
+    ],
+    "it": [
+     "Il photobooth reagisce più velocemente: le pagine del menu si aprono molto più in fretta e ogni pulsante mostra subito di essere stato premuto. Si nota soprattutto sui PC meno recenti.",
+     "Il pulsante per avviare l'evento apre più in fretta la schermata iniziale per gli ospiti quando la fotocamera è in pausa. Il conto alla rovescia procede esattamente secondo per secondo su ogni PC.",
+     "Le foto sullo sfondo della pagina iniziale ora sono ferme. Questo alleggerisce il PC.",
+     "Il photobooth ora scarica da solo le nuove versioni soltanto quando non ci sono ospiti."
+    ]
+   }
+  },
   "1.18.149": {
    "date": "2026-12-22",
    "notes": {
