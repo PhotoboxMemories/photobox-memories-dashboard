@@ -1,6 +1,29 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.149": {
+   "date": "2026-12-22",
+   "notes": {
+    "de": [
+     "Bildschirm im Hochformat: Auf der Startseite der Fotobox sind jetzt immer alle Knöpfe zu sehen. „Sperren“, „Testlauf“ und „Event starten“ stehen groß in einer eigenen Zeile. Auch die Einstellungen und der Bildschirm zum Teilen passen sich schmalen Bildschirmen an."
+    ],
+    "en": [
+     "Portrait screens: all buttons on the photo booth start page are now always visible. “Lock”, “Test run” and “Start event” have their own row with large buttons. The settings and the sharing screen also adapt to narrow screens."
+    ],
+    "tr": [
+     "Dikey ekran: Fotoğraf kabininin başlangıç sayfasındaki tüm düğmeler artık her zaman görünüyor. Kilitleme, test ve etkinliği başlatma düğmeleri kendi satırında büyük olarak yer alıyor. Ayarlar ve paylaşım ekranı da dar ekranlara uyum sağlıyor."
+    ],
+    "es": [
+     "Pantallas en vertical: todos los botones de la página de inicio del fotomatón ahora se ven siempre. Los botones para bloquear, hacer una prueba e iniciar el evento tienen su propia fila y son grandes. Los ajustes y la pantalla para compartir también se adaptan a pantallas estrechas."
+    ],
+    "fr": [
+     "Écrans en format portrait : tous les boutons de la page d'accueil du photobooth sont désormais toujours visibles. Les boutons pour verrouiller, faire un essai et démarrer l'événement ont leur propre ligne, en grand. Les réglages et l'écran de partage s'adaptent aussi aux écrans étroits."
+    ],
+    "it": [
+     "Schermi in verticale: tutti i pulsanti della pagina iniziale del photobooth ora sono sempre visibili. I pulsanti per bloccare, fare una prova e avviare l'evento hanno una riga propria e sono grandi. Anche le impostazioni e la schermata di condivisione si adattano agli schermi stretti."
+    ]
+   }
+  },
   "1.18.148": {
    "date": "2026-12-19",
    "notes": {
