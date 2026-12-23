@@ -1,6 +1,70 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.152": {
+   "date": "2026-12-23",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Karikaturen füllen jetzt das eingestellte Blatt, auch bei Fotos im Querformat. Vorher standen sie manchmal klein in der Mitte.",
+     "Zeichenroboter: schönere Zeichnungen mit kräftigen Augenbrauen, klaren Augen und glatten, durchgehenden Linien. In den Karikaturen sind die Personen von Kopf bis Fuß zu sehen.",
+     "Dashboard: Die Seite „Zeichenroboter“ ist neu gestaltet – mit großen Bildern, Gruppen zum schnellen Finden, allen Zeichenstilen als Beispielbild und einer großen Vorschau für eigene Themen.",
+     "Eigene Themen für den Zeichenroboter: Ausschnitt, Figur und Handlung werden jetzt zuverlässig gezeichnet."
+    ],
+    "en": [
+     "Drawing robot: caricatures now fill the selected sheet, even with landscape photos. Before, they were sometimes small in the middle.",
+     "Drawing robot: nicer drawings with strong eyebrows, clear eyes and smooth, continuous lines. Caricatures show people from head to toe.",
+     "Dashboard: the “Drawing robot” page has a new design – with large pictures, groups for finding themes quickly, all drawing styles shown as example pictures and a large preview for your own themes.",
+     "Your own themes for the drawing robot: framing, character and action are now drawn reliably."
+    ],
+    "tr": [
+     "Çizim robotu: Karikatürler artık yatay fotoğraflarda da ayarlanan kağıdı dolduruyor. Önceden bazen ortada küçük duruyorlardı.",
+     "Çizim robotu: Belirgin kaşlar, net gözler ve düzgün, kesintisiz çizgilerle daha güzel çizimler. Karikatürlerde kişiler baştan ayağa görünüyor.",
+     "Panel: “Çizim robotu” sayfası yeniden tasarlandı – büyük resimler, temaları hızlı bulmak için gruplar, örnek resimle tüm çizim stilleri ve kendi temaların için büyük bir önizleme.",
+     "Çizim robotu için kendi temaların: Kesit, karakter ve eylem artık güvenilir şekilde çiziliyor."
+    ],
+    "es": [
+     "Robot dibujante: las caricaturas llenan ahora la hoja elegida, también con fotos en horizontal. Antes a veces quedaban pequeñas en el centro.",
+     "Robot dibujante: dibujos más bonitos, con cejas marcadas, ojos claros y líneas suaves y continuas. En las caricaturas, las personas se ven de pies a cabeza.",
+     "Panel: la página «Robot dibujante» tiene un nuevo diseño, con imágenes grandes, grupos para encontrar temas rápido, todos los estilos de dibujo con imagen de ejemplo y una vista previa grande para tus propios temas.",
+     "Temas propios para el robot dibujante: el encuadre, el personaje y la acción se dibujan ahora de forma fiable."
+    ],
+    "fr": [
+     "Robot dessinateur : les caricatures remplissent désormais la feuille choisie, même avec des photos en paysage. Avant, elles étaient parfois petites au milieu.",
+     "Robot dessinateur : des dessins plus beaux, avec des sourcils marqués, des yeux nets et des traits lisses et continus. Dans les caricatures, les personnes sont visibles de la tête aux pieds.",
+     "Tableau de bord : la page « Robot dessinateur » a été repensée – grandes images, groupes pour trouver vite un thème, tous les styles de dessin en images d’exemple et un grand aperçu pour vos propres thèmes.",
+     "Vos thèmes personnels pour le robot dessinateur : le cadrage, le personnage et l’action sont maintenant dessinés de façon fiable."
+    ],
+    "it": [
+     "Robot disegnatore: ora le caricature riempiono il foglio impostato, anche con foto orizzontali. Prima a volte erano piccole al centro.",
+     "Robot disegnatore: disegni più belli, con sopracciglia marcate, occhi chiari e linee morbide e continue. Nelle caricature le persone si vedono dalla testa ai piedi.",
+     "Dashboard: la pagina «Robot disegnatore» ha un nuovo aspetto, con immagini grandi, gruppi per trovare subito i temi, tutti gli stili di disegno con immagine di esempio e una grande anteprima per i tuoi temi.",
+     "I tuoi temi per il robot disegnatore: inquadratura, personaggio e azione ora vengono disegnati in modo affidabile."
+    ]
+   }
+  },
+  "1.18.151": {
+   "date": "2026-12-22",
+   "notes": {
+    "de": [
+     "Layout-Auswahl: Die Kamera geht nicht mehr schon im Hintergrund an, während die Gäste noch ihr Layout aussuchen. Sie schaltet sich erst nach der Auswahl ein. Das schont die Kamera, und hinter der Auswahl ist kein Livebild mehr zu sehen."
+    ],
+    "en": [
+     "Layout selection: the camera no longer switches on in the background while guests are still choosing their layout. It only switches on after they have chosen. This is easier on the camera, and no live view shows behind the selection."
+    ],
+    "tr": [
+     "Düzen seçimi: Misafirler düzenlerini seçerken kamera artık arka planda açılmıyor. Ancak seçimden sonra açılıyor. Bu, kamerayı korur ve seçim ekranının arkasında canlı görüntü görünmez."
+    ],
+    "es": [
+     "Selección del diseño: la cámara ya no se enciende en segundo plano mientras los invitados eligen su diseño. Solo se enciende después de elegir. Así la cámara se cuida más y no se ve la imagen en vivo detrás de la selección."
+    ],
+    "fr": [
+     "Choix de la mise en page : l'appareil photo ne s'allume plus en arrière-plan pendant que les invités choisissent leur mise en page. Il ne s'allume qu'après le choix. Cela ménage l'appareil, et aucune image en direct n'apparaît derrière la sélection."
+    ],
+    "it": [
+     "Scelta del layout: la fotocamera non si accende più in sottofondo mentre gli ospiti scelgono il layout. Si accende solo dopo la scelta. Così la fotocamera si affatica meno e dietro la selezione non si vede più l'immagine dal vivo."
+    ]
+   }
+  },
   "1.18.150": {
    "date": "2026-12-22",
    "notes": {
