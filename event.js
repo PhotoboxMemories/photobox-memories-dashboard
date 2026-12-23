@@ -817,7 +817,7 @@
     });
     $(root, '.navshade').addEventListener('click', () => root.classList.remove('navopen'));
     // Hilfe-Suche (hilfe.js, dieselbe wie in der Fotobox): Stichwort eintippen → wie man es einstellt, „Hingehen“ öffnet die Seite
-    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261223-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261223-2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const closeEditor = () => close(); // Editor schließen (für Themen auf den Hauptseiten, z. B. „Meine Lizenzen“)
     async function openHelp() {
       try { await helpLib(); } catch { return ctx.toast('Die Hilfe konnte nicht geladen werden.'); }
@@ -1785,7 +1785,7 @@
         ${S.x.robot.guestPick || S.x.robot.random ? '' : '<p class="rbnote">Die Gäste wählen nicht selbst: Alle bekommen das Thema mit der Nummer 1.</p>'}`;
     };
     const RB_LOOK = [['simple', 'Einfache Karikatur', 'Großer Kopf, kleiner Körper, wenige dicke Linien. Am schnellsten gezeichnet.'], ['scene', 'Karikatur mit Szene', 'Dazu ein kleiner Hintergrund passend zum Thema, wie ein Ausmalbild.'],
-      ['photo', 'Schlichte Strichzeichnung', 'So wie auf dem Foto, keine Karikatur.'], ['heads', 'Nur die Köpfe', 'Kopf und Schultern groß auf dem Blatt.'], ['bigheads', 'Ganzer Körper mit großen Köpfen', 'Die ganze Person, der Kopf etwas vergrößert.'], ['mini', 'Großer Kopf, fertiger Körper', 'Die KI zeichnet den Kopf, der Körper zum Thema ist fertig vorgezeichnet.']];
+      ['photo', 'Schlichte Strichzeichnung', 'So wie auf dem Foto, keine Karikatur.'], ['heads', 'Nur die Köpfe', 'Kopf und Schultern groß auf dem Blatt.'], ['bigheads', 'Ganzer Körper mit großen Köpfen', 'Die ganze Person, der Kopf etwas vergrößert.'], ['mini', 'Großer Kopf, fertiger Körper', 'Das Gesicht wie auf dem Foto, dazu ein kleiner Körper in der Kleidung des Themas.']];
     const rbStyles = () => `<p style="margin:0 0 14px;color:#4b4b57">So zeichnet der Arm die Gäste bei diesem Ereignis. Das gewählte Thema kommt als Verkleidung dazu.</p>
       <div class="rbstyles">${RB_LOOK.map(([k, n, d]) => `<button class="rbstyle ${(S.x.robot.cut || 'simple') === k ? 'on' : ''}" data-a="rb-cut" data-v="${k}"><span class="pic" style="background-image:url('${k === 'mini' ? 'mini-themes/superhero.jpg' : `draw-styles/${k}.jpg`}')"></span><span class="ok">${ICON('check', 18)}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
     const rbOpts = () => `<div class="rbsteps"><div><b><i>1</i> Foto</b>Der Gast macht ein Foto an der Fotobox, am iPad oder mit dem eigenen Handy.</div><div><b><i>2</i> Strichzeichnung</b>Die KI macht daraus eine Zeichnung im gewählten Stil und Thema.</div><div><b><i>3</i> Der Arm zeichnet</b>Der Gast nimmt das Blatt mit. Per QR-Code kommt die Zeichnung auch aufs Handy.</div></div>
@@ -2800,7 +2800,7 @@
   const RB_OWN = 'Wandle das Foto in eine saubere schwarze Strichzeichnung um, die ein Roboterarm mit einem Stift zeichnet: nur schwarze, glatte, durchgehende Konturen auf reinweißem Grund, so wenige Linien wie möglich, keine Schraffur, keine Grautöne, keine Flächen, keine Farben, kein Text, kein Rahmen, weißer Rand, nichts angeschnitten. Die Gesichter bleiben sofort erkennbar. Stil und Inhalt:';
   const RB_CUTS = ['simple', 'mini', 'scene', 'heads', 'bigheads', 'photo'];
   // Grundstil eines eigenen Themas (c.base) oder des Ereignisses (x.robot.cut) – wie rbCut(theme) in der Fotobox
-  const rbCutOf = (c, R) => (c?.base === 'own' || RB_CUTS.includes(c?.base)) ? c.base : R?.cut === 'mini' ? 'simple' : R?.cut === 'heads' && ['bigheads', 'full'].includes(c?.body) ? 'bigheads' : RB_CUTS.includes(R?.cut) ? R.cut : 'simple'; // eigene Themen haben keinen fertigen Körper
+  const rbCutOf = (c, R) => (c?.base === 'own' || RB_CUTS.includes(c?.base)) ? c.base : R?.cut === 'mini' ? 'simple' : R?.cut === 'heads' && ['bigheads', 'full'].includes(c?.body) ? 'bigheads' : RB_CUTS.includes(R?.cut) ? R.cut : 'simple'; // eigene Themen haben bei 'mini' keine Kleidung (MiniFigur.LOOK)
   const RB_BIGHEADS = 'Zeige die Personen in ganzer Figur von Kopf bis Fuß mit stark vergrößerten Köpfen auf kleinem Körper, wie eine freundliche Karikatur; die Gesichter bleiben sofort erkennbar.'; // gleich wie in der Fotobox (index.html)
   const rbPromptFor = (cut, extra = '') => { let head = cut === 'own' ? RB_OWN : cut === 'scene' ? RB_SCENE : cut === 'simple' ? RB_SIMPLE : RB_PROMPT + (cut === 'bigheads' ? ' ' + RB_BIGHEADS : ''),
     tail = ['scene', 'simple', 'own'].includes(cut) ? '' : ' Die Verkleidung und Szene ebenfalls nur als saubere Konturen, ohne Flächen und Schraffur.'; let t = String(extra || '').trim(); // Szene/Einfach/Eigen: steht schon im Stil-Text, der Platz gehört dem Thema

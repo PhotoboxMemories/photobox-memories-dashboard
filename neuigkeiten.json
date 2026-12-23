@@ -1,6 +1,35 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.153": {
+   "date": "2026-12-23",
+   "notes": {
+    "de": [
+     "Zeichenroboter, Stil „Großer Kopf, fertiger Körper“: Kopf und Körper sind jetzt eine zusammenhängende Figur. Hals, Schultern und Haare passen zusammen, jede Person trägt die Kleidung des Themas.",
+     "Alle 36 Themen haben in diesem Stil neue Vorschaubilder."
+    ],
+    "en": [
+     "Drawing robot, style “Big head, ready-made body”: head and body are now one connected figure. Neck, shoulders and hair fit together, and everyone wears the theme's clothing.",
+     "All 36 themes have new preview pictures in this style."
+    ],
+    "tr": [
+     "Çizim robotu, “Büyük baş, hazır vücut” stili: Baş ve vücut artık tek bir figür. Boyun, omuzlar ve saçlar birbirine uyuyor, herkes temanın kıyafetini giyiyor.",
+     "Bu stilde 36 temanın hepsinin yeni önizleme resimleri var."
+    ],
+    "es": [
+     "Robot dibujante, estilo «Cabeza grande, cuerpo ya hecho»: cabeza y cuerpo son ahora una sola figura. Cuello, hombros y pelo encajan, y cada persona lleva la ropa del tema.",
+     "Los 36 temas tienen nuevas imágenes de vista previa en este estilo."
+    ],
+    "fr": [
+     "Robot dessinateur, style « Grosse tête, corps tout prêt » : la tête et le corps forment maintenant une seule figure. Le cou, les épaules et les cheveux vont ensemble, et chacun porte la tenue du thème.",
+     "Les 36 thèmes ont de nouvelles images d'aperçu dans ce style."
+    ],
+    "it": [
+     "Robot disegnatore, stile «Testa grande, corpo già pronto»: testa e corpo sono ora un'unica figura. Collo, spalle e capelli stanno bene insieme e ogni persona indossa i vestiti del tema.",
+     "Tutti i 36 temi hanno nuove immagini di anteprima in questo stile."
+    ]
+   }
+  },
   "1.18.152": {
    "date": "2026-12-23",
    "notes": {
