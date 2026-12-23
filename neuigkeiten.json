@@ -1,6 +1,41 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.154": {
+   "date": "2026-12-23",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Eigene Produkte in der Zeichnung. Produktbild hochladen, die KI macht daraus eine Strichzeichnung, und der Arm zeichnet das Produkt bei den Gästen mit.",
+     "Den Platz wählst du selbst: in der Hand, auf dem Kopf, als Oberteil, alle sitzen darin, vor den Personen oder im Hintergrund. Zu finden unter Ereignis → Zeichenroboter → Produkte.",
+     "Papier mit Logo unten: An der Fotobox „Unten frei für Logo“ wählen – die Zeichnung passt sich von selbst an das Papier und die freie Fläche darüber an."
+    ],
+    "en": [
+     "Drawing robot: your own products in the drawing. Upload a product picture, the AI turns it into a line drawing, and the arm draws the product along with your guests.",
+     "You choose the place: in the hand, on the head, as a top, everyone sits inside, in front of the people or in the background. Find it under Event → Drawing robot → Products.",
+     "Paper with a logo at the bottom: choose “Bottom free for logo” on the photo booth – the drawing adapts by itself to the paper and the free area above."
+    ],
+    "tr": [
+     "Çizim robotu: Çizimde kendi ürünleriniz. Ürün resmini yükleyin, yapay zekâ onu çizgi resme dönüştürür, kol da ürünü misafirlerle birlikte çizer.",
+     "Yeri siz seçersiniz: elinde, başında, üst giysi olarak, herkes içinde oturur, kişilerin önünde veya arka planda. Etkinlik → Çizim robotu → Ürünler altında.",
+     "Altında logo olan kâğıt: Fotoğraf kabininde “Altta logo için boşluk” seçin – çizim kâğıda ve üstteki boş alana kendiliğinden uyar."
+    ],
+    "es": [
+     "Robot dibujante: tus productos en el dibujo. Sube una imagen del producto, la IA la convierte en un dibujo de líneas y el brazo dibuja el producto con los invitados.",
+     "Tú eliges el lugar: en la mano, en la cabeza, como camiseta, todos sentados dentro, delante de las personas o al fondo. Está en Evento → Robot dibujante → Productos.",
+     "Papel con logotipo abajo: elige «Abajo libre para el logotipo» en el fotomatón; el dibujo se adapta solo al papel y a la zona libre de arriba."
+    ],
+    "fr": [
+     "Robot dessinateur : vos produits dans le dessin. Importez une image du produit, l'IA en fait un dessin au trait et le bras dessine le produit avec les invités.",
+     "Vous choisissez la place : dans la main, sur la tête, comme haut, tout le monde est assis dedans, devant les personnes ou en arrière-plan. À trouver sous Événement → Robot dessinateur → Produits.",
+     "Papier avec logo en bas : choisissez « Bas libre pour le logo » sur le photobooth – le dessin s'adapte tout seul au papier et à la surface libre au-dessus."
+    ],
+    "it": [
+     "Robot disegnatore: i tuoi prodotti nel disegno. Carica un'immagine del prodotto, l'IA ne fa un disegno a linee e il braccio disegna il prodotto insieme agli ospiti.",
+     "Scegli tu la posizione: in mano, sulla testa, come maglia, tutti seduti dentro, davanti alle persone o sullo sfondo. Si trova in Evento → Robot disegnatore → Prodotti.",
+     "Carta con logo in basso: scegli “In basso libero per il logo” sul photobooth; il disegno si adatta da solo al foglio e alla zona libera sopra."
+    ]
+   }
+  },
   "1.18.153": {
    "date": "2026-12-23",
    "notes": {
