@@ -21,7 +21,7 @@
 
   // Kleidung je Thema; Mann und Frau getrennt, wo es einen Unterschied macht (die Fotobox weiß nicht, wer im Foto links steht)
   const LOOK = {
-    classic: 'dieselbe Kleidung wie auf dem Foto oder schlichte Freizeitkleidung, eine Hand winkt',
+    classic: 'schlichte Freizeitkleidung, eine Hand winkt',
     caricature: 'T-Shirt und Hose, beide Arme fröhlich in die Luft gestreckt',
     superhero: 'Superhelden-Anzug mit Umhang und einfachem Stern auf der Brust, Hände in den Hüften',
     football: 'Fußballtrikot, kurze Hose und Stutzen, ein Fuß auf einem Fußball',
@@ -58,13 +58,82 @@
     detective: 'Detektivhut auf dem Kopf, knielanger Trenchcoat mit Gürtel, Hose, eine Lupe in der Hand',
     angel: 'langes schlichtes Gewand, zwei kleine Flügel, ein Heiligenschein als Ring über dem Kopf',
   };
+  // Schlichter Hintergrund je Thema (Betreiber 23.12.2026: „Hintergrund muss auch sein, die sehen so leer aus, mache passende schlichte Hintergründe“).
+  // Nur wenige große Umrisse: Jede Einzelheit kostet Zeichenzeit (ein Blumenbogen mit Blättern brauchte am Arm fast 3 Minuten mehr). Die KI zeichnet ihn im
+  // selben Aufruf mit; eine fertige Kulisse hinter den Personen sah schlechter aus (Baumkrone hinter dem Kopf, halbe Häuser). x.robot.bg = false: ohne
+  const SCENE = {
+    classic: 'sanfte Hügellinie, ein runder Baum, zwei Wolken',
+    caricature: 'Zirkuszelt, Luftballons',
+    superhero: 'Hochhäuser als eine Umrisslinie ohne Fenster, ein Mond',
+    football: 'ein Fußballtor ohne Netz, Rasenlinie, zwei Wolken',
+    astronaut: 'Mondboden mit zwei Kratern, ein Planet mit Ring, drei Sterne',
+    pirate: 'Meer mit einer Wellenlinie, ein kleines Segelschiff, eine Palme',
+    chef: 'ein schlichter Herd mit einem Topf, darüber eine Dunstabzugshaube',
+    doctor: 'ein großes Herz mit Pulslinie an der Wand, eine Topfpflanze, Bodenlinie',
+    firefighter: 'ein einfaches Haus mit zwei großen Flammen, Bodenlinie',
+    police: 'Häuser als eine Umrisslinie ohne Fenster, eine Straßenlaterne',
+    soldier: 'ein Zelt, zwei Tannen, Hügellinie',
+    rockstar: 'Bühnenboden, zwei Scheinwerfer oben mit je zwei Lichtstrahlen',
+    dj: 'zwei große Lautsprecherboxen, oben eine schlichte Discokugel',
+    wedding: 'ein schlichter Torbogen aus zwei Linien, zwei große Herzen, Bodenlinie',
+    christmas: 'ein großer Tannenbaum mit Stern, Schneehügel, drei Sterne',
+    halloween: 'Vollmond, kahler Baum, zwei Fledermäuse als Umriss',
+    cowboy: 'zwei große Kakteen, ein Tafelberg, eine Sonne',
+    knight: 'eine Burg mit zwei Türmen und Fahne als Umriss, Hügellinie',
+    royal: 'zwei geraffte Vorhänge links und rechts, Bodenlinie',
+    robot: 'drei große Zahnräder, Bodenlinie',
+    manga: 'ein spitzer Berg, eine große Sonne, zwei Wolken',
+    comic: 'ein einziger riesiger gezackter Knall-Stern als Umriss, Bodenlinie',
+    surfer: 'eine Insel mit Palme, Wellenlinien, eine Sonne',
+    skier: 'zwei spitze Berge, zwei Tannen, Schneehügel',
+    pilot: 'ein Flughafen-Tower, zwei Wolken, Bodenlinie',
+    racer: 'ein einfacher Rennwagen von der Seite, zwei Wolken, Bodenlinie',
+    boxer: 'ein Boxring mit zwei Eckpfosten und drei Seilen',
+    dancer: 'Tanzboden als Bogenlinie, oben eine Girlande mit großen Wimpeln',
+    gardener: 'ein Gartenzaun, ein runder Baum, eine Sonne',
+    craftsman: 'ein einfaches Haus mit Dach, eine angelehnte Leiter',
+    scientist: 'ein Tisch mit zwei großen Glaskolben, ein Atom-Zeichen',
+    teacher: 'eine große leere Tafel, Bodenlinie',
+    farmer: 'eine Scheune, Hügellinie, eine Sonne',
+    captain: 'Meer mit einer Wellenlinie, ein Leuchtturm, zwei Möwen',
+    detective: 'zwei schlichte Häuser, eine Straßenlaterne, ein Mond',
+    angel: 'große Wolken unten und an den Seiten, drei Sterne',
+  };
+  // Für „Einfache Karikatur“ und „Karikatur mit Szene“ (rbPromptFor): Text des Themas + Hintergrund. Der angedeutete Hintergrund aus dem Thema fällt weg.
+  const behind = (id, prompt = '') => (String(prompt || '').replace(/,[^,.]*angedeutet[^.]*(?=\.)/, '') + ' Dahinter ganz schlicht, nur wenige große Umrisse: ' + (SCENE[id] || SCENE.classic) + '.').trim();
   // Muss mit „Wandle das Foto in eine saubere schwarze Strichzeichnung um“ beginnen (so erkennt ai-generate eine Strichzeichnung), höchstens 1200 Zeichen
   // Die Verkleidung steht vorn: Am Ende fehlte bei jedem zweiten Bild der Hut (geprüft 23.12.2026)
-  const prompt = (id, n = 0) => 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: eine lustige Karikatur mit dickem Filzstift. Jede Person ist komplett verkleidet: ' + (LOOK[id] || LOOK.classic) + '. '
+  const plain = (id, n = 0) => 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: eine lustige Karikatur mit dickem Filzstift. Jede Person ist komplett verkleidet: ' + (LOOK[id] || LOOK.classic) + '. '
     + 'Das Bild ist eine Vorlage: fotografierte Köpfe auf hellgrauen Körper-Schablonen. Zeichne alles neu, auch Gesichter und Haare, kein Stück Foto bleibt übrig. '
     + (n > 1 ? 'Alle ' + n + ' Personen werden ganze Figuren' : 'Jede Person wird eine ganze Figur') + ': großer Kopf am selben Platz in derselben Größe, kurzer Hals, kleiner Körper mit Beinen und Schuhen, so groß wie die Schablone; ihr Grau verschwindet. Frauen mit weiblicher Figur. Haarlänge wie auf dem Foto: kurz bleibt kurz, lang fällt vor die Schultern. '
     + 'Am wichtigsten: Jede Person ist sofort wiedererkennbar – Kopf- und Gesichtsform, Frisur, Augen, Augenbrauen, Nase, Mund und Lächeln wie auf dem Foto; niemanden dazuerfinden, angeschnittene Nachbarn weglassen. '
     + 'Haare und Vollbart innen immer weiß, nur als Umriss ohne Strähnen; Dreitagebart weglassen. Nur dicke, glatte, durchgehende schwarze Konturen, keine Punkte, Schraffur, Grautöne oder Flächen, kein Hintergrund, kein Text, weißer Rand, nichts angeschnitten.';
+
+  // Mit Hintergrund (Vorgabe): kürzere Sätze, damit auch die längste Kleidung samt Hintergrund unter 1200 Zeichen bleibt
+  const prompt = (id, n = 0, bg = true) => bg ? 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: lustige Karikatur mit dickem Filzstift. Jede Person ist komplett verkleidet: ' + (LOOK[id] || LOOK.classic) + '. '
+    + 'Das Bild ist eine Vorlage: fotografierte Köpfe auf hellgrauen Körper-Schablonen. Zeichne alles neu, auch Gesichter und Haare, kein Foto bleibt übrig. '
+    + (n > 1 ? 'Alle ' + n + ' Personen werden ganze Figuren' : 'Jede Person wird eine ganze Figur') + ': großer Kopf am selben Platz in derselben Größe, kurzer Hals, kleiner Körper mit Beinen und Schuhen wie die Schablone; ihr Grau verschwindet. Frauen mit weiblicher Figur. '
+    + 'Haarlänge wie auf dem Foto. Am wichtigsten: Jede Person ist sofort wiedererkennbar – Kopf- und Gesichtsform, Frisur, Augen, Brauen, Nase, Mund, Lächeln wie auf dem Foto; niemanden dazuerfinden. '
+    + 'Dahinter ganz schlicht, nur wenige große Umrisse: ' + (SCENE[id] || SCENE.classic) + '. '
+    + 'Haare und Vollbart innen immer weiß, nur als Umriss ohne Strähnen; Dreitagebart weglassen, Kinn und Wangen glatt. Nur dicke, glatte schwarze Konturen, keine Punkte, Schraffur, Grautöne oder Flächen, kein Text, weißer Rand, nichts angeschnitten.' : plain(id, n);
+
+  // Nur der Kopf kommt vom Foto (Betreiber 24.12.2026: „bei der Zeichnung soll nur der Kopf übernommen werden, der Rest nach Thema generiert“): Alle
+  // Karikaturen („Einfache Karikatur“, „Karikatur mit Szene“, eigene Themen) bekommen dieselbe Vorlage aus Köpfen und Körper-Schablonen. Vorher bekam die KI
+  // das ganze Foto und übernahm Kleidung und Haltung. Das ganze Foto braucht sie nur noch, wenn das eigene Thema die Kleidung vom Foto verlangt oder keine
+  // ganze Figur zeigt.
+  const headsOnly = text => !/Zeige nur die Köpfe mit|als Brustbild\.|bis zur Brust\.|Übernimm die Kleidung der Personen/.test(String(text || ''));
+  // Eigenes Thema: text = Beschreibung (EventWS.drawPrompt), bg = Hintergrund „Automatisch“ zeichnen. Ausführlich ist besser: Mit einem kurzen Satz zur
+  // Vorlage malte die KI bei jedem fünften Bild kleine Extra-Figuren unter die Köpfe (geprüft 24.12.2026). Nur lange Beschreibungen bekommen kürzere Sätze.
+  function own(text, n = 0, bg = true) {
+    let t = String(text || '').replace(/Zeige die Personen in ganzer Figur[^.]*\. ?/, '').replace(/Die Kleidung passt zur Figur\. ?/, '').trim(); if (t && !/[.!?]$/.test(t)) t += '.';
+    const back = /hintergrund/i.test(t) ? '' : /Szene:/.test(t) ? 'Kostüm gut erkennbar, nur der Hintergrund schlicht: wenige große Umrisse. ' : bg ? 'Dahinter ganz schlicht, nur wenige große Umrisse passend zum Thema. ' : 'Kein Hintergrund. ';
+    const make = (x, v) => 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: lustige Karikatur mit dickem Filzstift. ' + (x ? 'Thema: ' + x + ' ' : '') + 'Jede Person trägt von Hals bis Schuhe ein deutlich erkennbares Kostüm dazu' + (v ? ', Haltung und Gegenstände passen; Gesicht und Haare bleiben frei, keine Maske' : ', Gesicht frei') + '. '
+      + 'Das Bild ist eine Vorlage: fotografierte Köpfe auf hellgrauen Körper-Schablonen. Zeichne alles neu' + (v ? ', auch Gesichter und Haare' : '') + ', kein Foto bleibt übrig. '
+      + (n > 1 ? 'Alle ' + n + ' Personen werden ganze Figuren' : 'Jede Person wird eine ganze Figur') + ': großer Kopf am selben Platz' + (v ? ' in derselben Größe' : '') + ', kurzer Hals, kleiner Körper mit Beinen und Schuhen; ' + (v ? 'das Grau verschwindet. ' : 'kein Grau. ') + (v > 1 ? 'Frauen mit weiblicher Figur. Haarlänge wie auf dem Foto. ' : '')
+      + 'Jede Person ist ' + (v ? 'sofort ' : '') + 'wiedererkennbar – ' + (v ? 'Kopf- und Gesichtsform, Frisur, Augen, Brauen, Nase, Mund, Lächeln' : 'Gesicht und Frisur') + ' wie auf dem Foto; niemanden dazuerfinden. ' + back
+      + (v ? 'Haare und Vollbart innen weiß, nur als Umriss; Dreitagebart weglassen, Kinn und Wangen glatt. ' : 'Haare innen weiß; Dreitagebart weglassen, Kinn und Wangen glatt. ') + 'Nur dicke, glatte schwarze Konturen, keine Farben, Schraffur, Grautöne oder Flächen, kein Text, weißer Rand, nichts angeschnitten.';
+    return [make(t, 2), make(t, 1)].find(x => x.length <= 1199) || make(t.slice(0, 1198 - make('x', 0).length + 1), 0);
+  }
 
   // Mit Produkt (robot-product.js): das Produkt ist in der Vorlage schon an seinem Platz gezeichnet. Kürzere Sätze, damit auch die längste Kleidung
   // unter 1200 Zeichen bleibt; „kein weiterer Text“ statt „kein Text“, sonst fehlte die Aufschrift (geprüft 23.12.2026)
@@ -76,15 +145,16 @@
   };
   // n = Zahl der Personen (bei dreien fehlte sonst manchmal jemand), text = Aufschrift (sonst erfindet die KI auf kleinen Produkten einen Namen),
   // text = false: Der Name wäre auf diesem Blatt zu klein für den Stift, das Produkt bleibt ohne Schrift
-  function promptWith(id, place, n = 0, text = '') {
+  function promptWith(id, place, n = 0, text = '', bg = true) {
     const car = place === 'car', t = String(text || '').replace(/[„“”"\n]/g, ' ').trim().slice(0, 24);
-    const make = (frau, nachbar) => 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: lustige Karikatur mit dickem Filzstift. Jede Person ist verkleidet: ' + (LOOK[id] || LOOK.classic) + '. '
+    const make = (frau, nachbar, stift = 1) => 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: lustige Karikatur' + (stift ? ' mit dickem Filzstift' : '') + '. Jede Person ist verkleidet: ' + (LOOK[id] || LOOK.classic) + '. '
       + 'Das Bild ist eine Vorlage: ' + (n > 1 ? 'genau ' + n + ' ' : '') + 'fotografierte Köpfe ' + (car ? 'über einem Fahrzeug' : 'auf hellgrauen Körper-Schablonen') + '. Zeichne ' + (n > 1 ? 'alle ' + n + ' Personen' : 'alles') + ' neu, auch Gesichter und Haare, kein Foto bleibt übrig. '
       + 'Sehr wichtig: ' + (HOLD[place] || HOLD.hand) + ', gleiche Form und Größe, ' + (text === false ? 'Produkt ganz ohne Schrift. ' : t ? 'Aufschrift genau „' + t + '“. ' : 'gleiche Aufschrift. ')
       + (car ? 'Großer Kopf am selben Platz, kurzer Hals, kleine Schultern. ' : 'Jede Person wird eine ganze Figur: großer Kopf am selben Platz, kurzer Hals, kleiner Körper mit Beinen und Schuhen wie die Schablone; ihr Grau verschwindet. ') + (frau && !car ? 'Frauen mit weiblicher Figur. ' : '')
       + 'Haarlänge wie auf dem Foto. Jede Person ist sofort wiedererkennbar – Kopf- und Gesichtsform, Frisur, Augen, Brauen, Nase, Mund, Lächeln wie auf dem Foto; niemanden dazuerfinden' + (nachbar ? ', angeschnittene Nachbarn weglassen' : '') + '. '
-      + 'Haare und Vollbart innen weiß, nur als Umriss; Dreitagebart weglassen. Nur dicke, glatte schwarze Konturen, keine Schraffur, Grautöne oder Flächen, kein Hintergrund, kein weiterer Text, weißer Rand, nichts angeschnitten.';
-    return [make(1, 1), make(1, 0), make(0, 0)].find(x => x.length <= 1195) || make(0, 0);
+      + (bg ? 'Dahinter schlicht, wenige große Umrisse: ' + (SCENE[id] || SCENE.classic) + '. ' : '')
+      + 'Haare und Vollbart innen weiß, nur als Umriss; Dreitagebart weglassen. Nur dicke, glatte schwarze Konturen, keine Schraffur, Grautöne oder Flächen, ' + (bg ? '' : 'kein Hintergrund, ') + 'kein weiterer Text, weißer Rand, nichts angeschnitten.';
+    return [make(1, 1), make(1, 0), make(0, 0)].find(x => x.length <= 1195) || make(0, 0, 0);
   }
 
   // Körper-Schablone unter dem Kopf (Hals, Rumpf, Arme, Beine, Schuhe): Ohne sie hörte die Figur manchmal an der Hüfte auf (geprüft 23.12.2026).
@@ -142,10 +212,15 @@
   function someoneMissing(img, spots) {
     const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height, k = 400 / Math.max(iw, ih), c = canvas(iw * k, ih * k), x = c.getContext('2d', { willReadFrequently: true });
     x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); const d = x.getImageData(0, 0, c.width, c.height).data;
-    return (spots || []).some(s => {
-      let n = 0, all = 0; for (let b = Math.max(0, Math.round((s.y - s.ry) * c.height)); b < Math.min(c.height, (s.y + s.ry) * c.height); b++) for (let a = Math.max(0, Math.round((s.x - s.rx) * c.width)); a < Math.min(c.width, (s.x + s.rx) * c.width); a++) { all++; if (d[(b * c.width + a) * 4] < 150) n++; }
-      return all > 0 && n / all < .02;
-    });
+    return (spots || []).some(s => !faceAt(d, c.width, c.height, s));
+  }
+  // Ist an diesem Platz ein Gesicht? Seit es Hintergründe gibt (23.12.2026), reicht „irgendeine Linie“ nicht: Ein Gesicht mit Haaren verteilt sich über den
+  // ganzen Platz. Gemessen an 200 Gesichtern: mindestens 13 von 16 Feldern; wo jemand fehlte, oft nur 7–10 (Tafel, Zaun, Berge)
+  function faceAt(d, w, h, s) {
+    const x0 = (s.x - s.rx) * w, y0 = (s.y - s.ry) * h, cw = s.rx * w / 2, ch = s.ry * h / 2, cell = new Set();
+    for (let b = Math.max(0, Math.round(y0)); b < Math.min(h, y0 + ch * 4); b++) for (let a = Math.max(0, Math.round(x0)); a < Math.min(w, x0 + cw * 4); a++)
+      if (d[(b * w + a) * 4] < 150) cell.add(Math.min(3, Math.max(0, Math.floor((b - y0) / ch))) * 4 + Math.min(3, Math.max(0, Math.floor((a - x0) / cw))));
+    return cell.size >= 11;
   }
 
   // Hat die KI ein Stück Foto stehen lassen? Eine Strichzeichnung hat nur Linien: Grau gibt es dort höchstens an den Rändern der Linien, nie als Fläche.
@@ -161,5 +236,5 @@
     return n / (w * h);
   }
 
-  G.MiniFigur = { LOOK, prompt, promptWith, allFaces, pickFaces, montage, photoLeft, someoneMissing, greyArea, MAX };
+  G.MiniFigur = { LOOK, SCENE, behind, prompt, headsOnly, own, promptWith, allFaces, pickFaces, montage, photoLeft, someoneMissing, faceAt, greyArea, MAX };
 })(typeof window !== 'undefined' ? window : globalThis);

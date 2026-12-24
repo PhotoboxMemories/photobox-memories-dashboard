@@ -1,6 +1,76 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.156": {
+   "date": "2026-12-24",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Vom Foto kommt nur noch der Kopf. Kleidung, Körper und Haltung zeichnet die KI passend zum Thema, auch bei deinen eigenen Themen.",
+     "Spannender für die Gäste: Das Blatt auf dem Bildschirm beginnt leer und zeigt nur, was der Arm schon gezeichnet hat. Das fertige Bild erscheint erst danach in der Galerie.",
+     "Die Restzeit richtet sich jetzt nach dem echten Tempo deines Zeichenarms."
+    ],
+    "en": [
+     "Drawing robot: only the head now comes from the photo. The AI draws clothes, body and pose to match the theme, also for your own themes.",
+     "More exciting for guests: the sheet on the screen starts empty and shows only what the arm has already drawn. The finished picture appears in the gallery afterwards.",
+     "The remaining time now follows the real speed of your drawing arm."
+    ],
+    "tr": [
+     "Çizim robotu: Artık fotoğraftan yalnızca kafa alınıyor. Kıyafeti, vücudu ve duruşu yapay zekâ temaya uygun çiziyor; kendi temalarınızda da.",
+     "Misafirler için daha heyecanlı: Ekrandaki kâğıt boş başlar ve yalnızca kolun çizdiklerini gösterir. Bitmiş resim galeride ancak sonra görünür.",
+     "Kalan süre artık çizim kolunuzun gerçek hızına göre gösteriliyor."
+    ],
+    "es": [
+     "Robot dibujante: ahora solo la cabeza viene de la foto. La IA dibuja la ropa, el cuerpo y la postura según el tema, también en tus propios temas.",
+     "Más emocionante para los invitados: la hoja en la pantalla empieza vacía y muestra solo lo que el brazo ya ha dibujado. La imagen terminada aparece después en la galería.",
+     "El tiempo restante sigue ahora la velocidad real de tu brazo dibujante."
+    ],
+    "fr": [
+     "Robot dessinateur : seule la tête vient désormais de la photo. L'IA dessine la tenue, le corps et la pose selon le thème, aussi pour vos propres thèmes.",
+     "Plus de suspense pour les invités : la feuille à l'écran commence vide et ne montre que ce que le bras a déjà dessiné. L'image finie apparaît ensuite dans la galerie.",
+     "Le temps restant suit maintenant la vitesse réelle de votre bras dessinateur."
+    ],
+    "it": [
+     "Robot disegnatore: ora dalla foto viene solo la testa. L'IA disegna vestiti, corpo e posa secondo il tema, anche nei tuoi temi.",
+     "Più emozionante per gli ospiti: il foglio sullo schermo parte vuoto e mostra solo ciò che il braccio ha già disegnato. L'immagine finita appare dopo nella galleria.",
+     "Il tempo rimanente segue ora la velocità reale del tuo braccio disegnatore."
+    ]
+   }
+  },
+  "1.18.155": {
+   "date": "2026-12-24",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Karikaturen haben jetzt einen schlichten Hintergrund passend zum Thema, zum Beispiel Berge beim Skifahrer, ein Tor beim Fußball oder eine Burg beim Ritter.",
+     "Ein- und ausschalten unter Ereignis → Zeichenroboter → Zeichenstil. Bei eigenen Themen wählst du den Hintergrund direkt beim Thema.",
+     "Feuerwehr, Soldat und Handwerker sehen besser aus, und alle Themen haben neue Vorschaubilder."
+    ],
+    "en": [
+     "Drawing robot: caricatures now have a simple background to match the theme, for example mountains for the skier, a goal for football or a castle for the knight.",
+     "Switch it on and off under Event → Drawing robot → Drawing style. For your own themes you choose the background in the theme itself.",
+     "Firefighter, soldier and craftsman look better, and all themes have new preview pictures."
+    ],
+    "tr": [
+     "Çizim robotu: Artık karikatürlerde temaya uygun sade bir arka plan var; örneğin kayakçıda dağlar, futbolda bir kale veya şövalyede bir şato.",
+     "Etkinlik → Çizim robotu → Çizim stili altında açıp kapatabilirsiniz. Kendi temalarınızda arka planı doğrudan temada seçersiniz.",
+     "İtfaiyeci, asker ve usta daha güzel görünüyor; tüm temaların yeni önizleme resimleri var."
+    ],
+    "es": [
+     "Robot dibujante: ahora las caricaturas tienen un fondo sencillo a juego con el tema, por ejemplo montañas con el esquiador, una portería con el fútbol o un castillo con el caballero.",
+     "Se activa y desactiva en Evento → Robot dibujante → Estilo de dibujo. En tus propios temas eliges el fondo en el tema.",
+     "Bombero, soldado y artesano se ven mejor, y todos los temas tienen nuevas imágenes de vista previa."
+    ],
+    "fr": [
+     "Robot dessinateur : les caricatures ont maintenant un arrière-plan simple assorti au thème, par exemple des montagnes pour le skieur, un but pour le football ou un château pour le chevalier.",
+     "À activer ou désactiver sous Événement → Robot dessinateur → Style de dessin. Pour vos propres thèmes, vous choisissez l'arrière-plan dans le thème.",
+     "Pompier, soldat et artisan sont plus réussis, et tous les thèmes ont de nouvelles images d'aperçu."
+    ],
+    "it": [
+     "Robot disegnatore: ora le caricature hanno uno sfondo semplice adatto al tema, per esempio montagne per lo sciatore, una porta per il calcio o un castello per il cavaliere.",
+     "Si attiva e disattiva in Evento → Robot disegnatore → Stile di disegno. Nei tuoi temi scegli lo sfondo nel tema stesso.",
+     "Pompiere, soldato e artigiano sono più belli, e tutti i temi hanno nuove immagini di anteprima."
+    ]
+   }
+  },
   "1.18.154": {
    "date": "2026-12-23",
    "notes": {
