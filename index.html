@@ -13,7 +13,7 @@
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
 <script src="ad.js?v=20261206-1"></script>
-<script src="shop.js?v=20261225-2"></script>
+<script src="shop.js?v=20261225-3"></script>
 <script src="render.js?v=20261214-1"></script>
 <script src="advisor-anim.js?v=20261126-1"></script>
 <script src="mosaic.js?v=20261017-2"></script>
@@ -558,7 +558,7 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
           <p class="small muted" style="margin:0 0 8px">Der Preis ist das, was der Gast bezahlt, inklusive Umsatzsteuer und ohne Versand. Ein Produkt erscheint erst, wenn Preis und Produktnummer eingetragen sind und „Im Shop zeigen“ angehakt ist.</p>
           <details class="small muted" style="margin:0 0 10px"><summary style="cursor:pointer">Wo finde ich die Produktnummer?</summary><p style="margin:6px 0 0"><span>Gelato-Produktnummer: in Gelato unter „Produktkatalog“ Produkt und Größe wählen, dann unter der Beschreibung die „Product UID“ kopieren. Hoch- oder Querformat wählt der Shop selbst passend zum Foto.</span> <span>Printful: die Varianten-ID (eine Zahl) aus dem Printful-Katalog.</span> <span>Produkte ohne Nummer erscheinen nicht.</span></p></details>
           <div id="shProducts"></div>
-          <div class="row" style="margin-top:12px"><button class="btn" id="shAdd" type="button">+ Produkt</button><button class="btn" type="button" data-sh-new="framed">+ Foto im Rahmen A4</button><button class="btn" type="button" data-sh-new="blanket">+ <span>Fotodecke 76 × 102 cm</span></button><span style="flex:1"></span><a class="btn hidden" id="shTest" target="_blank" rel="noopener">Fotoseite ansehen</a><button class="btn primary" id="shSave" type="button">Speichern</button></div>
+          <div class="row" style="margin-top:12px"><button class="btn" id="shAdd" type="button">+ Produkt</button><span style="flex:1"></span><a class="btn hidden" id="shTest" target="_blank" rel="noopener">Fotoseite ansehen</a><button class="btn primary" id="shSave" type="button">Speichern</button></div>
           <h3 style="margin:22px 0 8px">Bestellungen</h3>
           <div class="small muted hidden" id="shCounts" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px"></div>
           <div class="tablewrap"><table>
@@ -1575,7 +1575,6 @@ async function loadShopCfg() {
   shRender(); shSums(); shServer(); shOrders(); shCounts(); shSampleLink();
 }
 // Fertige Vorschläge (Knöpfe unter der Liste): kommen ausgeschaltet dazu, bis die Druckprüfung gemacht ist
-const SH_NEW = { framed: { name: 'Foto im Rahmen A4', uid: '10449', cents: 4490 }, blanket: { name: 'Fotodecke 76 × 102 cm', uid: '22609', cents: 4990 } };
 function shRender() {
   shPr = null; // eine offene Druckprüfung verschwindet mit der alten Liste
   $('#shProducts').innerHTML = shCfg.products.map(p => `<div class="planrow" data-id="${esc(p.id)}">
@@ -1588,7 +1587,7 @@ function shRender() {
       <div class="row" style="margin-top:10px"><label class="row" style="margin:0;color:var(--fg);font-weight:400;font-size:14px"><input type="checkbox" data-f="on" ${p.on ? 'checked' : ''}> Im Shop zeigen</label>
         <span style="flex:1"></span><span class="small muted">${p.on && p.uid && p.cents ? '' : 'erscheint noch nicht'}</span><button class="btn small danger" type="button" data-sh-del>Entfernen</button></div>
       <div class="small" data-sh-sum style="margin-top:8px"></div>
-      ${SH_NEW[p.type] && !p.on ? '<p class="small" style="margin:8px 0 0;color:var(--warn)">Erst nach der Druckprüfung einschalten</p>' : ''}
+      ${['framed', 'blanket'].includes(p.type) && !p.on ? '<p class="small" style="margin:8px 0 0;color:var(--warn)">Erst nach der Druckprüfung einschalten</p>' : ''}
       <div data-sh-pr class="${p.provider === 'printful' ? '' : 'hidden'}" style="margin-top:10px"><button class="btn small" type="button" data-sh-check>Druck bei Printful prüfen</button><div data-sh-box></div></div></div>`).join('')
     || '<p class="small muted">Noch keine Produkte – mit „+ Produkt“ anlegen.</p>';
 }
@@ -1608,12 +1607,6 @@ function shCollect() {
     legal: { agb: $('#sh_agb').value, privacy: $('#sh_privacy').value, imprint: $('#sh_imprint').value, withdrawal: $('#sh_withdrawal').value }, products };
 }
 $('#shAdd').onclick = () => { shCfg = PM_SHOP.normalize(shCollect()); shCfg.products.push({ id: 'p' + Date.now().toString(36), type: 'mug', provider: 'printful', name: 'Tasse', cents: 0, uid: '', on: true, side: 'left' }); shRender(); shSums(); };
-document.querySelectorAll('[data-sh-new]').forEach(b => b.onclick = () => {
-  const type = b.dataset.shNew, n = SH_NEW[type], c = PM_SHOP.normalize(shCollect());
-  if (!PM_SHOP.TYPES.some(t => t[0] === type)) return toast('Bitte die Seite neu laden (Strg + F5) – ein Programmteil fehlt noch.', 5000);
-  if (c.products.some(p => p.uid === n.uid)) return toast('Dieses Produkt steht schon in der Liste.', 4000);
-  shCfg = c; shCfg.products.push({ id: 'p' + Date.now().toString(36), type, provider: 'printful', name: n.name, cents: n.cents, uid: n.uid, on: false, side: 'left' }); shRender(); shSums();
-});
 $('#shProducts').addEventListener('click', e => {
   const ck = e.target.closest('[data-sh-check]'), ps = e.target.closest('[data-sh-pos]');
   if (ck) return shCheck(ck.closest('.planrow'));

@@ -114,6 +114,10 @@
   // Wo das Foto ohne eigene Platzierung sitzt: die Standard-Vorlage (Tasse „Vorderseite“, sonst „Füllen“).
   // side: 'left'/'right' (Einstellung des Betreibers) oder gleich view als Zahl
   const defaultPlace = (type, ia, A, side) => ({ ...presets(type, ia, A, viewOf(side))[0].place });
+  // Reicht die Auflösung? Pixel des Fotos je Zoll in der Standardlage (dpi: so rechnet Printful die Druckdatei). Unter 100 sieht man es dem
+  // Produkt an: ein Fotostreifen (600 px breit) auf dem Mauspad hätte 67, ein übliches Fotobox-Foto (1200 × 1800) hat dort 133, auf der Tasse über 400.
+  const MIN_DPI = 100, DPI = { blanket: 150 };
+  const sharp = (type, iw, ih, area, side) => !(iw > 0 && ih > 0 && area) || iw * (DPI[type] || 300) / (defaultPlace(type, iw / ih, area[0] / area[1], side).w * area[0]) >= MIN_DPI;
   // Geometrie der Vorschau in Anteilen der Leinwand (0…1): at(X, Y) → [u, v] auf der Druckfläche (Verschieben mit dem Finger),
   // xy(u, v) → [X, Y] (Hilfslinien). real = mit echtem Produktfoto, sonst nur die flache Druckfläche.
   function geom(type, A, view, real = true) {
@@ -268,5 +272,5 @@
   function addCss(doc = document) { if (cssDone && doc === document) return; const s = doc.createElement('style'); s.textContent = CSS; doc.head.appendChild(s); if (doc === document) cssDone = true; }
 
   G.PM_SHOP = { TYPES, MODES, VATS, PROVIDERS, SIDES, DEFAULTS, normalize, legalOk, active, price, path, detail, delivery, mockup, drawReal, addCss, esc,
-    REAL, VIEWS, viewOf, loadImg, defaultPlace, presets, geom, paint, keep, wrap };
+    REAL, VIEWS, viewOf, loadImg, sharp, defaultPlace, presets, geom, paint, keep, wrap };
 })(typeof window !== 'undefined' ? window : globalThis);

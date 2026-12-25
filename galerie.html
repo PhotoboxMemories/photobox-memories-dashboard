@@ -272,7 +272,7 @@
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
 <script src="ad.js?v=20261206-1"></script>
-<script src="shop.js?v=20261225-2"></script>
+<script src="shop.js?v=20261225-3"></script>
 <script>
 (function () {
   'use strict';
@@ -463,6 +463,8 @@
     const eur = c => PM_SHOP.price(c, LOC);
     // Gedruckt wird das Original-Foto ohne Rahmen (bei mehreren Fotos wählt der Gast). Ältere Fotos ohne Original: das fertige Foto.
     let n = Math.min(8, Math.max(0, s.originals | 0));
+    // Ohne Original wird das fertige Foto gedruckt: nur anbieten, was damit scharf genug wird (z. B. kein Mauspad für schmale Fotostreifen)
+    if (!n) { await im.decode?.().catch(() => {}); s.products = s.products.filter(p => PM_SHOP.sharp(p.type, im.naturalWidth, im.naturalHeight, p.area, p.side)); if (!s.products.length) return; }
     const oBase = single.replace(/\.(jpe?g|png)$/i, ''), thumbOf = k => k ? url(`${oBase}_o${k}t.jpg`) : main, bigOf = k => url(`${oBase}_o${k}.jpg`);
     // Foto k laden: die Vorschau (sonst ihre Notfall-Kopie). Fehlt die Vorschau eines Originals noch – die Fotobox lädt sie erst
     // nach dem Original hoch –, das Original selbst; FULL merkt sich solche Bilder (dann ist auch die Druckqualität bekannt).
