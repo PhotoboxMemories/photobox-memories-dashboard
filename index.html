@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261224-2';</script>
+<script>window.I18N_V = '20261225-1';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
@@ -30,7 +30,8 @@
 <script src="designs.js?v=20261123-1"></script>
 <script src="foto-aufgaben.js?v=20261108-1"></script>
 <script src="fernwartung.js?v=20261113-2"></script>
-<script src="event.js?v=20261224-2"></script>
+<script src="ki-verbinden.js?v=20261224-1"></script>
+<script src="event.js?v=20261225-1"></script>
 <script src="studio.js?v=20261114-1"></script>
 <script src="vendor/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <style>
@@ -336,6 +337,7 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
       <div class="pagehead"><h1>Meine Lizenzen</h1></div>
       <p class="muted small" style="margin-bottom:14px">In der FotoBox <b>Esc → System</b> öffnen und mit diesem Konto (gleiche E-Mail & Passwort) anmelden – oder den Schlüssel eintragen.</p>
       <div class="cards" id="myLicenses"></div>
+      <div class="card hidden" id="kiCard" style="margin-top:20px"></div>
       <div class="card" id="shopCard" style="margin-top:20px">
         <div class="pagehead" style="margin-bottom:6px"><h2 style="margin:0"><span data-paid>Tarife und Preise</span><span data-freemode class="hidden">Alles kostenlos</span></h2><div class="row" style="gap:8px"><div class="billSw" id="shopBill" data-paid><button type="button" data-bill="month" class="on">Monatlich</button><button type="button" data-bill="year">Jährlich</button></div><button class="btn hidden" id="shopPortal">Abo &amp; Rechnungen verwalten</button></div></div>
         <p id="shopTier" style="margin:0 0 6px"></p>
@@ -838,12 +840,12 @@ function pwForce() {
     if (data?.user) me = data.user;
     o.remove(); toast('Dein neues Passwort ist gespeichert.', 5000);
   };
-  o.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'save') save(); else if (a === 'out') { o.remove(); sb.auth.signOut({ scope: 'local' }); } });
+  o.addEventListener('click', e => { const a = e.target.closest('[data-a]')?.dataset.a; if (a === 'save') save(); else if (a === 'out') { window.KiVerbinden?.forget(); o.remove(); sb.auth.signOut({ scope: 'local' }); } });
   o.addEventListener('keydown', e => { if (e.key === 'Enter') save(); });
   document.body.appendChild(o); setTimeout(() => p1.focus(), 50);
 }
 // nur diesen Browser abmelden – sonst wären auch alle Fotoboxen mit diesem Konto abgemeldet
-$('#logout').onclick = () => sb.auth.signOut({ scope: 'local' });
+$('#logout').onclick = () => { window.KiVerbinden?.forget(); sb.auth.signOut({ scope: 'local' }); };
 // Konto-Menü (runder Knopf oben rechts): E-Mail, Sprache, Abmelden – schließt bei Klick daneben oder mit Esc
 {
   const btn = $('#acctBtn'), menu = $('#acctMenu');
@@ -856,7 +858,7 @@ $('#logout').onclick = () => sb.auth.signOut({ scope: 'local' });
 sb.auth.onAuthStateChange((ev, session) => {
   if (ev === 'PASSWORD_RECOVERY') { $('#pwForce')?.remove(); show('reset'); return; }
   if (session?.user) { if (me?.id !== session.user.id) { me = session.user; boot(); } }
-  else { me = null; show('auth'); }
+  else { me = null; window.KiVerbinden?.signedOut(); kiHint(); show('auth'); }
 });
 function show(id) { ['auth', 'reset', 'app'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); }
 
@@ -882,6 +884,17 @@ async function boot() {
   dispatchEvent(new Event('pm-ready'));
   if (profile.is_admin) { loadRelease(); loadCredits(); loadOverview(); loadShopCfg(); }
 }
+
+/* ---------- KI-Assistenten (ki-verbinden.js): Karte unter „Meine Lizenzen“ und das Fenster „Erlauben“, wenn Claude den Kunden hierher schickt ---------- */
+addEventListener('pm-ready', () => { if (!DEMO) window.KiVerbinden?.start({ sb, me, toast, authErr: AUTH_ERR, tsLoad, tsKey: TS_KEY }); });
+function kiHint() { // Hinweis auf der Anmeldeseite, solange eine Anfrage wartet
+  const w = !DEMO && !!window.KiVerbinden?.waiting(), d = $('#kiDrop'); if (w === !!d) return;
+  $('#authHint').textContent = w ? 'Melde dich an, um deinen KI-Assistenten zu verbinden.' : 'Melde dich an, um deine Events und Fotoboxen zu verwalten.';
+  if (!w) return d.parentElement.remove();
+  $('#authHint').insertAdjacentHTML('afterend', '<div class="small"><a href="#" id="kiDrop">Anfrage verwerfen</a></div>');
+  $('#kiDrop').onclick = e => { e.preventDefault(); KiVerbinden.forget(); kiHint(); };
+}
+kiHint();
 
 /* ---------- Tabs ---------- */
 // Logo & Icons einsetzen
