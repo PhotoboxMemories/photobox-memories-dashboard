@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261225-2';</script>
+<script>window.I18N_V = '20261225-3';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
@@ -13,7 +13,7 @@
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
 <script src="ad.js?v=20261206-1"></script>
-<script src="shop.js?v=20261023-2"></script>
+<script src="shop.js?v=20261225-1"></script>
 <script src="render.js?v=20261214-1"></script>
 <script src="advisor-anim.js?v=20261126-1"></script>
 <script src="mosaic.js?v=20261017-2"></script>
@@ -558,8 +558,9 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
           <p class="small muted" style="margin:0 0 8px">Der Preis ist das, was der Gast bezahlt, inklusive Umsatzsteuer und ohne Versand. Ein Produkt erscheint erst, wenn Preis und Produktnummer eingetragen sind und „Im Shop zeigen“ angehakt ist.</p>
           <details class="small muted" style="margin:0 0 10px"><summary style="cursor:pointer">Wo finde ich die Produktnummer?</summary><p style="margin:6px 0 0"><span>Gelato-Produktnummer: in Gelato unter „Produktkatalog“ Produkt und Größe wählen, dann unter der Beschreibung die „Product UID“ kopieren. Hoch- oder Querformat wählt der Shop selbst passend zum Foto.</span> <span>Printful: die Varianten-ID (eine Zahl) aus dem Printful-Katalog.</span> <span>Produkte ohne Nummer erscheinen nicht.</span></p></details>
           <div id="shProducts"></div>
-          <div class="row" style="margin-top:12px"><button class="btn" id="shAdd" type="button">+ Produkt</button><span style="flex:1"></span><a class="btn hidden" id="shTest" target="_blank" rel="noopener">Fotoseite ansehen</a><button class="btn primary" id="shSave" type="button">Speichern</button></div>
+          <div class="row" style="margin-top:12px"><button class="btn" id="shAdd" type="button">+ Produkt</button><button class="btn" type="button" data-sh-new="framed">+ Foto im Rahmen A4</button><button class="btn" type="button" data-sh-new="blanket">+ <span>Fotodecke 76 × 102 cm</span></button><span style="flex:1"></span><a class="btn hidden" id="shTest" target="_blank" rel="noopener">Fotoseite ansehen</a><button class="btn primary" id="shSave" type="button">Speichern</button></div>
           <h3 style="margin:22px 0 8px">Bestellungen</h3>
+          <div class="small muted hidden" id="shCounts" style="display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 10px"></div>
           <div class="tablewrap"><table>
             <thead><tr><th>Datum</th><th>Produkt</th><th>Betrag</th><th>Kunde</th><th>Status</th></tr></thead>
             <tbody id="shOrders"><tr><td colspan="5" class="empty">Lädt …</td></tr></tbody>
@@ -1571,9 +1572,12 @@ async function loadShopCfg() {
   $('#sh_vat').innerHTML = PM_SHOP.VATS.map(([k, n]) => `<option value="${k}">${n}</option>`).join(''); $('#sh_vat').value = String(shCfg.vat);
   $('#sh_countries').value = shCfg.countries.join(', ');
   for (const k of ['agb', 'privacy', 'imprint', 'withdrawal']) $('#sh_' + k).value = shCfg.legal[k];
-  shRender(); shSums(); shServer(); shOrders(); shSampleLink();
+  shRender(); shSums(); shServer(); shOrders(); shCounts(); shSampleLink();
 }
+// Fertige Vorschläge (Knöpfe unter der Liste): kommen ausgeschaltet dazu, bis die Druckprüfung gemacht ist
+const SH_NEW = { framed: { name: 'Foto im Rahmen A4', uid: '10449', cents: 4490 }, blanket: { name: 'Fotodecke 76 × 102 cm', uid: '22609', cents: 4990 } };
 function shRender() {
+  shPr = null; // eine offene Druckprüfung verschwindet mit der alten Liste
   $('#shProducts').innerHTML = shCfg.products.map(p => `<div class="planrow" data-id="${esc(p.id)}">
       <div class="grid3"><div><label>Art</label><select data-f="type">${PM_SHOP.TYPES.map(([k, n]) => `<option value="${k}" ${p.type === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
         <div><label>Druckdienst</label><select data-f="provider">${PM_SHOP.PROVIDERS.map(([k, n]) => `<option value="${k}" ${p.provider === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
@@ -1583,7 +1587,9 @@ function shRender() {
         <div style="grid-column:1/-1"><label>Produktnummer (Gelato: Product UID · Printful: Varianten-ID)</label><input data-f="uid" value="${esc(p.uid)}" placeholder="${p.provider === 'printful' ? 'z. B. 13097' : 'z. B. mug_product_msz_11-oz_…'}" spellcheck="false"></div></div>
       <div class="row" style="margin-top:10px"><label class="row" style="margin:0;color:var(--fg);font-weight:400;font-size:14px"><input type="checkbox" data-f="on" ${p.on ? 'checked' : ''}> Im Shop zeigen</label>
         <span style="flex:1"></span><span class="small muted">${p.on && p.uid && p.cents ? '' : 'erscheint noch nicht'}</span><button class="btn small danger" type="button" data-sh-del>Entfernen</button></div>
-      <div class="small" data-sh-sum style="margin-top:8px"></div></div>`).join('')
+      <div class="small" data-sh-sum style="margin-top:8px"></div>
+      ${SH_NEW[p.type] && !p.on ? '<p class="small" style="margin:8px 0 0;color:var(--warn)">Erst nach der Druckprüfung einschalten</p>' : ''}
+      <div data-sh-pr class="${p.provider === 'printful' ? '' : 'hidden'}" style="margin-top:10px"><button class="btn small" type="button" data-sh-check>Druck bei Printful prüfen</button><div data-sh-box></div></div></div>`).join('')
     || '<p class="small muted">Noch keine Produkte – mit „+ Produkt“ anlegen.</p>';
 }
 // Je Produkt: was der Gast insgesamt bezahlt (Preis + Versand), aktualisiert sich beim Tippen
@@ -1602,15 +1608,26 @@ function shCollect() {
     legal: { agb: $('#sh_agb').value, privacy: $('#sh_privacy').value, imprint: $('#sh_imprint').value, withdrawal: $('#sh_withdrawal').value }, products };
 }
 $('#shAdd').onclick = () => { shCfg = PM_SHOP.normalize(shCollect()); shCfg.products.push({ id: 'p' + Date.now().toString(36), type: 'mug', provider: 'printful', name: 'Tasse', cents: 0, uid: '', on: true, side: 'left' }); shRender(); shSums(); };
+document.querySelectorAll('[data-sh-new]').forEach(b => b.onclick = () => {
+  const type = b.dataset.shNew, n = SH_NEW[type], c = PM_SHOP.normalize(shCollect());
+  if (!PM_SHOP.TYPES.some(t => t[0] === type)) return toast('Bitte die Seite neu laden (Strg + F5) – ein Programmteil fehlt noch.', 5000);
+  if (c.products.some(p => p.uid === n.uid)) return toast('Dieses Produkt steht schon in der Liste.', 4000);
+  shCfg = c; shCfg.products.push({ id: 'p' + Date.now().toString(36), type, provider: 'printful', name: n.name, cents: n.cents, uid: n.uid, on: false, side: 'left' }); shRender(); shSums();
+});
 $('#shProducts').addEventListener('click', e => {
+  const ck = e.target.closest('[data-sh-check]'), ps = e.target.closest('[data-sh-pos]');
+  if (ck) return shCheck(ck.closest('.planrow'));
+  if (ps) return shPrRun(ps.dataset.shPos);
   const row = e.target.closest('[data-sh-del]')?.closest('.planrow'); if (!row) return;
   shCfg = PM_SHOP.normalize(shCollect()); shCfg.products = shCfg.products.filter(p => p.id !== row.dataset.id); shRender(); shSums();
 });
 $('#sh_mode').addEventListener('change', shSampleLink);
 $('#sh_ship').addEventListener('input', shSums); $('#shProducts').addEventListener('input', e => { if (e.target.dataset.f === 'price') shSums(); });
 $('#shProducts').addEventListener('change', e => {
+  if (['type', 'provider', 'uid', 'side'].includes(e.target.dataset.f) && shPr && e.target.closest('.planrow').contains(shPr.box)) { shPr.box.innerHTML = ''; shPr = null; } // die offene Druckprüfung gilt dann nicht mehr
   if (e.target.dataset.f !== 'provider') return;
-  e.target.closest('.planrow').querySelector('[data-f="uid"]').placeholder = e.target.value === 'printful' ? 'z. B. 13097' : 'z. B. mug_product_msz_11-oz_…';
+  const row = e.target.closest('.planrow'), pf = e.target.value === 'printful';
+  row.querySelector('[data-f="uid"]').placeholder = pf ? 'z. B. 13097' : 'z. B. mug_product_msz_11-oz_…'; row.querySelector('[data-sh-pr]').classList.toggle('hidden', !pf);
 });
 $('#shSave').onclick = async () => {
   if (DEMO) return toast('Demo-Modus – es wird nichts gespeichert');
@@ -1618,6 +1635,11 @@ $('#shSave').onclick = async () => {
   for (const k of ['agb', 'privacy', 'imprint', 'withdrawal']) if (raw.legal[k].trim() && !clean.legal[k]) return toast('Bitte die Links zu den Rechtstexten prüfen.', 5000);
   const bad = raw.products.find(p => p.uid && !clean.products.find(q => q.id === p.id)?.uid);
   if (bad) return toast(`Die Produktnummer bei „${bad.name}“ passt nicht zum Druckdienst.`, 5000);
+  // Die ältere Server-Funktion macht aus Rahmen und Decke eine Tasse: Gäste sähen das falsche Produkt
+  if (clean.products.some(p => p.on && ['framed', 'blanket'].includes(p.type))) {
+    if (!shTypes) await shServer();
+    if (!shTypes?.includes('framed')) return toast('Rahmen und Decke lassen sich erst einschalten, wenn die Server-Funktion „photo-shop“ neu veröffentlicht ist.', 7000);
+  }
   if (clean.mode !== 'off') {
     if (!PM_SHOP.legalOk(clean)) return toast('Für den Shop brauchst du Links zu AGB, Datenschutz und Impressum.', 6000);
     if (!PM_SHOP.active(clean).length) return toast('Mindestens ein Produkt braucht Preis und Produktnummer.', 6000);
@@ -1628,14 +1650,90 @@ $('#shSave').onclick = async () => {
   shCfg = clean; shRender(); shSampleLink(); shServer(); toast('Gespeichert – gilt auf den Fotoseiten in etwa einer Minute', 4000);
 };
 // Stand der Server-Funktion: welche Zugänge sind in Supabase eingetragen
+let shTypes = null; // Produktarten, die der Server kennt (ältere Funktion: keine Angabe)
 async function shServer() {
   const el = $('#shServer'), ok = (b, t) => `<span style="color:var(--${b ? 'ok' : 'bad'})">${b ? '✓' : '✗'} ${t}</span>`;
+  if (DEMO) { el.textContent = 'Demo-Modus – keine echte Verbindung'; $('#shState').textContent = 'aus'; return; }
   let st = null;
   try { const r = await fetch(CFG.supabaseUrl + '/functions/v1/photo-shop', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseAnonKey }, body: '{"action":"status"}' }); if (r.ok) st = await r.json(); } catch {}
+  shTypes = st?.types || null;
   if (!st) { el.innerHTML = '<span style="color:var(--warn)">Die Server-Funktion „photo-shop“ ist noch nicht eingerichtet (siehe FOTO-SHOP.md).</span>'; $('#shState').textContent = 'nicht bereit'; return; }
   el.innerHTML = [ok(st.stripe, st.stripeTest ? 'Stripe (Testschlüssel)' : 'Stripe'), ok(st.gelato, 'Gelato'), ok(st.printful, 'Printful'), ok(st.storage, 'Foto-Speicher')].join(' &nbsp; ');
   const ready = st.stripe && st.storage && shCfg && PM_SHOP.legalOk(shCfg) && PM_SHOP.active(shCfg).some(p => st[p.provider]);
   $('#shState').textContent = !ready ? 'nicht bereit' : shCfg.mode === 'live' ? 'live' : shCfg.mode === 'test' ? 'Test' : 'aus';
+}
+/* Druckprüfung: unsere Vorschau neben Printfuls eigenem Bild, beide mit dem Testfoto und derselben Lage. Die Lage rechnet der Server
+   (photo-shop, Aktion mockup) genau wie bei einer echten Bestellung; die Druckfläche kommt von dort, nicht aus dem Shop – so geht die
+   Prüfung auch bei ausgeschalteten und noch nicht gespeicherten Produkten. shPr = die eine offene Prüfung. */
+let shPr = null;
+const SH_FOTO = 'testfoto.jpg', shWait = ms => new Promise(r => setTimeout(r, ms));
+async function shCall(body) {
+  const t = (await sb.auth.getSession()).data.session?.access_token || '';
+  let r; try { r = await fetch(CFG.supabaseUrl + '/functions/v1/photo-shop', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseAnonKey, Authorization: 'Bearer ' + t }, body: JSON.stringify(body) }); }
+  catch { throw new Error('Keine Verbindung zum Server. Bitte das Internet prüfen und noch einmal versuchen.'); }
+  const j = await r.json().catch(() => ({})); if (r.ok) return j;
+  // „Foto nicht gefunden.“ antwortet die ältere Funktion auf jede Aktion, die sie nicht kennt
+  const msg = r.status === 404 && !j.error || j.error === 'Foto nicht gefunden.' ? 'Die Druckprüfung ist auf dem Server noch nicht eingerichtet (Funktion „photo-shop“ neu veröffentlichen).' : j.error || 'Das hat nicht geklappt. Bitte noch einmal versuchen.';
+  throw Object.assign(new Error(msg), { status: r.status, detail: j.detail || '' });
+}
+// Lagen zum Prüfen, gerechnet wie auf der Fotoseite der Gäste. „Ganz links oben“ zeigt das ganze Foto kleiner in der Ecke – so sieht man, wo die
+// Druckfläche anfängt (Tasse: am Henkel, darum von links gesehen).
+function shPrPos(k) {
+  const S = shPr, mug = S.type === 'mug', A = S.area[0] / S.area[1], view = k === 'links' ? .25 : k === 'rechts' ? .75 : mug && k === 'ecke' ? .25 : S.side === 'right' ? .75 : .25;
+  const P = PM_SHOP.presets(S.type, S.ia, A, view), d = PM_SHOP.defaultPlace(S.type, S.ia, A, view), h = w => w * A / S.ia, r4 = v => Math.round(v * 1e4) / 1e4;
+  let p = d;
+  if (k === 'ecke') { const f = P.find(x => !x.fill) || P[0]; p = { x: 0, y: 0, w: Math.max(f.min, f.place.w * .6) }; }
+  if (k === 'gross') { const w = Math.min(d.w * 1.5, Math.max(...P.map(x => x.max))); p = { x: PM_SHOP.keep(d.x + d.w / 2 - w / 2, w), y: PM_SHOP.keep(d.y + h(d.w) / 2 - h(w) / 2, h(w)), w }; }
+  return { view, place: { x: r4(p.x), y: r4(p.y), w: r4(p.w) } };
+}
+function shPrSay(t, bad, detail) { const el = shPr?.box.querySelector('[data-pr-say]'); if (el) el.innerHTML = t ? `<span${bad ? ' style="color:var(--bad)"' : ''}>${esc(t)}</span>${detail ? ` <span class="muted" translate="no">(${esc(detail)})</span>` : ''}` : ''; }
+async function shCheck(row) {
+  if (DEMO) return toast('Demo-Modus – keine echte Verbindung');
+  const box = row.querySelector('[data-sh-box]'), f = k => row.querySelector(`[data-f="${k}"]`);
+  if (shPr) { const same = shPr.box === box; shPr.box.innerHTML = ''; shPr = null; if (same) return; } // zweiter Tipp schließt
+  const uid = f('uid').value.trim(), type = f('type').value; if (!/^\d{1,9}$/.test(uid)) return toast('Bitte zuerst die Produktnummer eintragen.', 4000);
+  const S = shPr = { box, uid, type, side: f('side')?.value || 'left', done: {}, busy: true };
+  box.innerHTML = '<p class="small" data-pr-say role="status" style="margin:10px 0 0"></p>'; shPrSay('Die Maße werden bei Printful geholt …');
+  try {
+    const im = await PM_SHOP.loadImg(SH_FOTO).catch(() => { throw new Error('Das Testfoto konnte nicht geladen werden.'); });
+    S.iw = im.naturalWidth; S.ih = im.naturalHeight; S.ia = S.iw / S.ih;
+    const m = await shCall({ action: 'mockup', product: uid, iw: S.iw, ih: S.ih }); if (shPr !== S) return;
+    S.area = m.area; S.busy = false; const pf = m.printfile, t = m.template;
+    const pos = [['standard', 'Standard'], ['ecke', 'Ganz links oben'], ['gross', 'Vergrößert'], ...(type === 'mug' ? [['links', 'Henkel links'], ['rechts', 'Henkel rechts']] : [])];
+    box.innerHTML = `<p class="small muted" style="margin:10px 0 8px">Das Foto muss auf beiden Bildern an derselben Stelle sitzen: „Unsere Vorschau“ zeigt, was der Gast sieht, „Bild von Printful“ zeigt, was gedruckt wird.</p>
+      <div class="row" role="group" aria-label="Lage des Fotos" style="flex-wrap:wrap;gap:6px">${pos.map(([k, n]) => `<button class="btn small" type="button" data-sh-pos="${k}">${n}</button>`).join('')}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:10px;align-items:start">
+        <div><b class="small">Unsere Vorschau</b><canvas width="640" height="640" data-pr-own style="display:block;width:100%;max-width:420px;border-radius:12px;margin-top:4px"></canvas></div>
+        <div><b class="small">Bild von Printful</b><div data-pr-pf style="margin-top:4px"></div></div></div>
+      <p class="small" data-pr-say role="status" style="margin:8px 0 0"></p>
+      <p class="small muted" style="margin:6px 0 0"><span>Druckdatei:</span> <span translate="no">${esc(pf.width)} × ${esc(pf.height)} px${pf.dpi ? ', ' + esc(pf.dpi) + ' dpi' : ''}</span>${t ? ` · <span>Druckfläche in der Vorlage:</span> <span translate="no">${esc(t.print_area_width)} × ${esc(t.print_area_height)} px</span>` : ''}</p>`;
+    shPrRun('standard');
+  } catch (e) { if (shPr === S) { S.busy = false; shPrSay(e.message, true, e.detail); } }
+}
+async function shPrRun(k) {
+  const S = shPr; if (!S?.area || S.busy) return;
+  const { view, place } = shPrPos(k), out = S.box.querySelector('[data-pr-pf]'), btns = S.box.querySelectorAll('[data-sh-pos]');
+  const show = l => { out.innerHTML = l.map(i => `<figure style="margin:0 0 8px"><img src="${esc(i.url)}" alt="" style="display:block;width:100%;max-width:420px;border-radius:12px;border:1px solid var(--line)">${i.title ? `<figcaption class="small muted" translate="no">${esc(i.title)}</figcaption>` : ''}</figure>`).join(''); };
+  const lock = on => { S.busy = on; btns.forEach(b => { b.disabled = on; }); };
+  btns.forEach(b => { b.classList.toggle('primary', b.dataset.shPos === k); b.setAttribute('aria-pressed', b.dataset.shPos === k); });
+  PM_SHOP.drawReal(S.box.querySelector('[data-pr-own]'), S.type, SH_FOTO, { uid: S.uid, view, place, area: S.area }).catch(() => {});
+  if (S.done[k]) { shPrSay(''); return show(S.done[k]); } // schon geholt: Printful erlaubt nur wenige Bilder je Minute
+  show([]); lock(true); shPrSay('Printful erstellt das Bild. Das kann bis zu 90 Sekunden dauern …');
+  try {
+    const j = await shCall({ action: 'mockup', product: S.uid, place, iw: S.iw, ih: S.ih }), t0 = Date.now(); if (shPr !== S) return;
+    if (String(j.area) !== String(S.area)) throw new Error('Die Druckfläche hat sich geändert. Bitte die Seite neu laden.');
+    let r = null;
+    while (Date.now() - t0 < 90000) { // alle 3 s nachfragen, das erste Mal nach 9 s (Printful bittet, nicht früher zu fragen)
+      await shWait(r === null ? 9000 : 3000); if (shPr !== S) return;
+      r = await shCall({ action: 'mockup-result', task: j.task }).catch(e => { if (!e.status || e.status === 429 || e.status > 502) return {}; throw e; }); if (shPr !== S) return; // kurz gestört: weiter fragen
+      if (r.status === 'failed') throw Object.assign(new Error(r.error || 'Printful konnte das Bild nicht erstellen.'), { detail: r.detail });
+      if (r.status === 'completed') break;
+    }
+    if (r?.status !== 'completed') throw new Error('Printful hat in 90 Sekunden kein Bild geliefert. Bitte später noch einmal versuchen.');
+    if (!r.images?.length) throw new Error('Printful hat kein Bild mitgeschickt. Bitte später noch einmal versuchen.');
+    show(S.done[k] = r.images); shPrSay('');
+  } catch (e) { if (shPr === S) shPrSay(e.message, true, e.detail); }
+  if (shPr === S) lock(false);
 }
 // Link zur Fotoseite mit einem eigenen Foto (im Testmodus mit &shop=test)
 async function shSampleLink() {
@@ -1645,6 +1743,16 @@ async function shSampleLink() {
   }
   const a = $('#shTest'); a.classList.toggle('hidden', !shSample);
   if (shSample) a.href = 'galerie.html?f=' + encodeURIComponent(shSample) + ($('#sh_mode').value === 'test' ? '&shop=test' : '');
+}
+// Wie weit Gäste in den letzten 30 Tagen kamen (anonym gezählt, SQL 202612250001_shop_zaehlung); ohne die Tabelle bleibt die Zeile weg
+async function shCounts() {
+  const el = $('#shCounts'); if (DEMO) return;
+  const from = new Date(Date.now() - 29 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+  const [c, o] = await Promise.all([sb.from('shop_counts').select('step,n').gte('day', from), sb.from('shop_orders').select('id', { count: 'exact', head: true }).eq('test', false).gte('created_at', from)]);
+  el.classList.toggle('hidden', !!c.error); if (c.error) return;
+  const n = {}; (c.data || []).forEach(x => { n[x.step] = (n[x.step] || 0) + x.n; });
+  el.innerHTML = '<b>Letzte 30 Tage</b>' + [['Seite geöffnet', n.seite], ['Foto gespeichert', n.speichern], ['Bestellfenster geöffnet', n.fenster], ['Zur Bezahlung', n.bezahlen], ['Bestellungen', o.error ? '–' : o.count]]
+    .map(([t, v]) => `<span style="white-space:nowrap"><span>${t}</span> <b translate="no">${v || 0}</b></span>`).join('');
 }
 const SH_STATUS = { paid: 'Bezahlt – geht an den Druckdienst', sending: 'Wird an den Druckdienst gesendet', sent: 'An den Druckdienst übergeben', error: 'Fehler' };
 async function shOrders() {

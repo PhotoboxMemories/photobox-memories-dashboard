@@ -6,7 +6,7 @@
   'use strict';
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cut = (s, n) => String(s ?? '').trim().slice(0, n);
-  const TYPES = [['mug', 'Tasse'], ['magnet', 'Magnet'], ['mousepad', 'Mauspad'], ['canvas', 'Leinwand'], ['poster', 'Poster'], ['print', 'Fotoabzug']];
+  const TYPES = [['mug', 'Tasse'], ['magnet', 'Magnet'], ['mousepad', 'Mauspad'], ['canvas', 'Leinwand'], ['poster', 'Poster'], ['print', 'Fotoabzug'], ['framed', 'Foto im Rahmen'], ['blanket', 'Fotodecke']];
   // Druckdienste: Gelato braucht die „Product UID“, Printful die Varianten-ID (Zahl)
   const PROVIDERS = [['gelato', 'Gelato'], ['printful', 'Printful']];
   const MODES = [['off', 'Aus'], ['test', 'Test (nur über den Test-Link sichtbar)'], ['live', 'Live (alle Gäste sehen den Shop)']];
@@ -21,6 +21,21 @@
     { id: 'mousepad', type: 'mousepad', provider: 'printful', name: 'Mauspad', cents: 2490, uid: '13097' },
     { id: 'magnet', type: 'magnet', provider: 'printful', name: 'Fotomagnet 10 × 10 cm', cents: 1290, uid: '16367', on: false }
   ];
+  // Größe und Material je Printful-Variante (Katalog 25.12.2026) – Pflichtangabe beim Bestellen, die Bezahlseite nennt dasselbe
+  // (DETAILS in photo-shop/index.ts). Antwortet noch die ältere Server-Funktion (ohne uid), zählen Art und Druckfläche.
+  const DETAILS = {
+    1320: 'Weiße Keramiktasse, 9,6 cm hoch, 8,2 cm Durchmesser, spülmaschinen- und mikrowellenfest',
+    13097: '22 × 18 cm, 3 mm dick, Polyester auf Naturkautschuk',
+    22609: '76 × 102 cm, 100 % Polyester, waschbar, einseitig bedruckt',
+    10449: '21 × 30 cm (A4), schwarzer Holzrahmen, weißes Passepartout, Acrylglas',
+    10453: '21 × 30 cm (A4), weißer Holzrahmen, weißes Passepartout, Acrylglas',
+    11794: '21 × 30 cm (A4), Holzrahmen in Eichen-Optik, weißes Passepartout, Acrylglas'
+  };
+  const FRAME = { 10453: '#e9e6df', 11794: '#c49a66' }; // Farbe der Rahmenleiste in der Vorschau (sonst schwarz)
+  const OLD_AREA = { 'mug-2700-1050': 1320, 'mousepad-2700-2250': 13097 };
+  const detail = p => DETAILS[p.uid || OLD_AREA[[p.type, ...(p.area || [])].join('-')]] || '';
+  // Printful Europa: 2–5 Werktage Herstellung + 5–20 Werktage Versand; Magnete kommen aus den USA (keine Angabe hier)
+  const delivery = p => p.area && p.type !== 'magnet' ? 'Dauert meist 7 bis 25 Werktage' : '';
   // Tasse: auf welcher Hälfte der Druckfläche das Foto ohne eigene Wahl sitzt (Gäste schalten im Bestellfenster „Henkel links/rechts“ um)
   const SIDES = [['left', 'linke Hälfte (Rechtshänder)'], ['right', 'rechte Hälfte (Linkshänder)']];
   const UID = { gelato: /^[a-z0-9][a-z0-9_.-]{4,199}$/i, printful: /^\d{1,9}$/ };
@@ -114,7 +129,8 @@
         at: (X, Y) => { const dx = X - .5, dy = Y - .5; return [(dx * co - dy * si) / w + .5, (dx * si + dy * co) / h + .5]; },
         xy: (u, v) => { const px = (u - .5) * w, py = (v - .5) * h; return [.5 + px * co + py * si, .5 - px * si + py * co]; } };
     }
-    const w = A >= 1 ? .84 : .84 * A, h = w / A, x0 = (1 - w) / 2, y0 = (1 - h) / 2;
+    const z = type === 'framed' ? .68 : .84, w = A >= 1 ? z : z * A, h = w / A, // Rahmen: Platz für Passepartout und Leiste
+      x0 = (1 - w) / 2, y0 = (1 - h) / 2;
     return { kind: 'flat', box: [x0, y0, w, h], at: (X, Y) => [(X - x0) / w, (Y - y0) / h], xy: (u, v) => [x0 + u * w, y0 + v * h] };
   }
   function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
@@ -122,7 +138,7 @@
   // verkleinerte Leinwand sein. base: leeres Produktfoto – ohne (Magnet, Poster … oder nicht geladen) die flache Druckfläche.
   // opts: view (Tasse, siehe oben) oder wie bisher side, place {x,y,w}, area [B,H], guides {u, v} (Hilfslinien an diesen
   // Stellen der Fläche), ghost (Teile des Fotos außerhalb der Fläche blass zeigen – beim Verschieben)
-  function paint(cv, type, base, ph, { side = 'left', view, place = null, area = null, guides = null, ghost = false } = {}) {
+  function paint(cv, type, base, ph, { side = 'left', view, place = null, area = null, guides = null, ghost = false, uid = '' } = {}) {
     const R = REAL[type], real = !!(R && base), A = area && area[0] > 0 && area[1] > 0 ? area[0] / area[1] : R ? R.A : 1;
     const V = view ?? viewOf(side), iw = ph.naturalWidth || ph.width, ih = ph.naturalHeight || ph.height, ia = iw / ih;
     const P = place || defaultPlace(type, ia, A, V), pH = P.w * A / ia, S = cv.width, x = cv.getContext('2d'), G = geom(type, A, V, real);
@@ -163,6 +179,18 @@
       sh.addColorStop(0, 'rgba(255,255,255,.35)'); sh.addColorStop(.6, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,.18)');
       x.fillStyle = sh; x.fillRect(-w / 2, -h / 2, w, h); x.restore();
       x.strokeStyle = 'rgba(0,0,0,.22)'; x.lineWidth = Math.max(1, S * .004); roundRect(x, -w / 2, -h / 2, w, h, rad); x.stroke();
+    } else if (type === 'framed' || type === 'blanket') {
+      // Rahmen: Holzleiste, weißes Passepartout, darin die Druckfläche. Decke: weicher Stoff mit runden Ecken.
+      const [bx, by, bw, bh] = G.box.map(v => v * S), fr = type === 'framed', m = fr ? S * .055 : 0, l = fr ? S * .022 : 0, rad = fr ? 0 : S * .03;
+      const draw = () => x.drawImage(ph, bx + P.x * bw, by + P.y * bh, P.w * bw, pH * bh);
+      x.save(); x.shadowColor = 'rgba(40,30,15,.34)'; x.shadowBlur = S * .04; x.shadowOffsetY = S * .02; x.fillStyle = fr ? FRAME[uid] || '#232323' : '#fff';
+      roundRect(x, bx - m - l, by - m - l, bw + 2 * (m + l), bh + 2 * (m + l), rad); x.fill(); x.restore();
+      if (fr) { x.fillStyle = '#fbfaf7'; x.fillRect(bx - m, by - m, bw + 2 * m, bh + 2 * m); }
+      if (ghost) { x.globalAlpha = .28; draw(); x.globalAlpha = 1; }
+      x.save(); roundRect(x, bx, by, bw, bh, rad); x.clip(); x.fillStyle = '#fff'; x.fillRect(bx, by, bw, bh); draw();
+      if (!fr) for (let i = 0; i < 9; i++) { const X = bx + bw * (i + .5) / 9, q = x.createLinearGradient(X - bw / 18, 0, X + bw / 18, 0);
+        q.addColorStop(0, 'rgba(0,0,0,.06)'); q.addColorStop(.5, 'rgba(255,255,255,.12)'); q.addColorStop(1, 'rgba(0,0,0,.06)'); x.fillStyle = q; x.fillRect(X - bw / 18, by, bw / 9, bh); }
+      x.restore(); x.strokeStyle = 'rgba(0,0,0,.14)'; x.lineWidth = Math.max(1, S * .003); roundRect(x, bx, by, bw, bh, rad); x.stroke();
     } else {
       // Flache Druckfläche (Magnet, Poster …): weiße Fläche mit Schatten, darauf das Foto; Tasse mit Henkel-Streifen an beiden Rändern
       const [bx, by, bw, bh] = G.box.map(v => v * S), rad = Math.min(bw, bh) * (type === 'magnet' ? .08 : type === 'mug' ? 0 : .015);
@@ -235,6 +263,6 @@
   let cssDone = false;
   function addCss(doc = document) { if (cssDone && doc === document) return; const s = doc.createElement('style'); s.textContent = CSS; doc.head.appendChild(s); if (doc === document) cssDone = true; }
 
-  G.PM_SHOP = { TYPES, MODES, VATS, PROVIDERS, SIDES, DEFAULTS, normalize, legalOk, active, price, path, mockup, drawReal, addCss, esc,
+  G.PM_SHOP = { TYPES, MODES, VATS, PROVIDERS, SIDES, DEFAULTS, normalize, legalOk, active, price, path, detail, delivery, mockup, drawReal, addCss, esc,
     REAL, loadImg, defaultPlace, presets, geom, paint, keep, wrap };
 })(typeof window !== 'undefined' ? window : globalThis);

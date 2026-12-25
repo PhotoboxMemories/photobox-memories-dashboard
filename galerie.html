@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Fotogalerie</title>
-<script>window.I18N_V = '20261225-2';</script>
+<script>window.I18N_V = '20261225-3';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache: vom QR-Code der Fotobox (?l=…), sonst die des Handys
 (function () { var q = new URLSearchParams(location.search).get('l'), l = I18N.CODES.indexOf(q) >= 0 ? q : I18N.guess('en');
@@ -62,10 +62,10 @@
   #ss .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#777;font-size:13px}
   /* Einzelfoto (QR-Code an der Fotobox) – im Stil von Photobox Memories */
   body.solo{min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,rgba(249,203,56,.28),rgba(249,203,56,0) 60%),#121211}
-  body.solo header{background:none;border:0;padding:28px 16px 6px}
-  body.solo header h1{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:clamp(26px,7vw,38px);margin:18px 0 2px}
-  body.solo header p{font-size:15px}
-  body.solo main{max-width:560px;padding:14px 18px 8px}
+  body.solo header{background:none;border:0;padding:14px 16px 2px}
+  body.solo header h1{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:clamp(24px,6.4vw,32px);margin:4px 0 0}
+  body.solo header p{font-size:14px}
+  body.solo main{max-width:560px;padding:8px 16px 8px}
   .polaroid{background:#fff;border-radius:18px;padding:10px;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
   .polaroid img,.polaroid video{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;border-radius:10px;background:#f2f2f2}
   .polaroid .cap{margin-top:12px;text-align:center;font:600 16px Fredoka,system-ui,sans-serif;color:#1D1D1B;overflow-wrap:anywhere}
@@ -77,7 +77,27 @@
   .ph{aspect-ratio:2/3;max-height:60vh;margin:0 auto;border-radius:10px;background:linear-gradient(100deg,#eee 30%,#f8f8f8 50%,#eee 70%) 0 0/300% 100%;animation:shim 1.4s linear infinite;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#555;padding:20px;text-align:center}
   .ph b{font:600 18px Fredoka,system-ui,sans-serif;color:#1D1D1B}
   .ph small{font-size:13px;color:#777;max-width:280px}
-  .acts{display:flex;gap:10px;margin:20px 0 8px}
+  /* Foto und „Foto speichern“ passen zusammen auf einen Handy-Bildschirm, das Angebot beginnt gleich darunter */
+  body.solo .polaroid{padding:8px;border-radius:16px}
+  body.solo .polaroid:has(>img){width:max-content;max-width:100%;margin:0 auto}
+  body.solo .polaroid>img{width:auto;max-width:100%;max-height:clamp(260px,46vh,460px);margin:0 auto}
+  body.solo .polaroid>img.lang{max-height:clamp(320px,62vh,640px)} /* Fotostreifen: sonst zu schmal */
+  body.solo .polaroid .cap{margin-top:8px}
+  body.solo #pmad:not(:empty)~main .polaroid .cap{display:none} /* Name und Logo stehen schon im Band */
+  /* Werbeband des Vermieters schmal in einer Zeile (die große Fassung bleibt für die Galerie) */
+  body.solo .pmad{flex-direction:row;flex-wrap:wrap;gap:8px 10px;padding:9px 14px;text-align:left;justify-content:center}
+  body.solo .pmad .pmad-lg{height:42px;max-width:110px;padding:3px;border-radius:9px}
+  body.solo .pmad .pmad-tx{display:contents}
+  body.solo .pmad .pmad-bt{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:auto;max-width:none;margin:0}
+  body.solo .pmad .pmad-bt:has(.pmad-cta){order:4;flex:1 1 100%}
+  body.solo .pmad .pmad-tx b{flex:1 1 170px;max-width:340px;min-width:0;font-size:16.5px}
+  @media(max-width:600px){body.solo .pmad .pmad-tx:first-child b{text-align:center;max-width:none}} /* ohne Logo: alles mittig */
+  body.solo .pmad .pmad-tx span{order:3;flex:1 1 100%;margin:0;font-size:13px;text-align:center}
+  body.solo .pmad .pmad-bt a:not(.pmad-cta){position:relative;display:inline-flex;padding:0;border:0;background:none}
+  body.solo .pmad .pmad-bt a:not(.pmad-cta) svg{width:18px;height:18px;padding:13px;border:0;box-sizing:content-box;border-radius:50%;background:rgba(255,255,255,.1);color:#fff}
+  body.solo .pmad .pmad-bt a:not(.pmad-cta) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  body.solo .pmad .pmad-bt a.pmad-cta{flex:1 1 100%;max-width:380px;justify-content:center;margin:0;padding:10px 16px;font-size:15px}
+  .acts{display:flex;gap:10px;margin:14px 0 8px}
   .acts .btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 18px;font-size:16px;box-shadow:inset 0 0 0 1px var(--btne,transparent),0 6px 18px var(--btng,rgba(249,203,56,.25))}
   .acts .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:none}
   .tip{color:var(--muted);font-size:13px;text-align:center;margin:6px 0 0}
@@ -88,23 +108,45 @@
   .upbar .tr{height:12px;border-radius:99px;background:rgba(0,0,0,.1);overflow:hidden}
   .upbar .tr i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#F9CB38,#f5a623);transition:width .4s ease}
   .upbar .pc{font:600 14px Fredoka,system-ui,sans-serif;color:#1D1D1B;font-variant-numeric:tabular-nums}
-  @media(prefers-reduced-motion:reduce){.polaroid,.ph,.spin{animation:none}.upbar .tr i{transition:none}}
+  @media(prefers-reduced-motion:reduce){.polaroid,.ph,.spin,.soff>div{animation:none}.upbar .tr i{transition:none}}
   /* Foto-Shop unter dem Einzelfoto (Druck über Printful/Gelato, Bezahlung über Stripe) */
-  .shop{margin:30px 0 6px;padding:20px 14px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px}
-  .shop h2{margin:0;font:600 22px Fredoka,system-ui,sans-serif;text-align:center;outline:none}
-  .shop .lead{margin:4px 0 16px;text-align:center;color:var(--muted);font-size:14px}
+  .shop{margin:16px 0 6px}
+  .hero{display:grid;grid-template-columns:44% 1fr;background:#fff;color:#1D1D1B;border-radius:20px;overflow:hidden}
+  .hmk{display:flex;align-items:center;padding:0;border:0;background:#efeae1;cursor:pointer;font:inherit}
+  .hmk:focus-visible{outline:3px solid #E2A800;outline-offset:-3px}
+  .hmk>div{width:100%}.hmk .mk{border-radius:0}.hmk canvas{-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+  .htx{padding:14px 14px 12px;min-width:0}
+  .htx h2{margin:0;font:600 20px/1.15 Fredoka,system-ui,sans-serif;outline:none;overflow-wrap:anywhere}
+  .htx p{margin:4px 0 10px;font-size:13.5px;line-height:1.35;color:#5b5b60}
+  .two{display:flex;gap:6px;margin:0 0 10px}
+  .two button{flex:1;min-width:0;min-height:48px;padding:7px 8px;border:1.5px solid #ddd6c8;border-radius:12px;background:#fff;color:#1D1D1B;text-align:left;font:600 13.5px/1.3 system-ui,sans-serif;cursor:pointer}
+  .two button span{display:block;font-weight:500;font-size:13px;color:#5b5b60}
+  .two button[aria-pressed="true"]{border-color:#1D1D1B;box-shadow:inset 0 0 0 1px #1D1D1B}
+  .hgo{display:block;width:100%;min-height:46px;border:0;border-radius:999px;background:#1D1D1B;color:#fff;font:700 15px system-ui,sans-serif;padding:11px 12px;cursor:pointer}
+  .hs{display:block;margin-top:7px;font-size:12px;text-align:center;color:#5b5b60}
+  @media(max-width:349px){.hero{grid-template-columns:1fr}.hmk>div{max-width:220px;margin:0 auto}}
+  .smore{font:600 19px Fredoka,system-ui,sans-serif;margin:22px 0 10px}
   .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .sp{display:flex;flex-direction:column;gap:2px;text-align:left;background:#fff;color:#1D1D1B;border:0;border-radius:14px;padding:8px 8px 11px;font:inherit;cursor:pointer;transition:transform .15s}
   .sp:hover{transform:translateY(-2px)}
-  .sp b{font-size:14px;line-height:1.25;margin-top:7px;padding:0 2px}
-  .sp span{font-size:14px;color:#7a5c00;font-weight:700;padding:0 2px}
-  .sp.sph{cursor:default;pointer-events:none}
-  .sph .mk{background:linear-gradient(100deg,#eee 30%,#f8f8f8 50%,#eee 70%) 0 0/300% 100%;animation:shim 1.4s linear infinite}
-  .sph b,.sph span{display:block;height:12px;border-radius:6px;background:#eee;margin:9px 2px 0}.sph span{width:45%;margin-top:6px}
-  .sgo{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin:0 0 6px;padding:14px 18px;font-size:15px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
-  .sgo[hidden]{display:none}
+  .sp b{display:block;font-size:14.5px;line-height:1.25;margin-top:7px;padding:0 2px}
+  .sp span{font-size:14px;font-weight:700;padding:0 2px}
+  .sp small{display:block;font-size:12px;line-height:1.35;color:#5b5b60;padding:0 2px}
+  .sp small span{font:inherit;padding:0}
+  .sp:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;padding:8px 12px 8px 8px} /* allein in der Zeile: volle Breite */
+  .sp:last-child:nth-child(odd)>[data-mk]{flex:0 0 38%}.sp:last-child:nth-child(odd) b{margin-top:0;font-size:16px}
+  /* Angebot nach dem Speichern: einmal, von unten, mit „Nein danke“ */
+  .soff{position:fixed;inset:0;z-index:18;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+  .soff>div{width:100%;max-width:520px;max-height:94vh;overflow-y:auto;background:#fff;color:#1D1D1B;border-radius:24px 24px 0 0;padding:16px 18px calc(12px + env(safe-area-inset-bottom));animation:pop .3s ease-out both;outline:none}
+  .sok{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#1c7a3d}
+  .soff h2{margin:8px 0 2px;font:600 23px/1.15 Fredoka,system-ui,sans-serif}
+  .soff p{margin:0 0 12px;color:#5b5b60;font-size:14.5px}
+  .sorow{display:grid;grid-template-columns:44% 1fr;gap:14px;align-items:center}
+  .sorow .two{flex-direction:column}
+  .sno{display:block;width:100%;min-height:46px;margin-top:6px;background:none;border:0;color:#5b5b60;font:600 15px system-ui,sans-serif;cursor:pointer}
   .slegal{color:#8a8a92;font-size:12px;text-align:center;margin:12px 0 0;line-height:1.7}
   .slegal a{color:#c9c9cf}
+  .slegal{color:#a3a3ad}
   .stest{background:var(--y);color:var(--k);font-weight:700;font-size:13px;text-align:center;border-radius:10px;padding:6px 10px;margin-bottom:12px}
   /* Bestellfenster: am Handy im Vollbild (Kopf oben, Fußleiste mit Preis und Bezahlen immer sichtbar), sonst als Fenster */
   .sdlg{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.72);display:none;align-items:stretch;justify-content:center;overscroll-behavior:contain}
@@ -116,7 +158,7 @@
   .shd{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;padding-top:calc(8px + env(safe-area-inset-top));background:#fff;border-bottom:1px solid #eee}
   .sti{flex:1;min-width:0;display:flex;flex-direction:column}
   .shd h3{margin:0;font:600 19px/1.2 Fredoka,system-ui,sans-serif;overflow-wrap:anywhere}
-  .sunit{font-size:14px;font-weight:700;color:#7a5c00}
+  .sunit{font-size:14px;font-weight:700;color:#7a5c00}.sunit small{font-size:12.5px;font-weight:500;color:#5b5b60}
   .sx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.07);font-size:24px;line-height:1;cursor:pointer;color:#1D1D1B}
   .sbody{flex:1 0 auto;padding:10px 16px 14px}
   .sbody .mk{max-width:300px;margin:4px auto 0}
@@ -127,6 +169,8 @@
   .sreal{display:block;width:100%;height:auto;border-radius:14px;background:#efeae1;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
   .sreal:active{cursor:grabbing}
   .sreal:focus-visible{outline:3px solid #E2A800;outline-offset:2px}
+  .swork:not(.ed) .smini,.swork:not(.ed) .shint{display:none}
+  .swork:not(.ed) .sreal{touch-action:auto;cursor:pointer}
   .smini{position:absolute;left:3%;top:3%;width:36%;height:auto;border-radius:4px;box-shadow:0 1px 5px rgba(0,0,0,.3);pointer-events:none}
   .shint{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:max-content;max-width:92%;background:rgba(29,29,27,.84);color:#fff;font-size:13px;line-height:1.3;text-align:center;border-radius:999px;padding:7px 14px;pointer-events:none}
   .sload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -144,6 +188,11 @@
   .sq:empty{display:none}
   .sq.warn{background:#fff4cc;color:#6b4f00}
   .sq.bad{background:#fdeaea;color:#a1201b}
+  .sedb{display:block;margin:10px auto 0;min-height:44px;padding:9px 18px;border:1px solid #ddd6c8;border-radius:999px;background:#fff;color:#1D1D1B;font:600 14px system-ui,sans-serif;cursor:pointer}
+  .sedb[hidden]{display:none}
+  .sfacts{margin:14px 0 0;border-top:1px solid #eee;font-size:13.5px;line-height:1.4}
+  .sfacts div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid #eee}
+  .sfacts dt{font-weight:600}.sfacts dd{margin:0;color:#4a4a52}
   .fine{font-size:12px;color:#6b6b78;margin:8px 0 0;text-align:center}
   .sfoot{position:sticky;bottom:0;z-index:3;background:#fff;border-top:1px solid #eee;padding:10px 16px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px rgba(0,0,0,.06)}
   .sfrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -173,14 +222,18 @@
   /* Handy quer (niedriges Fenster): Kopf und Fußleiste scrollen mit, links die Arbeitsfläche, rechts die Bedienung */
   @media(max-height:500px) and (min-aspect-ratio:5/4){
     .shd,.sfoot{position:static}
-    .sbody{display:grid;grid-template-columns:min(calc(100vh - 86px),55%) minmax(0,1fr);grid-template-columns:min(calc(100dvh - 86px),55%) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:18px;align-items:start}
+    .sbody{display:grid;grid-template-columns:min(calc(100vh - 86px),55%) minmax(0,1fr);grid-template-columns:min(calc(100dvh - 86px),55%) minmax(0,1fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:18px;align-items:start}
     .sbody>#sdMk{grid-column:1;grid-row:1/-1}
     .sbody>:not(#sdMk){grid-column:2}
     .swork,#sdPick:not(:empty)+#sdMk .swork,.sbody .mk{max-width:none}
     .szoom{flex-wrap:wrap}.szoom input{min-width:110px}
   }
   .snote{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 0}
+  .late{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 0}
   .keep{color:var(--muted);font-size:13px;text-align:center;margin:10px 0 0}
+  .late[hidden]{display:none}
+  .late .keep{color:#c9c9cf;font-size:13.5px;text-align:left;margin:0}
+  .late button{flex:none;max-width:48%;min-height:44px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;font:600 13.5px system-ui,sans-serif;padding:9px 14px;cursor:pointer}
   .sdone{display:flex;flex-direction:column;gap:4px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px;margin-bottom:16px}
   .sdone.ok{background:rgba(249,203,56,.14);border-color:rgba(249,203,56,.5)}
   .sdone span{color:var(--muted);font-size:14px}
@@ -219,7 +272,7 @@
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
 <script src="ad.js?v=20261206-1"></script>
-<script src="shop.js?v=20261023-2"></script>
+<script src="shop.js?v=20261225-1"></script>
 <script>
 (function () {
   'use strict';
@@ -233,8 +286,18 @@
     sel.onchange = () => { const u = new URL(location.href); u.searchParams.set('l', sel.value); location.replace(u.href); };
     document.querySelector('footer').appendChild(sel); };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const Q = new URLSearchParams(location.search), token = Q.get('g') || '', single = Q.get('f') || '', vorher = Q.get('v') || '', // v: dasselbe Foto ohne KI (Vergleich, Betreiber 16.12.2026)
-    show = Q.get('show') === '1';
+  const Q = new URLSearchParams(location.search), token = Q.get('g') || '', show = Q.get('show') === '1';
+  let single = Q.get('f') || '', vorher = Q.get('v') || ''; // v: dasselbe Foto ohne KI (Vergleich, Betreiber 16.12.2026)
+  const SAVED = 'pm-bestellung'; // Auswahl, solange der Gast auf der Bezahlseite ist – bricht er ab, steht alles wieder da
+  // Zurück von der Bezahlseite nennt die Adresse nur das bestellte Bild (vielleicht das ohne KI) und nie v: wieder auf die Seite,
+  // von der die Bestellung kam – sonst fehlt der Umschalter „Mit KI / Ohne KI“ und „Link an mich senden“ verschickt das falsche Foto
+  if (Q.get('bestellt')) try {
+    const o = JSON.parse(sessionStorage.getItem(SAVED) || 'null');
+    if (o && o.single && o.path === single && (o.single !== single || o.v && !vorher)) {
+      single = o.single; vorher = o.v || ''; const U = new URL(location.href); U.searchParams.set('f', single); if (vorher) U.searchParams.set('v', vorher);
+      history.replaceState(history.state, '', U);
+    }
+  } catch {}
   const url = path => window.FOTOBOX_PHOTOS ? FOTOBOX_PHOTOS.url(path) : CFG.supabaseUrl + '/storage/v1/object/public/photos/' + String(path).split('/').map(encodeURIComponent).join('/');
   // Notfall-Kopie: antwortet der Foto-Speicher (Hetzner) nicht, das Bild bzw. Video von der Ersatzadresse laden
   // data-big: zuletzt dieses Bild nehmen (Fotoauswahl im Shop: das Original, solange seine Vorschau fehlt)
@@ -381,26 +444,26 @@
       ? '<div class="sdone ok"><b>Danke für deine Bestellung!</b><span>Du bekommst gleich eine Bestätigung per E-Mail. Dein Foto wird jetzt gedruckt und zu dir geschickt.</span></div>'
       : '<div class="sdone"><b>Bestellung abgebrochen</b><span>Es wurde nichts berechnet. Du kannst jederzeit neu bestellen.</span></div>';
   }
+  // Verbindung zur Fotoseite: shopOffer zeigt nach dem Speichern einmal das Angebot, shopPhoto wechselt das Foto auf den Produkten
+  // („Mit KI / Ohne KI“), shopCount zählt ohne Cookies und ohne Angaben zum Gast (nur Tag und Schritt, Tabelle shop_counts).
+  let shopNow = null, shopOffer = null, shopPhoto = null, shopCount = () => {};
   async function showShop(src) {
     if (!window.PM_SHOP || !/\.(jpe?g|png)$/i.test(single) || $('#shop')) return;
-    const testing = Q.get('shop') === 'test', ask = () => shopCall({ action: 'info', path: single, test: testing });
+    let path = single, main = src;
+    const testing = Q.get('shop') === 'test', ask = () => shopCall({ action: 'info', path, test: testing });
     PM_SHOP.addCss();
     const sec = document.createElement('section'); sec.className = 'shop'; sec.id = 'shop'; sec.setAttribute('aria-labelledby', 'shopH');
-    const head = '<h2 id="shopH" tabindex="-1">Dein Foto als Andenken</h2><p class="lead">Gedruckt und direkt zu dir nach Hause geschickt.</p>';
-    // Platzhalter-Karten, solange die Produkte laden: erst nach 0,4 s und nur, wenn es beim letzten Besuch auf diesem Handy
-    // Produkte gab – sonst erschiene kurz ein Shop, den es nicht gibt (Shop aus oder nur im Testmodus)
-    const KEY = 'pm-shop' + (testing ? '-t' : ''), had = (() => { try { return localStorage.getItem(KEY) === '1'; } catch { return false; } })();
-    const phT = had && setTimeout(() => { sec.innerHTML = head + `<div class="sgrid" aria-busy="true">${'<div class="sp sph" aria-hidden="true"><div class="mk"></div><b></b><span></span></div>'.repeat(2)}</div>`; $('#main').appendChild(sec); }, 400);
     let s = null; // klappt es nicht, einmal nach 3 s wiederholen
     try { s = await ask(); } catch { try { await new Promise(r => setTimeout(r, 3000)); s = await ask(); } catch {} }
-    clearTimeout(phT);
-    if (s) try { localStorage.setItem(KEY, s.products?.length ? '1' : '0'); } catch {}
     const im = $('.polaroid img');
-    if (!s?.products?.length || !im) { sec.remove(); return; }
+    if (s?.products) s.products = s.products.filter(p => (!p.needsOriginal || s.originals > 0) // Fotodecke: nur mit dem großen Original
+      && !(p.type === 'mug' && p.area && p.area[0] / p.area[1] < 1.5)); // ältere Server-Funktion nennt unbekannte Arten „mug“: nie einen Rahmen als Tasse zeigen
+    if (!s?.products?.length || !im) return;
+    shopCount = step => { if (s.count && !testing) fetch(CFG.supabaseUrl + '/functions/v1/photo-shop', { method: 'POST', keepalive: true, body: JSON.stringify({ action: 'count', step }), headers: { 'Content-Type': 'application/json', apikey: CFG.supabaseAnonKey } }).catch(() => {}); };
     const eur = c => PM_SHOP.price(c, LOC);
     // Gedruckt wird das Original-Foto ohne Rahmen (bei mehreren Fotos wählt der Gast). Ältere Fotos ohne Original: das fertige Foto.
     let n = Math.min(8, Math.max(0, s.originals | 0));
-    const oBase = single.replace(/\.(jpe?g|png)$/i, ''), thumbOf = k => k ? url(`${oBase}_o${k}t.jpg`) : src, bigOf = k => url(`${oBase}_o${k}.jpg`);
+    const oBase = single.replace(/\.(jpe?g|png)$/i, ''), thumbOf = k => k ? url(`${oBase}_o${k}t.jpg`) : main, bigOf = k => url(`${oBase}_o${k}.jpg`);
     // Foto k laden: die Vorschau (sonst ihre Notfall-Kopie). Fehlt die Vorschau eines Originals noch – die Fotobox lädt sie erst
     // nach dem Original hoch –, das Original selbst; FULL merkt sich solche Bilder (dann ist auch die Druckqualität bekannt).
     const FULL = new WeakSet(), viaAlt = u => PM_SHOP.loadImg(u).catch(e => { const a = window.FOTOBOX_PHOTOS?.altSrc?.(u); if (!a) throw e; return PM_SHOP.loadImg(a); });
@@ -409,45 +472,65 @@
     let pick = n ? 1 : 0, land = pick ? await isLand(1) : im.naturalWidth > im.naturalHeight;
     // Zuletzt gewählte Lage je Produkt: bleibt beim Schließen erhalten, die Produktkarte zeigt sie (solange das Foto gleich ist)
     const memo = {};
-    const mk = p => { const m = memo[p.id], o = { area: p.area, alt: pick ? bigOf(pick) : '' };
+    const mk = p => { const m = memo[p.id], o = { uid: p.uid, area: p.area, alt: pick ? bigOf(pick) : '' };
       return PM_SHOP.mockup(p.type, thumbOf(pick), land, m && m.pick === pick ? { ...o, view: m.view, place: m.place } : { ...o, side: p.side }); };
-    const cards = () => sec.querySelectorAll('.sp[data-p]').forEach(c => { const p = s.products.find(x => x.id === c.dataset.p); if (p) c.querySelector('.mk').outerHTML = mk(p); });
+    const mkw = p => `<div data-mk="${esc(p.id)}">${mk(p)}</div>`;
+    const cards = id => document.querySelectorAll('[data-mk]').forEach(c => { const p = s.products.find(x => x.id === c.dataset.mk); if (p && (!id || id === p.id)) c.innerHTML = mk(p); });
     let names = s.countries.join(', ');
     try { const dn = new Intl.DisplayNames([LOC], { type: 'region' }); names = s.countries.map(c => dn.of(c)).join(', '); } catch {}
     const L = s.legal, link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
     const vatTxt = s.vat === 0 ? '<span>Kein Ausweis der Umsatzsteuer (§ 19 UStG).</span>' : '<span>Alle Preise inkl. MwSt.</span>';
     const shipTxt = s.ship ? `<span>Versand:</span> <b translate="no">${eur(s.ship)}</b>` : '<span>Kostenloser Versand</span>';
     const fullQ = '<p class="snote">Gedruckt wird dein Foto ohne Rahmen in voller Qualität.</p>';
-    sec.innerHTML = `${s.test ? '<div class="stest">Testmodus – nur über den Test-Link sichtbar</div>' : ''}${head}
-      <div class="sgrid">${s.products.map(p => `<button class="sp" type="button" data-p="${esc(p.id)}" aria-haspopup="dialog">${mk(p)}<b>${esc(p.name)}</b><span translate="no">${eur(p.cents)}</span></button>`).join('')}</div>
+    // Oben groß die Tasse (sonst das erste Produkt), gleich mit dem Endpreis für 1 oder 2 Stück; darunter die anderen Produkte.
+    // Wo ein Preis steht, steht auch der Versand dabei.
+    const top = s.products.find(p => p.type === 'mug') || s.products[0], rest = s.products.filter(p => p !== top), cup = top.type === 'mug';
+    const total = (p, q) => eur(p.cents * q + s.ship), info = p => { const d = T(PM_SHOP.detail(p)); return d && `<span translate="no">${PM_LANG === 'en' ? d.replace(/(\d),(\d)/g, '$1.$2') : d}</span>`; }, plusShip = s.ship ? `<span>zzgl. Versand:</span> <span translate="no">${eur(s.ship)}</span>` : 'Kostenloser Versand';
+    let topN = 1;
+    const two = () => `<div class="two" role="group" aria-label="Menge">${[1, 2].map(q => `<button type="button" data-n="${q}" aria-pressed="${q === topN}"><b>${cup ? (q === 1 ? '1 Tasse' : '2 Tassen') : q + ' Stück'}</b><span translate="no">${total(top, q)}</span></button>`).join('')}</div>`;
+    const inkl = s.vat === 0 ? 'inkl. Versand' : 'inkl. MwSt. und Versand', goTxt = cup ? 'Tasse ansehen' : 'Ansehen und bestellen';
+    sec.innerHTML = `${s.test ? '<div class="stest">Testmodus – nur über den Test-Link sichtbar</div>' : ''}
+      <div class="hero"><button type="button" class="hmk" data-p="${esc(top.id)}" aria-haspopup="dialog" aria-label="${goTxt}">${mkw(top)}</button>
+        <div class="htx"><h2 id="shopH" tabindex="-1">${cup ? 'Dein Foto als Tasse' : 'Dein Foto als Andenken'}</h2><p>Gedruckt und direkt zu dir nach Hause geschickt.</p>
+          ${two()}<button type="button" class="hgo" data-p="${esc(top.id)}" aria-haspopup="dialog">${goTxt}</button><small class="hs">${inkl}</small></div></div>
+      ${rest.length ? `<h3 class="smore">Mehr mit deinem Foto</h3><div class="sgrid">${rest.map(p => `<button class="sp" type="button" data-p="${esc(p.id)}" aria-haspopup="dialog">${mkw(p)}<div><b>${esc(p.name)}</b><span translate="no">${eur(p.cents)}</span><small>${plusShip}</small>${info(p) ? `<small>${info(p)}</small>` : ''}</div></button>`).join('')}</div>` : ''}
       ${n ? fullQ : ''}
       <p class="slegal">${vatTxt} · ${shipTxt} · <span>Lieferung nach:</span> <span translate="no">${esc(names)}</span></p>
       <p class="slegal">${s.seller ? `<span>Verkäufer:</span> <span translate="no">${esc(s.seller)}</span> · ` : ''}${[link(L.agb, 'AGB'), link(L.privacy, 'Datenschutz'), link(L.imprint, 'Impressum'), link(L.withdrawal, 'Widerrufsbelehrung')].filter(Boolean).join(' · ')}</p>`;
-    if (!sec.isConnected) $('#main').appendChild(sec);
-    // Knopf unter „Foto speichern“ springt zum Shop; Tasse und Mauspad nennt er nur, wenn genau die angeboten werden
-    const go = $('#oneShop'), types = [...new Set(s.products.map(p => p.type))].sort().join();
-    if (go) { go.querySelector('span').textContent = types === 'mousepad,mug' ? 'Als Tasse oder Mauspad bestellen' : 'Foto als Andenken bestellen';
-      go.hidden = false; go.onclick = () => { $('#shopH').focus({ preventScroll: true }); sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }; }
+    // Kam die Antwort spät, steht „Link an mich senden“ schon da: dann darunter einfügen, damit nichts unter dem Finger wegspringt
+    const late = $('.late'); if (late && !late.hidden) late.after(sec); else { ($('#shopAt') || $('#main')).appendChild(sec); if (late) late.hidden = false; }
+    shopCount('seite');
 
     const dlg = document.createElement('div'); dlg.id = 'sdlg'; dlg.className = 'sdlg';
     dlg.innerHTML = `<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sdName">
-      <div class="shd"><div class="sti"><h3 id="sdName" translate="no"></h3><span class="sunit" id="sdUnit" translate="no"></span></div><button class="sx" type="button" aria-label="Schließen">×</button></div>
+      <div class="shd"><div class="sti"><h3 id="sdName" translate="no"></h3><span class="sunit" id="sdUnit"></span></div><button class="sx" type="button" aria-label="Schließen">×</button></div>
       <div class="sbody"><div id="sdPick"></div><div id="sdMk"></div>
-        <div id="sdCtl"><div class="spre" id="sdPre" role="group" aria-label="Lage des Fotos"></div><div class="spre" id="sdView" role="group" aria-label="Ansicht der Tasse" hidden></div>
+        <button type="button" class="sedb" id="sdEd" aria-controls="sdCtl" aria-expanded="false" hidden>Foto verschieben oder vergrößern</button>
+        <div id="sdCtl" hidden><div class="spre" id="sdPre" role="group" aria-label="Lage des Fotos"></div><div class="spre" id="sdView" role="group" aria-label="Ansicht der Tasse" hidden></div>
           <div class="szoom"><span aria-hidden="true">−</span><input type="range" id="sdZoom" min="0" max="100" step="1" aria-label="Zoom"><span aria-hidden="true">+</span><button type="button" id="sdReset">Zurücksetzen</button></div>
-          <p class="sq" id="sdQ" role="status" translate="no"></p></div>
+        </div><p class="sq" id="sdQ" role="status" translate="no"></p>
+        <dl class="sfacts" id="sdFacts"></dl>
         <p class="fine">${shipTxt} · ${vatTxt} <span>Lieferadresse und Bezahlung auf der nächsten Seite.</span> <span>Die Rechnung kommt per E-Mail.</span></p>
         <p class="fine">Wird mit deinem Foto angefertigt – deshalb gibt es kein Widerrufsrecht.</p></div>
       <div class="sfoot"><div class="sfrow"><div class="qty" role="group" aria-label="Menge"><button type="button" data-q="-1" aria-label="Weniger">−</button><b id="sdQty" aria-live="polite">1</b><button type="button" data-q="1" aria-label="Mehr">+</button></div>
           <div class="stot"><small>${s.ship ? 'Gesamt inkl. Versand' : 'Gesamt · Kostenloser Versand'}</small><b id="sdTot" translate="no"></b></div></div>
         <div class="err" id="sdErr" role="alert" translate="no"></div><button class="btn" type="button" id="sdGo" translate="no"></button></div></div>`;
     document.body.appendChild(dlg);
+    // Pflichtangaben direkt beim Bestellen: Größe und Material, Lieferzeit, Bezahlung, Gewährleistung
+    const facts = p => { const d = info(p), time = PM_SHOP.delivery(p);
+      return (d ? `<div><dt>Produkt</dt><dd>${d}</dd></div>` : '')
+        + `<div><dt>Lieferung</dt><dd>${time ? `<span>${time}</span> · ` : ''}<span>nach:</span> <span translate="no">${esc(names)}</span></dd></div>`
+        + '<div><dt>Bezahlung</dt><dd>Sicher über Stripe, zum Beispiel mit Karte, Apple Pay oder Google Pay.</dd></div>'
+        + '<div><dt>Gewährleistung</dt><dd>Es gilt die gesetzliche Gewährleistung von mindestens 2 Jahren.</dd></div>'; };
 
     // Bestellfenster mit EINER Arbeitsfläche: der Vorschau des echten Produkts, darauf schiebt und zoomt der Gast sein Foto.
     // place = { x, y, w }: linke Kante, obere Kante, Breite als Anteile der Druckfläche (so rechnet auch der Server); die Höhe
     // ergibt sich aus dem Seitenverhältnis des Fotos. mode = gewählte Vorlage (PM_SHOP.presets), view = sichtbare Seite der Tasse.
     // Ohne Druckfläche (Gelato) gibt es nur die Vorschau – dort platziert Gelato das Foto selbst.
     let cur = null, qty = 1, place = null, mode = '', view = .25, ia = 1, img = null, base = null, pxW = 0, ready = Promise.resolve(), edTk = 0, edPick = 0, pend = null;
+    let ed = false; // Foto verschieben und zoomen: erst nach dem Tippen auf den Knopf (oder das Bild) – vorher ist es nur eine Vorschau
+    const setEd = on => { ed = on && !!cur?.area; $('.swork')?.classList.toggle('ed', ed); $('#sdCtl').hidden = !ed; $('#sdEd').hidden = ed || !cur?.area; $('#sdEd').setAttribute('aria-expanded', ed); $('#sdReal')?.setAttribute('aria-label', T(cvTxt())); };
+    const cvTxt = () => ed ? 'Foto auf dem Produkt – Pfeiltasten verschieben, Plus und Minus zoomen, Null setzt zurück' : 'Vorschau deines Fotos auf dem Produkt – mit der Eingabetaste verschieben oder vergrößern';
     let act = false, guide = null, low = false, raf = 0, raw = null, hinted = false, opener = null, busy = false, sayT = 0;
     const A = () => cur.area[0] / cur.area[1], hRel = (w = place.w) => w * A() / ia;
     const pres = () => PM_SHOP.presets(cur.type, ia, A(), view), preOf = id => pres().find(p => p.id === id) || pres()[0];
@@ -489,7 +572,7 @@
       raf = 0; const cv = $('#sdReal'); if (!cv || !place || !img) return;
       const full = Math.round(Math.min(1000, Math.max(360, cv.clientWidth * (window.devicePixelRatio || 1)))), S = low ? Math.max(300, full >> 1) : full;
       if (cv.width !== S) cv.width = cv.height = S;
-      PM_SHOP.paint(cv, cur.type, base, img, { view, place, area: cur.area, guides: act ? guide : null, ghost: act });
+      PM_SHOP.paint(cv, cur.type, base, img, { uid: cur.uid, view, place, area: cur.area, guides: act ? guide : null, ghost: act });
       mini();
       const [a, z] = range(), zr = $('#sdZoom'); zr.disabled = z <= a * 1.001; zr.value = zr.disabled ? 0 : Math.round(100 * Math.log(place.w / a) / Math.log(z / a));
       quality();
@@ -528,8 +611,9 @@
       const hide = () => { hinted = true; $('#sdHint')?.remove(); const m = $('#sdMini'); if (m && base) m.hidden = false; };
       const begin = () => { if (place) raw = { x: place.x, y: place.y }; guide = null; };
       // Während „Bezahlseite wird geöffnet …“ (busy) bleibt die Lage, wie sie ist – bestellt wird, was zu sehen ist
+      cv.addEventListener('click', () => { if (!ed && place && !busy) setEd(true); });
       cv.addEventListener('pointerdown', e => {
-        if (!place || busy || e.button > 0) return; e.preventDefault(); hide(); cv.focus({ preventScroll: true });
+        if (!ed || !place || busy || e.button > 0) return; e.preventDefault(); hide(); cv.focus({ preventScroll: true });
         try { cv.setPointerCapture(e.pointerId); } catch {}
         pts.set(e.pointerId, pos(e)); act = low = true; begin();
         tap = pts.size === 1 ? { t: e.timeStamp, x: e.clientX, y: e.clientY } : null;
@@ -560,16 +644,17 @@
       ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => cv.addEventListener(t, up));
       // Mausrad zoomt nur mit gedrückter Strg-Taste (so meldet sich auch das Zusammenziehen auf dem Trackpad), sonst scrollt die Seite
       cv.addEventListener('wheel', e => {
-        if (!e.ctrlKey || !place) return; e.preventDefault(); if (gest || busy) return; hide();
+        if (!ed || !e.ctrlKey || !place) return; e.preventDefault(); if (gest || busy) return; hide();
         const [u, v] = geo().at(...pos(e)); zoomAt(Math.exp(-e.deltaY * (e.deltaMode === 1 ? 16 : 1) / 250), u, v); redraw(); say();
       }, { passive: false });
       // Safari: kein Zoomen der ganzen Seite; am Mac (Trackpad, ohne Pointer) zoomt die Geste das Foto
       cv.addEventListener('gesturestart', e => { e.preventDefault(); gest = true; gs = 1; });
-      cv.addEventListener('gesturechange', e => { e.preventDefault(); if (pts.size || !place || busy) return; hide(); zoomAt(e.scale / gs); gs = e.scale; redraw(); });
+      cv.addEventListener('gesturechange', e => { e.preventDefault(); if (!ed || pts.size || !place || busy) return; hide(); zoomAt(e.scale / gs); gs = e.scale; redraw(); });
       cv.addEventListener('gestureend', e => { e.preventDefault(); gest = false; say(); });
       // Tastatur: Pfeile 1 %, mit Umschalt 5 %, + / − zoomen, 0 setzt zurück
       cv.addEventListener('keydown', e => {
         if (!place || busy || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (!ed) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setEd(true); } return; }
         const st = e.shiftKey ? .05 : .01, d = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
         if (d) { place.x = PM_SHOP.keep(place.x + d[0], place.w); place.y = PM_SHOP.keep(place.y + d[1], hRel()); }
         else if (e.key === '+' || e.key === '=') zoomAt(1.1);
@@ -582,27 +667,26 @@
     }
     // Arbeitsfläche aufbauen, Foto laden und platzieren: r = gemerkte Lage (relativ), sonst die Standard-Vorlage
     const showEditor = r => ready = (async () => {
-      const tk = ++edTk; place = img = base = null; act = low = false; pxW = 0; pend = r || null;
-      $('#sdCtl').hidden = !cur.area;
-      if (!cur.area) { $('#sdMk').innerHTML = mk(cur); return; }
+      const tk = ++edTk; place = img = base = null; act = low = false; pxW = 0; pend = r || null; Object.assign($('#sdQ'), { textContent: '', className: 'sq' }); $('#sdQ').dataset.c = '';
+      if (!cur.area) { setEd(false); $('#sdMk').innerHTML = mk(cur); return; }
       const hint = matchMedia('(pointer: coarse)').matches ? 'Mit einem Finger verschieben · mit zwei Fingern zoomen' : 'Mit der Maus verschieben · Strg + Mausrad zoomt';
-      $('#sdMk').innerHTML = `<div class="swork"><canvas id="sdReal" class="sreal" width="640" height="640" tabindex="0" role="application" aria-describedby="sdLive"
-          aria-label="Foto auf dem Produkt – Pfeiltasten verschieben, Plus und Minus zoomen, Null setzt zurück"></canvas>
+      $('#sdMk').innerHTML = `<div class="swork${ed ? ' ed' : ''}"><canvas id="sdReal" class="sreal" width="640" height="640" tabindex="0" role="application" aria-describedby="sdLive"
+          aria-label="${T(cvTxt())}"></canvas>
         ${cur.type === 'mug' ? `<canvas id="sdMini" class="smini" width="240" height="${Math.round(240 / A())}" aria-hidden="true" hidden></canvas>` : ''}
         ${hinted ? '' : `<div class="shint" id="sdHint" aria-hidden="true">${hint}</div>`}<div class="sload" id="sdLoad"><div class="spin"></div></div></div>
         <p class="sr" id="sdLive" aria-live="polite" translate="no"></p>`;
-      $('#sdPre').innerHTML = ''; $('#sdView').hidden = true; Object.assign($('#sdQ'), { textContent: '', className: 'sq' }); $('#sdQ').dataset.c = '';
+      $('#sdPre').innerHTML = ''; $('#sdView').hidden = true;
       bind($('#sdReal'));
       const R = PM_SHOP.REAL[cur.type];
       let b, ph;
       try { [b, ph] = await Promise.all([R ? PM_SHOP.loadImg(R.src).catch(() => null) : null, photoOf(pick)]); }
       catch { // Ohne Foto gibt es keine Lage: nicht still weiter (der Server druckte dann seine eigene Standardlage), sondern neu versuchen
-        if (tk === edTk) { $('#sdCtl').hidden = true;
+        if (tk === edTk) { setEd(false); $('#sdEd').hidden = true;
           $('#sdMk').innerHTML = '<div class="sfail"><p>Dein Foto konnte gerade nicht geladen werden.</p><button type="button" class="btn" id="sdRetry">Erneut versuchen</button></div>'; }
         return;
       }
       if (tk !== edTk) return;
-      base = b; img = shrink(ph); ia = ph.naturalWidth / ph.naturalHeight; pxW = !pick || FULL.has(ph) ? ph.naturalWidth : 0;
+      setEd(ed); base = b; img = shrink(ph); ia = ph.naturalWidth / ph.naturalHeight; pxW = !pick || FULL.has(ph) ? ph.naturalWidth : 0;
       if (r) view = r.view;
       mode = r && pres().some(p => p.id === r.mode) ? r.mode : pres()[0].id;
       if (r) { const w = preOf(mode).place.w * r.z; place = { x: r.cx - w / 2, y: r.cy - hRel(w) / 2, w }; } else place = { ...preOf(mode).place };
@@ -630,7 +714,7 @@
     const useOriginals = k => ready = (async () => {
       n = k; const r = rel(), tk = edTk; pick = 1;
       const l = await isLand(1); if (pick === 1) land = l;
-      if (!sec.querySelector('.snote')) sec.querySelector('.sgrid').insertAdjacentHTML('afterend', fullQ);
+      if (!sec.querySelector('.snote')) sec.querySelector('.slegal').insertAdjacentHTML('beforebegin', fullQ);
       cards(); if (tk !== edTk) return;
       $('#sdPick').innerHTML = picker(); await showEditor(r);
     })();
@@ -644,23 +728,24 @@
     // Öffnen und Schließen: Seite dahinter sperren (kein Scrollen, kein Fokus), Fokus in den Dialog und danach zurück auf die
     // Produktkarte. Die Zurück-Taste des Handys schließt nur das Fenster.
     let lockY = 0, popBack = false, payTk = 0, downOut = false;
-    const modal = on => {
-      [...document.body.children].forEach(el => { if (el !== dlg && el.tagName !== 'SCRIPT') el.inert = on; });
+    const modal = (on, box = dlg) => {
+      [...document.body.children].forEach(el => { if (el !== box && el.tagName !== 'SCRIPT') el.inert = on; });
       const st = document.body.style;
       if (on) { lockY = window.scrollY; Object.assign(st, { position: 'fixed', top: -lockY + 'px', left: '0', right: '0' }); }
       else { Object.assign(st, { position: '', top: '', left: '', right: '' }); window.scrollTo(0, lockY); }
     };
-    const openDlg = btn => { opener = btn; try { history.pushState({ sdlg: 1 }, ''); } catch {} modal(true); dlg.classList.add('on'); dlg.querySelector('.sx').focus(); };
+    // Ein Verlaufseintrag für Fenster oder Angebot: Vom Angebot ins Fenster (und beim Wiederherstellen) wird er weiterverwendet
+    let closeOffer = null;
+    const mark = () => { if (popBack || !history.state?.sdlg) try { history.pushState({ sdlg: 1 }, ''); } catch {} };
+    const unmark = () => { if (history.state?.sdlg) { popBack = true; history.back(); } };
+    const openDlg = btn => { opener = btn; mark(); modal(true); dlg.classList.add('on'); dlg.querySelector('.sx').focus(); };
     const closeDlg = pop => {
       if (!dlg.classList.contains('on')) return;
-      if (cur && place) { memo[cur.id] = { pick: edPick, view, place: { ...place }, rel: rel() }; const c = sec.querySelector(`.sp[data-p="${cur.id}"] .mk`); if (c) c.outerHTML = mk(cur); }
+      if (cur && place) { memo[cur.id] = { pick: edPick, view, qty, place: { ...place }, rel: rel() }; cards(cur.id); }
       ++edTk; ++payTk; act = false; clearTimeout(sayT); dlg.classList.remove('on'); modal(false); opener?.focus({ preventScroll: true }); // ++payTk: laufendes Bezahlen verwerfen
-      if (pop !== true && history.state?.sdlg) { popBack = true; history.back(); }
+      if (pop !== true) unmark();
     };
-    addEventListener('popstate', () => { if (popBack) { popBack = false; return; } closeDlg(true); });
-    // Zurück von Stripe ohne Seiten-Zwischenspeicher: Die Seite ist neu geladen, der Verlaufseintrag des (jetzt geschlossenen)
-    // Fensters steht aber noch da – ihn verlassen, sonst bewirkt der nächste Tipp auf „Zurück“ nichts
-    if (history.state?.sdlg) { popBack = true; history.back(); }
+    addEventListener('popstate', () => { if (popBack) { popBack = false; return; } closeOffer ? closeOffer(true) : closeDlg(true); });
     addEventListener('resize', () => { if (dlg.classList.contains('on')) redraw(); });
     document.addEventListener('keydown', e => {
       if (!dlg.classList.contains('on')) return;
@@ -671,14 +756,50 @@
       if (f.length && (e.shiftKey ? i <= 0 : i === f.length - 1 || i < 0)) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); }
     });
 
-    sec.querySelector('.sgrid').addEventListener('click', e => {
-      const b = e.target.closest('[data-p]'), p = b && s.products.find(x => x.id === b.dataset.p); if (!p) return;
-      const m = memo[p.id]; cur = p; qty = 1; view = m ? m.view : p.side === 'right' ? .75 : .25;
+    const order = (p, q, btn) => {
+      const m = memo[p.id]; cur = p; qty = q || m?.qty || 1; view = m ? m.view : p.side === 'right' ? .75 : .25; ed = false;
       $('#sdName').textContent = T(p.name); // Standardnamen übersetzt, eigene Namen wie eingetragen
-      $('#sdUnit').textContent = eur(p.cents);
-      $('#sdPick').innerHTML = picker(); note(''); busy = false; goBtn(false); sum();
-      openDlg(b); showEditor(m?.rel);
-    });
+      $('#sdUnit').innerHTML = `<span translate="no">${eur(p.cents)}</span> <small>${plusShip}</small>`; $('#sdFacts').innerHTML = facts(p);
+      $('#sdPick').innerHTML = picker(); note(''); busy = false; goBtn(false); sum(); setEd(false);
+      openDlg(btn); dlg.querySelector('.sbox').scrollTop = 0; showEditor(m?.rel); shopCount('fenster');
+    };
+    const byId = id => s.products.find(x => x.id === id);
+    const amount = root => root.addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (!b) return; topN = +b.dataset.n;
+      document.querySelectorAll('.two [data-n]').forEach(x => x.setAttribute('aria-pressed', +x.dataset.n === topN)); });
+    amount(sec);
+    sec.addEventListener('click', e => { const b = e.target.closest('[data-p]'), p = b && byId(b.dataset.p); if (p) order(p, p === top ? topN : 0, b); });
+    $('#sdEd').onclick = () => { setEd(true); $('#sdReal')?.focus({ preventScroll: true }); };
+
+    // Nach „Foto speichern“ oder „Teilen“ genau einmal: das Foto auf der Tasse. Nichts ist vorgewählt gekauft, „Nein danke“ schließt.
+    let offered = Q.get('bestellt') === 'ok';
+    shopOffer = (was, saved) => { // was: der gedrückte Knopf (bekommt danach den Fokus zurück), saved: gespeichert, nicht nur geteilt
+      if (offered || dlg.classList.contains('on') || !sec.isConnected) return; offered = true;
+      const el = document.createElement('div'); el.className = 'soff';
+      el.innerHTML = `<div role="dialog" aria-modal="true" aria-labelledby="soH" tabindex="-1">${saved ? '<div class="sok"><span aria-hidden="true">✓</span> <span>Foto gespeichert</span></div>' : ''}
+        <h2 id="soH">${cup ? 'So sieht es auf einer Tasse aus' : 'So sieht dein Andenken aus'}</h2><p>${cup ? 'Eine für dich, eine zum Verschenken?' : 'Eins für dich, eins zum Verschenken?'}</p>
+        <div class="sorow">${mkw(top)}<div>${two()}<button type="button" class="hgo">${goTxt}</button><small class="hs">${inkl}</small></div></div>
+        <button type="button" class="sno">Nein danke</button></div>`;
+      const close = (pop, go) => { if (!closeOffer) return; closeOffer = null; removeEventListener('keydown', key); el.remove(); modal(false, el); was?.focus({ preventScroll: true }); if (pop !== true && !go) unmark(); };
+      const key = e => { if (e.key === 'Escape') close(); };
+      document.body.appendChild(el); closeOffer = close; mark(); modal(true, el); addEventListener('keydown', key); amount(el); el.firstChild.focus({ preventScroll: true });
+      el.addEventListener('click', e => { if (e.target === el || e.target.closest('.sno')) return close();
+        if (e.target.closest('.hgo')) { close(false, true); order(top, topN, sec.querySelector('.hgo')); } });
+      shopCount('angebot');
+    };
+    // „Mit KI / Ohne KI“ über dem Foto gilt auch für die Produkte – außer es gibt Originale ohne Rahmen, dann wählt der Gast im Fenster
+    shopPhoto = async (p, u) => { if (n || dlg.classList.contains('on') || p === path) return; path = p; main = u;
+      for (const k in memo) delete memo[k]; const l = await isLand(0); if (path === p) { land = l; cards(); } };
+    if (shopNow) shopPhoto(...shopNow);
+    // Zurück von der Bezahlseite ohne Kauf (Abbruch dort oder Zurück-Taste, wenn der Browser die Seite neu lädt): Menge und Lage des
+    // Fotos sind noch da, das Fenster öffnet sich gleich wieder
+    try {
+      const o = (Q.get('bestellt') === 'abbruch' || history.state?.sdlg && Q.get('bestellt') !== 'ok') && JSON.parse(sessionStorage.getItem(SAVED) || 'null'); sessionStorage.removeItem(SAVED);
+      const p = o && o.single === single && byId(o.id);
+      if (p) { if (o.path !== path && !n) await shopPhoto(...(shopNow = [o.path, url(o.path)])); pick = n ? Math.min(n, Math.max(1, o.pick | 0)) : 0; land = await isLand(pick);
+        memo[p.id] = { pick, view: o.view, qty: o.qty, place: o.place, rel: o.rel }; cards(); if (!dlg.classList.contains('on')) order(p, o.qty, sec.querySelector(`[data-p="${p.id}"]`)); }
+    } catch {}
+    // Seite mit offenem Fenster neu geladen: Der Verlaufseintrag steht noch da – ihn verlassen, sonst bewirkt der nächste Tipp auf „Zurück“ nichts
+    if (!dlg.classList.contains('on') && !closeOffer) unmark();
     // Schließen über den dunklen Hintergrund nur, wenn das Drücken auch dort begann: Wer beim Ziehen (Foto, Zoom-Regler) erst
     // außerhalb der Box loslässt, löst den Klick sonst auf dem Hintergrund aus
     dlg.addEventListener('pointerdown', e => { downOut = e.target === dlg; });
@@ -715,7 +836,7 @@
         // nicht die gezeigte. Einmal neu laden, klappt das nicht, Hinweis statt Bestellung.
         if (cur.area && !place) { await showEditor(rel()); if (stale(tk)) return; if (!place) throw new Error('Dein Foto konnte gerade nicht geladen werden.'); }
         const r4 = v => Math.round(v * 1e4) / 1e4;
-        const j = await shopCall({ action: 'checkout', path: single, product: cur.id, qty, pick, lang: PM_LANG, test: testing, ...(place ? { place: { x: r4(place.x), y: r4(place.y), w: r4(place.w) } } : {}) });
+        const j = await shopCall({ action: 'checkout', path, ...(cur.area ? { area: cur.area } : {}), product: cur.id, qty, pick, lang: PM_LANG, test: testing, ...(place ? { place: { x: r4(place.x), y: r4(place.y), w: r4(place.w) } } : {}) });
         if (stale(tk)) return;
         // Antwort ohne Adresse: Shop inzwischen ausgeschaltet (der Server meldet dann products: []) oder ein anderer Fehler
         if (!j?.url) throw new Error(Array.isArray(j?.products) ? 'Bestellen ist gerade nicht möglich. Bitte später noch einmal versuchen.' : 'Das hat nicht geklappt. Bitte noch einmal versuchen.');
@@ -725,7 +846,8 @@
           const k = Math.min(8, Math.max(0, (await ask())?.originals | 0)); if (stale(tk)) return;
           if (k) { await useOriginals(k); if (stale(tk)) return; note('Dein Foto ist jetzt in voller Qualität da – bitte kurz prüfen.', true); busy = false; goBtn(false); return; }
         }
-        location.href = j.url;
+        try { sessionStorage.setItem(SAVED, JSON.stringify({ single, v: vorher, path, id: cur.id, qty, pick, view, place, rel: rel() })); } catch {}
+        shopCount('bezahlen'); location.href = j.url;
       } catch (err) { if (stale(tk)) return; note(offline(err) ? 'Keine Verbindung – bitte noch einmal tippen.' : err.message || 'Das hat nicht geklappt. Bitte noch einmal versuchen.'); busy = false; goBtn(false); }
     };
   }
@@ -738,7 +860,12 @@
     document.title = T(vid ? 'Dein Video' : 'Dein Foto');
     document.querySelector('header').innerHTML = `<div id="brandTop"></div><h1 id="title">${vid ? 'Dein Video' : 'Dein Foto'}</h1><p id="sub">Einen Moment bitte …</p>`;
     showAd(window.PM_AD?.ownerOf(single));
-    let kd = 30; keepDays(window.PM_AD?.ownerOf(single)).then(d => { kd = d; });
+    let kd = 30, upAt = 0; // upAt: wann das Foto hochgeladen wurde – daraus wird das genaue Löschdatum
+    keepDays(window.PM_AD?.ownerOf(single)).then(d => { kd = d; const k = $('#keepTx'); if (k) k.innerHTML = keepHtml(); });
+    // Gelöscht wird nachts um 3:17 Uhr UTC, was dann abgelaufen ist: 5 Stunden abziehen, damit das Foto am genannten Tag wirklich noch da ist.
+    // Alte Fotos bei Supabase (ohne hz/) löscht dieser Lauf nicht – dort nur der allgemeine Satz.
+    const goneAt = () => /^hz\//.test(single) && upAt ? upAt + kd * 864e5 - 5 * 36e5 : 0;
+    const keepHtml = () => goneAt() > Date.now() ? `<span>${vid ? 'Dein Video ist online bis' : 'Dein Foto ist online bis'}</span> <b translate="no">${new Date(goneAt()).toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric' })}</b>` : `<span>${keepOne(kd, vid)}</span>`;
     document.querySelector('footer').innerHTML = '<span>Danke, dass du dabei warst!</span>'; langSel();
     const I = (n, z = 20) => window.ICON ? ICON(n, z) : '';
     // Probe mit eigener Adresse je Versuch (?t=…), damit kein zwischengespeichertes „nicht gefunden“ hängen bleibt
@@ -755,7 +882,8 @@
       const ac = new AbortController(); let stall = setTimeout(() => ac.abort(), 20000);
       const alive = () => { clearTimeout(stall); stall = setTimeout(() => ac.abort(), 15000); };
       try {
-        const r = await fetch(src, { signal: ac.signal, cache: 'no-store' }); if (!r.ok) throw 0; // nie die Kopie im Browser: Ein vorher abgespieltes Video liegt dort ohne Freigabe für fetch, „Video speichern“ öffnete dann nur einen neuen Tab
+        const r = await fetch(src, { signal: ac.signal, cache: 'no-store' }); if (!r.ok) throw 0;
+        if (src.startsWith(u + '?')) upAt = Date.parse(r.headers.get('last-modified') || '') || 0; // nie die Kopie im Browser: Ein vorher abgespieltes Video liegt dort ohne Freigabe für fetch, „Video speichern“ öffnete dann nur einen neuen Tab
         const len = +r.headers.get('content-length') || 0;
         if (!r.body?.getReader || !len) { alive(); const b = await r.blob(); onPct(100); return b; }
         const rd = r.body.getReader(), parts = []; let got = 0;
@@ -775,18 +903,25 @@
       $('#main').innerHTML = `${orderNote()}<div class="polaroid">${vid ? `<video src="${esc(src)}" controls autoplay loop playsinline muted></video>` : `<img src="${esc(blob ? URL.createObjectURL(blob) : src)}" alt="Dein Foto">`}
           <div class="cap">${capHtml()}</div></div>
         <div class="acts"><button class="btn" id="oneDl">${I('download')} ${vid ? 'Video speichern' : 'Foto speichern'}</button>${shareOk ? `<button class="btn ghost" id="oneSh">${I('share')} Teilen</button>` : ''}</div>
-        ${vid ? '' : `<button class="btn ghost sgo" id="oneShop" type="button" hidden>${I('gift')} <span></span></button>`}
-        <p class="tip">${vid ? 'Tipp: Nach dem Speichern findest du das Video in deinen Downloads bzw. in der Fotos-App.' : 'Tipp: Auf dem iPhone das Foto gedrückt halten → „Zu Fotos hinzufügen“.'}</p>
-        <p class="keep"><span>${keepOne(kd, vid)}</span> <span>Speichere es dir am besten gleich.</span></p>`;
+        <div id="shopAt"></div>
+        <div class="late"${vid ? '' : ' hidden'}><p class="keep" id="keepTx">${keepHtml()}</p><button type="button" id="oneLink">Link an mich senden</button></div>
+        <p class="tip">${vid ? 'Tipp: Nach dem Speichern findest du das Video in deinen Downloads bzw. in der Fotos-App.' : 'Tipp: Auf dem iPhone das Foto gedrückt halten → „Zu Fotos hinzufügen“.'}</p>`;
+      const pi = $('.polaroid>img'); if (pi) { const lang = () => pi.classList.toggle('lang', pi.naturalHeight > pi.naturalWidth * 2); pi.addEventListener('load', lang); if (pi.complete) lang(); }
       $('#oneDl').onclick = async () => { const b = $('#oneDl'), html = b.innerHTML, src = curSrc; b.disabled = true;
         const pct = n => { if (src !== mainSrc || !blob) b.innerHTML = `${I('download')} <span>Wird geladen …</span> <span translate="no">${Math.round(n)} %</span>`; };
-        try { save(await getBlob(src, pct), fileName()); } catch { window.open(src, '_blank'); }
+        try { save(await getBlob(src, pct), fileName()); shopCount('speichern'); setTimeout(() => shopOffer?.(b, true), 900); } catch { window.open(src, '_blank'); }
         b.innerHTML = html; b.disabled = false; };
       if (shareOk) $('#oneSh').onclick = async () => { const src = curSrc;
-        try { const f = new File([await getBlob(src)], fileName(), { type }); await navigator.share({ files: [f], ...(brand?.name ? { title: brand.name } : {}) }); }
+        try { const f = new File([await getBlob(src)], fileName(), { type }); await navigator.share({ files: [f], ...(brand?.name ? { title: brand.name } : {}) }); shopCount('speichern'); setTimeout(() => shopOffer?.($('#oneSh')), 400); }
         catch (e) { if (e?.name !== 'AbortError') window.open(src, '_blank'); }
       };
-      if (!vid) showShop(src);
+      // Link für später: über das Teilen-Menü des Handys an sich selbst schicken, sonst kopieren
+      $('#oneLink').onclick = async () => { const b = $('#oneLink'), l = new URL(location.href); l.searchParams.delete('bestellt'); l.hash = '';
+        if (navigator.share) try { return await navigator.share({ title: document.title, url: l.href }); } catch (e) { if (e?.name === 'AbortError') return; }
+        try { await navigator.clipboard.writeText(l.href); b.textContent = 'Link kopiert'; setTimeout(() => { b.textContent = 'Link an mich senden'; }, 2500); } catch { prompt(T('Link kopieren:'), l.href); }
+      };
+      const lateOn = () => { const l = $('.late'); if (l) l.hidden = false; };
+      if (!vid) { showShop(src).catch(() => {}).finally(lateOn); setTimeout(lateOn, 4000); }
       if (!vid) compareKi();
     };
     // Vergleich „Mit KI / Ohne KI“: nur mit gültigem v (gleiches Konto und Ereignis wie das Foto); erscheint, sobald das Foto ohne KI oben ist
@@ -801,8 +936,9 @@
       im.closest('.polaroid').before(sw);
       const mainImg = im.src;
       sw.onclick = e => { const b = e.target.closest('button[data-k]'); if (!b) return; const ki = b.dataset.k === '1';
-        curSrc = ki ? mainSrc : vsrc; im.src = ki ? mainImg : vsrc; im.alt = T(ki ? 'Dein Foto' : 'Dein Foto ohne KI');
+        shopNow = [ki ? single : vorher, ki ? mainSrc : vsrc]; shopPhoto?.(...shopNow); curSrc = ki ? mainSrc : vsrc; im.src = ki ? mainImg : vsrc; im.alt = T(ki ? 'Dein Foto' : 'Dein Foto ohne KI');
         sw.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); };
+      if (shopNow?.[0] === vorher) sw.querySelector('[data-k="0"]').click(); // nach abgebrochener Bestellung des Fotos ohne KI
     };
     // Balken: Solange die Fotobox noch hochlädt, läuft er langsam bis höchstens 70 % (geschätzt, nie voll); sobald das Foto da ist,
     // zeigt er das echte Herunterladen aufs Handy bis 100 %. Ein Video lädt erst beim Speichern (Prozent im Knopf).
