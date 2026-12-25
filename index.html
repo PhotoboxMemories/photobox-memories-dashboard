@@ -13,7 +13,7 @@
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
 <script src="ad.js?v=20261206-1"></script>
-<script src="shop.js?v=20261225-1"></script>
+<script src="shop.js?v=20261225-2"></script>
 <script src="render.js?v=20261214-1"></script>
 <script src="advisor-anim.js?v=20261126-1"></script>
 <script src="mosaic.js?v=20261017-2"></script>
@@ -1679,7 +1679,7 @@ async function shCall(body) {
 // Lagen zum Prüfen, gerechnet wie auf der Fotoseite der Gäste. „Ganz links oben“ zeigt das ganze Foto kleiner in der Ecke – so sieht man, wo die
 // Druckfläche anfängt (Tasse: am Henkel, darum von links gesehen).
 function shPrPos(k) {
-  const S = shPr, mug = S.type === 'mug', A = S.area[0] / S.area[1], view = k === 'links' ? .25 : k === 'rechts' ? .75 : mug && k === 'ecke' ? .25 : S.side === 'right' ? .75 : .25;
+  const S = shPr, mug = S.type === 'mug', A = S.area[0] / S.area[1], view = PM_SHOP.viewOf(k === 'links' || k === 'rechts' ? (k === 'rechts' ? 'right' : 'left') : mug && k === 'ecke' ? 'left' : S.side);
   const P = PM_SHOP.presets(S.type, S.ia, A, view), d = PM_SHOP.defaultPlace(S.type, S.ia, A, view), h = w => w * A / S.ia, r4 = v => Math.round(v * 1e4) / 1e4;
   let p = d;
   if (k === 'ecke') { const f = P.find(x => !x.fill) || P[0]; p = { x: 0, y: 0, w: Math.max(f.min, f.place.w * .6) }; }
@@ -1731,6 +1731,8 @@ async function shPrRun(k) {
     }
     if (r?.status !== 'completed') throw new Error('Printful hat in 90 Sekunden kein Bild geliefert. Bitte später noch einmal versuchen.');
     if (!r.images?.length) throw new Error('Printful hat kein Bild mitgeschickt. Bitte später noch einmal versuchen.');
+    // Tasse: die Ansicht zuerst, die auch unsere Vorschau zeigt (Printfuls Hauptbild hat keinen Namen, er steht im Link)
+    const want = view >= .5 ? 'handle-on-right' : 'handle-on-left'; if (S.type === 'mug') r.images.sort((a, b) => b.url.includes(want) - a.url.includes(want));
     show(S.done[k] = r.images); shPrSay('');
   } catch (e) { if (shPr === S) shPrSay(e.message, true, e.detail); }
   if (shPr === S) lock(false);

@@ -272,7 +272,7 @@
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
 <script src="ad.js?v=20261206-1"></script>
-<script src="shop.js?v=20261225-1"></script>
+<script src="shop.js?v=20261225-2"></script>
 <script>
 (function () {
   'use strict';
@@ -527,7 +527,7 @@
     // place = { x, y, w }: linke Kante, obere Kante, Breite als Anteile der Druckfläche (so rechnet auch der Server); die Höhe
     // ergibt sich aus dem Seitenverhältnis des Fotos. mode = gewählte Vorlage (PM_SHOP.presets), view = sichtbare Seite der Tasse.
     // Ohne Druckfläche (Gelato) gibt es nur die Vorschau – dort platziert Gelato das Foto selbst.
-    let cur = null, qty = 1, place = null, mode = '', view = .25, ia = 1, img = null, base = null, pxW = 0, ready = Promise.resolve(), edTk = 0, edPick = 0, pend = null;
+    let cur = null, qty = 1, place = null, mode = '', view = PM_SHOP.VIEWS.left, ia = 1, img = null, base = null, pxW = 0, ready = Promise.resolve(), edTk = 0, edPick = 0, pend = null;
     let ed = false; // Foto verschieben und zoomen: erst nach dem Tippen auf den Knopf (oder das Bild) – vorher ist es nur eine Vorschau
     const setEd = on => { ed = on && !!cur?.area; $('.swork')?.classList.toggle('ed', ed); $('#sdCtl').hidden = !ed; $('#sdEd').hidden = ed || !cur?.area; $('#sdEd').setAttribute('aria-expanded', ed); $('#sdReal')?.setAttribute('aria-label', T(cvTxt())); };
     const cvTxt = () => ed ? 'Foto auf dem Produkt – Pfeiltasten verschieben, Plus und Minus zoomen, Null setzt zurück' : 'Vorschau deines Fotos auf dem Produkt – mit der Eingabetaste verschieben oder vergrößern';
@@ -687,7 +687,7 @@
       }
       if (tk !== edTk) return;
       setEd(ed); base = b; img = shrink(ph); ia = ph.naturalWidth / ph.naturalHeight; pxW = !pick || FULL.has(ph) ? ph.naturalWidth : 0;
-      if (r) view = r.view;
+      if (r) view = PM_SHOP.viewOf(r.view);
       mode = r && pres().some(p => p.id === r.mode) ? r.mode : pres()[0].id;
       if (r) { const w = preOf(mode).place.w * r.z; place = { x: r.cx - w / 2, y: r.cy - hRel(w) / 2, w }; } else place = { ...preOf(mode).place };
       clampP(); pend = null; raw = { x: place.x, y: place.y }; edPick = pick; // Foto, zu dem place gehört
@@ -695,7 +695,7 @@
       const P = pres(); $('#sdPre').hidden = P.length < 2; // eine Vorlage (z. B. Tasse mit Hochformat): keine Knöpfe, die nichts ändern
       $('#sdPre').innerHTML = P.length < 2 ? '' : P.map(p => `<button type="button" data-pre="${p.id}">${esc(p.name)}</button>`).join('');
       const vw = $('#sdView'); vw.hidden = cur.type !== 'mug';
-      vw.innerHTML = cur.type === 'mug' ? '<button type="button" data-view="0.25">Henkel links</button><button type="button" data-view="0.75">Henkel rechts</button>' : '';
+      vw.innerHTML = cur.type === 'mug' ? `<button type="button" data-view="${PM_SHOP.VIEWS.left}">Henkel links</button><button type="button" data-view="${PM_SHOP.VIEWS.right}">Henkel rechts</button>` : '';
       pressed(); redraw(); say();
     })();
 
@@ -757,7 +757,7 @@
     });
 
     const order = (p, q, btn) => {
-      const m = memo[p.id]; cur = p; qty = q || m?.qty || 1; view = m ? m.view : p.side === 'right' ? .75 : .25; ed = false;
+      const m = memo[p.id]; cur = p; qty = q || m?.qty || 1; view = PM_SHOP.viewOf(m ? m.view : p.side); ed = false;
       $('#sdName').textContent = T(p.name); // Standardnamen übersetzt, eigene Namen wie eingetragen
       $('#sdUnit').innerHTML = `<span translate="no">${eur(p.cents)}</span> <small>${plusShip}</small>`; $('#sdFacts').innerHTML = facts(p);
       $('#sdPick').innerHTML = picker(); note(''); busy = false; goBtn(false); sum(); setEd(false);

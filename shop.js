@@ -71,21 +71,24 @@
   const path = owner => `${owner}/shop.json`;
 
   // ---------- Echte Produktfotos: leere Tasse / leeres Mauspad (Printful-Katalog) mit dem Foto des Gastes darauf ----------
-  // Maße in den Fotos (Pixel): Tasse 700 × 1000, Henkel links, Körper x 213–600 (Mitte 406,5, Radius 193,5), Druckband
-  // (3,5" der 3,8" hohen Tasse) oben 288 / unten 741 in der Mitte, Wölbung der Linien oben −13 / unten +22.
+  // Gemessen am 25.12.2026 mit der Druckprüfung (Verwaltung → Foto-Shop): Printfuls eigene Bilder mit bekannter Foto-Lage, unser leeres
+  // Tassenfoto ist dasselbe Bild. Tasse 700 × 1000, Henkel links, Körper x 214,5–600,5 (Mitte 407,5, Radius 193), Druckband oben 304 /
+  // unten 702 am Rand, dazu in der Bildmitte die Wölbung kT / kB. Über und unter dem Druckband bleibt die Tasse weiß.
   // Mauspad 875 × 1000, Fläche x 42–833, y 176–823, Ecken-Radius 48. Das Gästefoto wird nur gezeichnet, nie ausgelesen –
   // so geht es auch mit Fotos von anderen Servern (keine CORS-Freigabe nötig).
-  const REAL = { mug: { src: 'bilder/produkt-tasse.jpg', A: 9 / 3.5 }, mousepad: { src: 'bilder/produkt-mauspad.jpg', A: 8.7 / 7.1 } };
-  const MUG = { W: 700, oy: 150, cx: 406.5, r: 193.5, yT: 288, yB: 741, kT: -13, kB: 22 }; // oy: gezeigt wird der Ausschnitt 700 × 700 ab dieser Höhe
+  const REAL = { mug: { src: 'bilder/produkt-tasse.jpg', A: 9 / 3.5 }, mousepad: { src: 'bilder/produkt-mauspad.jpg', A: 9 / 7.5 } };
+  // Anschnitt je Seite (Anteil der Druckfläche, gemessen): So viel vom Rand der Druckdatei ist auf dem fertigen Mauspad nicht zu sehen
+  const BLEED = { mousepad: [.0303, .0379] }, bleedOf = type => BLEED[type] || [0, 0];
+  const MUG = { W: 700, oy: 150, cx: 407.5, r: 193, yT: 304.3, yB: 702.2, kT: 14.8, kB: 34.1, f: .9191, A: 9 / 3.5 }; // oy: gezeigt wird der Ausschnitt 700 × 700 ab dieser Höhe
   const IMGS = {};
   const loadImg = src => IMGS[src] || (IMGS[src] = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => { delete IMGS[src]; rej(new Error('Bild nicht geladen')); }; i.src = src; }));
-  // Tasse (Annahme nach der Printful-Vorlage, bitte mit einem Testauftrag bestätigen): Die Druckfläche geht einmal um die
-  // Tasse, ihre RÄNDER (u = 0 und u = 1) liegen am Henkel, die Mitte (u = 0,5) gegenüber. Steht der Henkel links im Bild,
-  // sieht man die linke Hälfte (Mitte u = 0,25 – so sehen andere die Tasse, wenn ein Rechtshänder trinkt), Henkel rechts
-  // zeigt die rechte Hälfte (u = 0,75). view = u in der Bildmitte. Die Fläche reicht nicht ganz um die Tasse: wrap() ist der
-  // Anteil des Umfangs, bei dem das Foto auf dem Druckband unverzerrt erscheint (11-oz-Tasse ≈ 0,96, der Rest liegt am Henkel).
-  const wrap = A => Math.min(1, A * (MUG.yB - MUG.yT) / (2 * Math.PI * MUG.r));
-  const viewOf = side => typeof side === 'number' ? side : side === 'right' ? .75 : .25;
+  // Tasse (mit Printfuls Bildern bestätigt): Die Druckfläche geht einmal um die Tasse, ihre RÄNDER (u = 0 und u = 1) liegen am
+  // Henkel, die Mitte (u = 0,5) gegenüber. Henkel links im Bild: Bildmitte bei u = 0,205 (so sehen andere die Tasse, wenn ein
+  // Rechtshänder trinkt), Henkel rechts: u = 0,787. view = u in der Bildmitte – dort sitzt auch die Standardlage, also mittig neben dem
+  // Henkel. Die Fläche reicht nicht ganz um die Tasse: wrap() ist ihr Anteil am Umfang (11-oz-Tasse 0,92, der Rest liegt am Henkel).
+  const VIEWS = { left: .205, right: .787 };
+  const wrap = A => Math.min(1, MUG.f * A / MUG.A);
+  const viewOf = side => (typeof side === 'number' ? side >= .5 : side === 'right') ? VIEWS.right : VIEWS.left;
   const FRONT = 140 / 360; // Tasse „Vorderseite“: so viel vom Umfang bedeckt das Foto
   // Lage begrenzen, je Richtung: Ist das Foto kleiner als die Fläche, bleibt es ganz darauf; ist es größer, bedeckt es sie ganz.
   const keep = (pos, size) => Math.min(Math.max(0, 1 - size), Math.max(Math.min(0, 1 - size), pos));
@@ -93,8 +96,8 @@
   // ia: Seitenverhältnis des Fotos, A: der Druckfläche, view: Tasse (siehe oben). fill: Die Fläche (Tasse: die volle Höhe)
   // bleibt immer bedeckt, sonst bleibt das ganze Foto auf der Fläche. min/max: erlaubte Breite (Zoom) in dieser Vorlage.
   // Die Namen sind deutsch, das Bestellfenster übersetzt sie.
-  function presets(type, ia, A, view = .25) {
-    const wH = ia / A, hOf = w => w / wH, mid = (w, cx = .5) => ({ x: keep(cx - w / 2, w), y: keep((1 - hOf(w)) / 2, hOf(w)), w });
+  function presets(type, ia, A, view) {
+    view = viewOf(view); const [bu, bv] = bleedOf(type), wH = ia / A, hOf = w => w / wH, mid = (w, cx = .5) => ({ x: keep(cx - w / 2, w), y: keep((1 - hOf(w)) / 2, hOf(w)), w });
     if (type === 'mug') {
       const fw = Math.min(wH, 1, FRONT / wrap(A)); // nie höher als das Druckband
       const front = { id: 'front', name: 'Vorderseite', fill: false, place: mid(fw, view), min: fw / 3, max: Math.min(1, wH) };
@@ -102,9 +105,9 @@
       if (fw >= wH - 1e-9) return [{ ...front, max: wH * 3 }];
       return [front, { id: 'big', name: 'Groß', fill: true, place: mid(wH, view), min: wH, max: wH * 3 }];
     }
-    const cw = Math.max(1, wH), fw = Math.min(1, wH);
+    const cw = Math.max(1, wH), fw = Math.min(1 - 2 * bu, wH * (1 - 2 * bv)); // „Ganzes Foto“ passt in den sichtbaren Teil
     // Foto mit genau dem Seitenverhältnis der Fläche: „Füllen“ = „Ganzes Foto“ – nur eine Vorlage
-    if (cw - fw < 1e-6) return [{ id: 'fill', name: 'Füllen', fill: true, place: { x: 0, y: 0, w: 1 }, min: 1 / 3, max: 3 }];
+    if (cw - Math.min(1, wH) < 1e-6) return [{ id: 'fill', name: 'Füllen', fill: true, place: { x: 0, y: 0, w: 1 }, min: 1 / 3, max: 3 }];
     return [{ id: 'fill', name: 'Füllen', fill: true, place: { x: (1 - cw) / 2, y: hOf(cw) > 1 ? 0 : (1 - hOf(cw)) / 2, w: cw }, min: cw, max: cw * 3 }, // zu hohe Fotos oben ausgerichtet – Köpfe bleiben drauf
       { id: 'fit', name: 'Ganzes Foto', fill: false, place: mid(fw), min: fw / 3, max: fw }];
   }
@@ -113,7 +116,8 @@
   const defaultPlace = (type, ia, A, side) => ({ ...presets(type, ia, A, viewOf(side))[0].place });
   // Geometrie der Vorschau in Anteilen der Leinwand (0…1): at(X, Y) → [u, v] auf der Druckfläche (Verschieben mit dem Finger),
   // xy(u, v) → [X, Y] (Hilfslinien). real = mit echtem Produktfoto, sonst nur die flache Druckfläche.
-  function geom(type, A, view = .25, real = true) {
+  function geom(type, A, view, real = true) {
+    view = viewOf(view);
     if (real && type === 'mug') {
       const f = wrap(A), flip = view >= .5, cx = (flip ? MUG.W - MUG.cx : MUG.cx) / MUG.W, r = MUG.r / MUG.W;
       const band = c => [(MUG.yT - MUG.oy + MUG.kT * c) / MUG.W, (MUG.yB - MUG.yT + (MUG.kB - MUG.kT) * c) / MUG.W]; // obere Kante, Höhe
@@ -124,10 +128,10 @@
         xy: (u, v) => { const th = (u - view) * 2 * Math.PI * f, [t, h] = band(Math.cos(th)); return [cx + r * Math.sin(th), t + v * h]; } };
     }
     if (real && type === 'mousepad') { // leicht gedreht auf dem Tisch
-      const w = .8, h = w * 647 / 791, co = Math.cos(.07), si = Math.sin(.07);
-      return { kind: 'mousepad', w, h,
-        at: (X, Y) => { const dx = X - .5, dy = Y - .5; return [(dx * co - dy * si) / w + .5, (dx * si + dy * co) / h + .5]; },
-        xy: (u, v) => { const px = (u - .5) * w, py = (v - .5) * h; return [.5 + px * co + py * si, .5 - px * si + py * co]; } };
+      const w = .8, h = w * 647 / 791, co = Math.cos(.07), si = Math.sin(.07), [bu, bv] = bleedOf(type), aw = w / (1 - 2 * bu), ah = h / (1 - 2 * bv);
+      return { kind: 'mousepad', w, h, aw, ah, // w, h: sichtbares Mauspad; aw, ah: Druckfläche samt Anschnitt
+        at: (X, Y) => { const dx = X - .5, dy = Y - .5; return [(dx * co - dy * si) / aw + .5, (dx * si + dy * co) / ah + .5]; },
+        xy: (u, v) => { const px = (u - .5) * aw, py = (v - .5) * ah; return [.5 + px * co + py * si, .5 - px * si + py * co]; } };
     }
     const z = type === 'framed' ? .68 : .84, w = A >= 1 ? z : z * A, h = w / A, // Rahmen: Platz für Passepartout und Leiste
       x0 = (1 - w) / 2, y0 = (1 - h) / 2;
@@ -140,7 +144,7 @@
   // Stellen der Fläche), ghost (Teile des Fotos außerhalb der Fläche blass zeigen – beim Verschieben)
   function paint(cv, type, base, ph, { side = 'left', view, place = null, area = null, guides = null, ghost = false, uid = '' } = {}) {
     const R = REAL[type], real = !!(R && base), A = area && area[0] > 0 && area[1] > 0 ? area[0] / area[1] : R ? R.A : 1;
-    const V = view ?? viewOf(side), iw = ph.naturalWidth || ph.width, ih = ph.naturalHeight || ph.height, ia = iw / ih;
+    const V = viewOf(view ?? side), iw = ph.naturalWidth || ph.width, ih = ph.naturalHeight || ph.height, ia = iw / ih;
     const P = place || defaultPlace(type, ia, A, V), pH = P.w * A / ia, S = cv.width, x = cv.getContext('2d'), G = geom(type, A, V, real);
     x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.globalAlpha = 1;
     const g = x.createRadialGradient(S * .5, S * .36, S * .05, S * .5, S * .55, S * .8); g.addColorStop(0, '#fdfcf9'); g.addColorStop(1, '#e6e0d4');
@@ -155,7 +159,7 @@
         const s = Math.max(-.999, Math.min(.999, (X / S - cx) / r)), th = Math.asin(s), c = Math.cos(th), u = V + th / (2 * Math.PI * f);
         if (u < 0 || u > 1 || u < P.x || u > P.x + P.w) continue; // Streifen am Henkel bzw. außerhalb des Fotos
         const sx = (u - P.x) / P.w * iw, sw = Math.max(1, iw / (2 * Math.PI * f * r * S * Math.max(.05, c) * P.w)), [t, h] = band(c);
-        x.drawImage(ph, Math.min(iw - sw, sx), (v0 - P.y) / pH * ih, sw, (v1 - v0) / pH * ih, X, (t + v0 * h) * S, 1.5, (v1 - v0) * h * S);
+        x.drawImage(ph, Math.min(iw - sw, sx), (v0 - P.y) / pH * ih, sw, (v1 - v0) / pH * ih, X, (t + v0 * h) * S, 1, (v1 - v0) * h * S); // genau 1 Pixel breit: überlappende Streifen würden doppelt abdunkeln
       }
       // Glanz der Keramik (Licht kommt im Foto von der Henkel-Seite): schmaler heller Streifen über dem Druck
       x.globalCompositeOperation = 'screen';
@@ -168,7 +172,7 @@
       x.fillStyle = g2; x.fillRect(g2x - gw * 2, gy, gw * 4, gh);
     } else if (G.kind === 'mousepad') {
       // Mauspad: leicht gedreht auf dem Tisch, weicher Schatten, Stoffstruktur aus dem Produktfoto, darauf das Foto
-      const w = S * G.w, h = S * G.h, rad = w * 48 / 791, draw = () => x.drawImage(ph, -w / 2 + P.x * w, -h / 2 + P.y * h, P.w * w, pH * h);
+      const w = S * G.w, h = S * G.h, rad = w * 48 / 791, aw = S * G.aw, ah = S * G.ah, draw = () => x.drawImage(ph, -aw / 2 + P.x * aw, -ah / 2 + P.y * ah, P.w * aw, pH * ah);
       x.translate(S / 2, S * .5); x.rotate(-.07);
       if (ghost) { x.globalAlpha = .28; draw(); x.globalAlpha = 1; }
       x.save(); x.shadowColor = 'rgba(40,30,15,.32)'; x.shadowBlur = S * .045; x.shadowOffsetY = S * .022; x.fillStyle = '#f2f2f2'; roundRect(x, -w / 2, -h / 2, w, h, rad); x.fill(); x.restore();
@@ -264,5 +268,5 @@
   function addCss(doc = document) { if (cssDone && doc === document) return; const s = doc.createElement('style'); s.textContent = CSS; doc.head.appendChild(s); if (doc === document) cssDone = true; }
 
   G.PM_SHOP = { TYPES, MODES, VATS, PROVIDERS, SIDES, DEFAULTS, normalize, legalOk, active, price, path, detail, delivery, mockup, drawReal, addCss, esc,
-    REAL, loadImg, defaultPlace, presets, geom, paint, keep, wrap };
+    REAL, VIEWS, viewOf, loadImg, defaultPlace, presets, geom, paint, keep, wrap };
 })(typeof window !== 'undefined' ? window : globalThis);
