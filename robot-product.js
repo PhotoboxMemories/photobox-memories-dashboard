@@ -6,7 +6,7 @@
 // Gleiche Datei in app-desktop/app und dashboard (Test robot-product.test.js).
 (function (G) {
   'use strict';
-  const PLACES = ['hand', 'head', 'body', 'car', 'front', 'back'], MAX = 6, SIZES = { small: .7, big: 1.35 }, byAI = p => ['hand', 'head', 'body', 'car'].includes(p);
+  const PLACES = ['logo', 'sign', 'hand', 'head', 'body', 'car', 'front', 'back'], isLogo = p => ['logo', 'sign'].includes(p?.place), MAX = 6, SIZES = { small: .7, big: 1.35 }, byAI = p => ['hand', 'head', 'body', 'car'].includes(p);
   // Größe wählbar (Betreiber 23.12.2026) nur für 'front' und 'back'. In der Hand wirkt sie nicht: Die KI macht das Produkt von selbst passend groß (geprüft
   // 23.12.2026: aus .7 und 1.35 in der Vorlage wurde fast dieselbe Flasche); Kappe, Oberteil und Auto richten sich nach den Personen
   const scale = p => ['front', 'back'].includes(p?.place) && SIZES[p.size] || 1;
@@ -16,7 +16,7 @@
   const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
   const size = im => [im.naturalWidth || im.width, im.naturalHeight || im.height];
 
-  const clean = list => (Array.isArray(list) ? list : []).filter(p => p && p.id && typeof p.line === 'string' && p.line && !p.off).slice(0, MAX).map(p => ({ id: String(p.id), line: p.line, text: String(p.text || '').slice(0, 24), place: PLACES.includes(p.place) ? p.place : 'hand', size: SIZES[p.size] ? p.size : '' }));
+  const clean = list => (Array.isArray(list) ? list : []).filter(p => p && p.id && !p.off && (isLogo(p) ? typeof p.img === 'string' && p.img : typeof p.line === 'string' && p.line)).slice(0, MAX).map(p => ({ id: String(p.id), line: isLogo(p) ? p.img : p.line, text: isLogo(p) ? '' : String(p.text || '').slice(0, 24), place: PLACES.includes(p.place) ? p.place : 'hand', size: SIZES[p.size] ? p.size : '' }));
 
   // Produktfoto → weißes Blatt für die KI (durchsichtiger Hintergrund wird weiß, Rand ringsum)
   function sheet(im) {
@@ -135,8 +135,9 @@
   // Fertige Zeichnung + Produkt. 'front': unten vor den Personen (bei einer Person seitlich), deckt die Beine dahinter ab. 'back': groß hinter den Personen.
   // n = Zahl der Personen (für 'front'), sonst Mitte; f = gewählte Größe (scale); open = Stil ohne geschlossene Unterkante (Köpfe, Brustbild);
   // text = Name auf dem Produkt, field = Zeichenfläche { w, h } in mm (Vorgabe 4 × 6 Zoll): danach entscheidet named(), wie der Name geschrieben wird
+  // spots = Gesichter in der Zeichnung (MiniFigur.bust): Für den Namen wächst das Produkt nicht über Mund und Kinn
   // Hat das Produkt davor einen kleinen Namen, trägt das Ergebnis .strokes (Name als Striche, 0…1) und .clean (Bild ohne Namen) für vectorize()
-  function stamp(art, prod, place, n = 2, f = 1, open = false, text = '', field = null) {
+  function stamp(art, prod, place, n = 2, f = 1, open = false, text = '', field = null, spots = null) {
     const [w, h] = size(art), k = 1248 / Math.max(w, h), W = Math.round(w * k), H = Math.round(h * k), out = canvas(W, H), g = out.getContext('2d', { willReadFrequently: true });
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(art, 0, 0, W, H);
     const [pw, ph] = size(prod); let d = g.getImageData(0, 0, W, H), dark = darkOf(d.data, W * H);
@@ -146,11 +147,13 @@
     if (place === 'front') {
       const lay = z => { // Platz und Name bei der Vergrößerung z
         const s = Math.min((x1 - x0) * (n === 1 ? .5 : .46) * z / pw, (y1 - y0) * .34 * z / ph, W * .94 / pw), a = pw * s, b = ph * s, X = n === 1 ? Math.min(W - a - W * .03, x1 - a * .62) : (x0 + x1 - a) / 2, Y = Math.max(0, Math.min(H - b - H * .012, y1 - b + H * .02));
-        return { s, a, b, X, Y, N: named(prod, text, s * Math.min(F.w / (Math.max(x1, X + a) - Math.min(x0, X)), F.h / (Math.max(y1, Y + b) - Math.min(y0, Y))), s / 12.5) };
+        const mm = s * Math.min(F.w / (Math.max(x1, X + a) - Math.min(x0, X)), F.h / (Math.max(y1, Y + b) - Math.min(y0, Y))); return { s, a, b, X, Y, mm, N: named(prod, text, mm, s / 12.5) };
       };
       // „Groß“ heißt: Der Name soll zu lesen sein. Reicht es knapp nicht (schmale Flasche, Papier mit Logo-Streifen), darf das Produkt noch bis zu 40 % wachsen
-      let L = lay(f); if (f > 1 && text) for (const k of [1.12, 1.25, 1.4]) { if (L.N.name) break; const g = lay(f * k); if (g.N.name) L = g; }
-      const { s, a, b, X, Y, N } = L, P = sized(N.img, a, b), m = canvas(W, H), x = m.getContext('2d'); for (const [i, j] of [[-7, 0], [7, 0], [0, -7], [0, 7], [-5, -5], [5, -5], [-5, 5], [5, 5]]) x.drawImage(P, X + i, Y + j); // weißer Saum: Linien der Personen enden kurz vor dem Produkt
+      const hits = q => (spots || []).some(p => q.X < (p.x + p.rx * .6) * W && q.X + q.a > (p.x - p.rx * .6) * W && q.Y < (p.y + p.ry * .85) * H);
+      let L = lay(f); if (f > 1 && text) for (const k of [1.12, 1.25, 1.4]) { if (L.N.name) break; const g = lay(f * k); if (hits(g)) break; if (g.N.name) L = g; }
+      if (prod.strokes) for (const k of [1.15, 1.3, 1.5, 1.75, 2]) { if (prod.low * L.mm >= 2.3) break; const g = lay(f * k); if (hits(g)) break; L = g; } // Schild: auch die kleinste Zeile soll zu lesen sein
+      const { s, a, b, X, Y } = L, N = prod.strokes ? { img: prod.blank, strokes: prod.strokes.map(q => q.map(([u, v]) => [u * pw, v * ph])) } : L.N, P = sized(N.img, a, b), m = canvas(W, H), x = m.getContext('2d'); for (const [i, j] of [[-7, 0], [7, 0], [0, -7], [0, 7], [-5, -5], [5, -5], [-5, 5], [5, 5]]) x.drawImage(P, X + i, Y + j); // weißer Saum: Linien der Personen enden kurz vor dem Produkt
       x.globalCompositeOperation = 'source-in'; x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
       g.drawImage(m, 0, 0); g.drawImage(P, X, Y); if (!N.strokes.length) return out;
       const clean = canvas(W, H); clean.getContext('2d').drawImage(out, 0, 0); const st = N.strokes.map(q => q.map(([u, v]) => [X + u * s, Y + v * s]));
@@ -171,5 +174,108 @@
     g.putImageData(d, 0, 0); return out;
   }
 
-  G.RobotProduct = { PLACES, MAX, byAI, LINE_PROMPT, clean, sheet, scale, named, letters, plain, cutout, sized, stamp, body, outside };
+  // ---------- Echtes Logo (Betreiber 24.12.2026: „muss einfacher sein, Kundenprodukte in die Zeichnung zu integrieren“) ----------
+  // Vorher zeichnete die KI das Logo nach: andere Schrift, falscher Name, zweite Zeile weg. Jetzt lässt sie die Brust frei (MiniFigur.promptWith 'logo'),
+  // und das Original kommt genau dorthin – ohne KI und ohne Eintippen.
+  // ink: Logo-Bild → schwarz auf weiß, zugeschnitten. Hintergrund = durchsichtig oder die Farbe am Rand (auch dunkel oder mit Verlauf). Jede Form für sich
+  // (Prüfung 24.12.2026: weißer Name neben buntem Zeichen verschwand, schwarze Schrift auf gelbem Kreis ging in der Fläche unter): Steht auf einer Form
+  // etwas in anderer Farbe, bleibt von ihr nur der Rand und das andere wird schwarz; Weiß in einer Farbfläche bleibt frei; eine weiße Karte zählt nicht mit
+  const WHITE = 225;
+  function ink(im) {
+    const [w, h] = size(im), k = Math.min(3, 1400 / Math.max(w, h)), c = canvas(w * k, h * k), g = c.getContext('2d', { willReadFrequently: true }), W = c.width, H = c.height, N = W * H; g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, W, H);
+    const d = g.getImageData(0, 0, W, H), p = d.data, open = i => p[i * 4 + 3] < 128, white = i => Math.min(p[i * 4], p[i * 4 + 1], p[i * 4 + 2]) > WHITE, off = (i, r, s, t) => Math.max(Math.abs(p[i * 4] - r), Math.abs(p[i * 4 + 1] - s), Math.abs(p[i * 4 + 2] - t));
+    const mid = px => [0, 1, 2].map(j => { const v = px.map(i => p[i * 4 + j]).sort((a, b) => a - b); return v[v.length >> 1]; });
+    // Zusammenhängende Fläche gleicher Farbe ab den Startpunkten; ein Verlauf zählt mit (die Farbe darf sich langsam ändern), Kanten halten sie auf
+    const R = new Float32Array(N), S = new Float32Array(N), B = new Float32Array(N), flood = (px, col, ok) => {
+      const m = new Uint8Array(N), q = []; for (const i of px) if (off(i, ...col) <= 40 && !m[i]) { m[i] = 1; [R[i], S[i], B[i]] = col; q.push(i); }
+      const go = (i, o) => { if (m[o] || !ok(o) || off(o, R[i], S[i], B[i]) > 40) return; m[o] = 1; const e = off(o, R[i], S[i], B[i]) > 14 ? 0 : .06; /* weiche Kanten ziehen die Farbe nicht mit */ R[o] = R[i] + (p[o * 4] - R[i]) * e; S[o] = S[i] + (p[o * 4 + 1] - S[i]) * e; B[o] = B[i] + (p[o * 4 + 2] - B[i]) * e; q.push(o); };
+      for (let z = 0; z < q.length; z++) { const i = q[z], x = i % W; if (x) go(i, i - 1); if (x < W - 1) go(i, i + 1); if (i >= W) go(i, i - W); if (i < N - W) go(i, i + W); } return { m, q };
+    };
+    // Farbe einer Fläche an jeder Stelle: Mittel je Feld (28 Punkte), leere Felder von den Nachbarn
+    const near = px => {
+      const C = 28, U = Math.ceil(W / C), V = Math.ceil(H / C), a = new Float64Array(U * V * 4); for (const i of px) { const o = ((i / W | 0) / C | 0) * U + ((i % W) / C | 0); a[o * 4] += p[i * 4]; a[o * 4 + 1] += p[i * 4 + 1]; a[o * 4 + 2] += p[i * 4 + 2]; a[o * 4 + 3]++; }
+      let todo = []; const col = Array.from({ length: U * V }, (_, o) => a[o * 4 + 3] ? [0, 1, 2].map(j => a[o * 4 + j] / a[o * 4 + 3]) : (todo.push(o), null));
+      while (todo.length) { const neu = [], rest = []; for (const o of todo) { const n = [o % U ? o - 1 : -1, o % U < U - 1 ? o + 1 : -1, o - U, o + U].map(e => col[e]).filter(Boolean); n.length ? neu.push([o, [0, 1, 2].map(j => n.reduce((s, e) => s + e[j], 0) / n.length)]) : rest.push(o); } if (!neu.length) break; for (const [o, v] of neu) col[o] = v; todo = rest; }
+      return i => col[((i / W | 0) / C | 0) * U + ((i % W) / C | 0)];
+    };
+    const rim = []; for (let x = 0; x < W; x++) rim.push(x, N - W + x); for (let y = 1; y < H - 1; y++) rim.push(y * W, y * W + W - 1);
+    const solid = rim.filter(i => !open(i)), F = new Uint8Array(N); // F: gehört zum Logo
+    if (solid.length > rim.length / 2) { const f = flood(solid, mid(solid), i => !open(i)), at = near(f.q); for (let i = 0; i < N; i++) if (!open(i) && !f.m[i] && off(i, ...at(i)) > 48) F[i] = 1; } else for (let i = 0; i < N; i++) if (!open(i)) F[i] = 1;
+    // Abstand zum Rand der Form (bis 24 Punkte)
+    const D = new Uint8Array(N); { let q = []; for (let i = 0; i < N; i++) if (F[i]) { const x = i % W; if (!x || x === W - 1 || i < W || i >= N - W || !F[i - 1] || !F[i + 1] || !F[i - W] || !F[i + W]) { D[i] = 1; q.push(i); } } for (let r = 2; r < 25 && q.length; r++) { const n = []; for (const i of q) { const x = i % W; for (const o of [x ? i - 1 : i, x < W - 1 ? i + 1 : i, i >= W ? i - W : i, i < N - W ? i + W : i]) if (F[o] && !D[o]) { D[o] = r; n.push(o); } } q = n; } }
+    const on = new Uint8Array(N), seen = new Uint8Array(N), edge = Math.max(4, Math.round(Math.max(W, H) * .006)); let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let s = 0; s < N; s++) {
+      if (!F[s] || seen[s]) continue; const px = [s]; seen[s] = 1; // eine Form
+      for (let z = 0; z < px.length; z++) { const i = px[z], x = i % W, y = i / W | 0; for (let b = Math.max(0, y - 1); b <= Math.min(H - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(W - 1, x + 1); a++) { const o = b * W + a; if (F[o] && !seen[o]) { seen[o] = 1; px.push(o); } } }
+      if (px.length < 12) continue;
+      const deep = px.filter(i => D[i] > 2 && D[i] < 7), ring = deep.length > 20 ? deep : px, col = mid(ring), card = Math.min(...col) > WHITE, f = flood(ring, col, i => F[i]), at = near(f.q), other = i => !f.m[i] && D[i] !== 1 && off(i, ...at(i)) > 64;
+      const extra = px.filter(i => other(i) && (card ? D[i] === 0 || D[i] > 3 : !white(i))), set = new Set(extra); // Punkte in anderer Farbe
+      const core = extra.filter(i => set.has(i - 2) && set.has(i + 2) && set.has(i - 2 * W) && set.has(i + 2 * W)).length, two = core > px.length * (card ? .003 : .012);
+      for (const i of px) on[i] = two ? (set.has(i) || (!card && D[i] && D[i] <= edge) ? 1 : 0) : card || !(other(i) && white(i)) ? 1 : 0;
+    }
+    for (let i = 0; i < N; i++) if (on[i]) { const x = i % W, y = i / W | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 - x0 < 12 && y1 - y0 < 12) return null;
+    for (let i = 0; i < N; i++) { p[i * 4] = p[i * 4 + 1] = p[i * 4 + 2] = on[i] ? 0 : 255; p[i * 4 + 3] = 255; }
+    g.putImageData(d, 0, 0); const o = canvas(x1 - x0 + 1, y1 - y0 + 1); o.getContext('2d').drawImage(c, -x0, -y0); return o;
+  }
+  // chest: größte freie Fläche in der Form des Logos auf der Brust jeder Person (spots = Gesichter 0…1). null: da ist kein Platz
+  function chest(art, spots, ratio) {
+    const [w, h] = size(art), k = 600 / Math.max(w, h), c = canvas(w * k, h * k), W = c.width, H = c.height, g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(art, 0, 0, W, H);
+    const d = darkOf(g.getImageData(0, 0, W, H).data, W * H, 170), I = new Int32Array((W + 1) * (H + 1)); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) I[(y + 1) * (W + 1) + x + 1] = d[y * W + x] + I[y * (W + 1) + x + 1] + I[(y + 1) * (W + 1) + x] - I[y * (W + 1) + x];
+    const full = (x, y, a, b) => I[(y + b) * (W + 1) + x + a] - I[y * (W + 1) + x + a] - I[(y + b) * (W + 1) + x] + I[y * (W + 1) + x];
+    const out = (spots || []).map(s => {
+      const hF = s.ry * 2 * H, X = s.x * W, chin = (s.y + s.ry) * H, rand = hF * .04;
+      for (let a = Math.round(hF * .85); a > hF * .24; a--) {
+        const b = Math.round(a / ratio), A = Math.round(a + rand * 2), B = Math.round(b + rand * 2); let m = null; if (b > hF * .8) continue;
+        for (let y = Math.round(chin + hF * .2); y + B < Math.min(H, chin + hF * 1.25); y++) for (let x = Math.max(0, Math.round(X - hF * .35 - A / 2)); x <= X + hF * .35 - A / 2 && x + A < W; x++) {
+          if (full(x, y, A, B)) continue; const q = Math.abs(x + A / 2 - X) + Math.abs(y + B / 2 - chin - hF * .6) * .6; if (!m || q < m.q) m = { q, x: x + rand, y: y + rand, a, b };
+        }
+        if (m) return { x: m.x, y: m.y, w: m.a, h: m.b };
+      }
+      return null;
+    }), min = Math.min(...out.filter(Boolean).map(r => r.w)); // alle ungefähr gleich groß
+    return out.map(r => { if (!r) return null; const a = Math.min(r.w, min * 1.25), b = a / ratio; return { x: (r.x + (r.w - a) / 2) / W, y: (r.y + (r.h - b) / 2) / H, w: a / W, h: b / H }; });
+  }
+  // rows: Zeilen eines Logos von oben nach unten (Zeichen, Name, Unterzeile), getrennt durch weiße Streifen. Umlaut- und i-Punkte gehören zur Zeile darunter
+  // (sonst würde aus MÜLLER „MULLER“). main = der Name (breite Zeilen; mehrere fast gleich hohe gehören zusammen), ohne Schrift die größte Form
+  function rows(logo) {
+    const [W, H] = size(logo), d = darkOf(logo.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data, W * H), raw = []; let r = null, leer = 0;
+    for (let y = 0; y < H; y++) { let a = -1, b = -1; for (let x = 0; x < W; x++) if (d[y * W + x]) { if (a < 0) a = x; b = x; } if (a < 0) { leer++; continue; } if (!r || leer >= Math.max(2, H * .006)) raw.push(r = { y0: y, y1: y, x0: a, x1: b }); leer = 0; r.y1 = y; r.x0 = Math.min(r.x0, a); r.x1 = Math.max(r.x1, b); }
+    const high = q => q.y1 - q.y0 + 1, wide = q => q.x1 - q.x0 + 1, blobs = q => { const v = []; let l = null; for (let x = q.x0; x <= q.x1 + 1; x++) { let n = 0; if (x <= q.x1) for (let y = q.y0; y <= q.y1; y++) n += d[y * W + x]; if (n) { if (!l) v.push(l = { w: 0, n: 0 }); l.w++; l.n += n; } else l = null; } return v; };
+    const dots = (q, o) => { if (high(q) > high(o) * .4 || o.y0 - q.y1 > high(o) * .4) return false; const v = blobs(q); return v.every(l => l.w < high(o) * .6) && (v.length <= 2 || v.reduce((s, l) => s + l.n / (l.w * high(q)), 0) / v.length > .68); };
+    const out = []; for (let i = 0; i < raw.length; i++) { const q = raw[i], o = raw[i + 1]; if (o && dots(q, o)) { o.y0 = q.y0; o.x0 = Math.min(o.x0, q.x0); o.x1 = Math.max(o.x1, q.x1); } else out.push(q); }
+    const area = q => high(q) * wide(q), text = out.filter(q => wide(q) > high(q) * 2.4 && blobs(q).length > 1), top = (text.length ? text : out).reduce((a, q) => area(q) > area(a) ? q : a, (text.length ? text : out)[0]);
+    for (const q of out) q.main = q === top || (text.includes(q) && high(q) > high(top) * .6); return out;
+  }
+  const MIN = 2.4, NAME = 1.8; // mm: niedrigere Zeilen verschmieren mit dem Stift (0,5 mm); der Name aus Großbuchstaben geht etwas kleiner
+  // emblem: Logo auf jede freie Brust setzen. trace(Logo) → Striche (0…1, RobotDraw.vectorize), damit auch kleine Buchstaben sauber bleiben. Zeilen, die dort
+  // für den Stift zu klein wären, fallen weg (out.less), der Name nie. null: kein Platz, oder selbst der Name wäre zu klein – dann als Schild
+  function emblem(art, logo, spots, trace = null, field = null) {
+    const [w, h] = size(art), F = field || { w: 97, h: 140 }, mm = Math.min(F.w, F.h * w / h), z = rows(logo), high = q => q.y1 - q.y0 + 1;
+    const only = keep => { // nur diese Zeilen, dicht zusammengerückt (eine Lücke bleibt höchstens so groß wie eine halbe Zeile)
+      if (keep.length === z.length) return logo; const x0 = Math.min(...keep.map(q => q.x0)), x1 = Math.max(...keep.map(q => q.x1)), at = []; let y = 0; keep.forEach((q, i) => { if (i) y += Math.min(q.y0 - keep[i - 1].y1, Math.min(high(q), high(keep[i - 1])) * .5); at.push(Math.round(y)); y += high(q); });
+      const c = canvas(x1 - x0 + 1, y), x = c.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); keep.forEach((q, i) => x.drawImage(logo, x0, q.y0, c.width, high(q), 0, at[i], c.width, high(q))); return c;
+    };
+    const fit = keep => { const l = only(keep), [a, b] = size(l), r = chest(art, spots, a / b).filter(Boolean); if (!r.length) return null; const s = Math.min(...r.map(q => q.w)) * mm / a; return keep.every(q => high(q) * s >= (q.main ? NAME : MIN)) ? { l, r, s } : null; };
+    // alles; sonst Zeile für Zeile weglassen, die kleinste zuerst, dann das Zeichen; der Name bleibt
+    let keep = z.slice(), ok = fit(keep); const weg = z.filter(q => !q.main).sort((a, b) => high(a) - high(b));
+    for (const q of weg) { if (ok) break; keep = keep.filter(o => o !== q); ok = fit(keep); }
+    if (!ok) return null; logo = ok.l; const at = ok.r, breit = size(logo)[0] * ok.s, less = keep.length < z.length;
+    const paths = trace ? trace(logo, breit) : null, k = 1248 / Math.max(w, h), out = canvas(w * k, h * k), g = out.getContext('2d'), W = out.width, H = out.height; g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(art, 0, 0, W, H);
+    const clean = canvas(W, H); clean.getContext('2d').drawImage(out, 0, 0); g.imageSmoothingQuality = 'high'; g.globalCompositeOperation = 'multiply';
+    const strokes = paths ? at.flatMap(r => paths.map(q => q.map(([u, v]) => [r.x + u * r.w, r.y + v * r.h]))) : [];
+    if (strokes.length) { g.strokeStyle = '#000'; g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; for (const q of strokes) { g.beginPath(); q.forEach(([u, v], i) => g[i ? 'lineTo' : 'moveTo'](u * W, v * H)); g.stroke(); } }
+    else for (const r of at) g.drawImage(logo, r.x * W, r.y * H, r.w * W, r.h * H);
+    return Object.assign(out, { at, less }, strokes.length ? { clean, strokes } : {});
+  }
+  // board: Logo groß auf einem weißen Schild mit Rahmen, steht vor den Personen (stamp 'front'). Mit trace schreibt der Arm auch hier das Logo aus eigenen
+  // Strichen (.strokes 0…1, .blank = Schild ohne Logo): Durch das ganze Blatt geschickt wurden die Buchstaben unleserlich (Prüfung 24.12.2026)
+  function board(logo, trace = null) {
+    const [w, h] = size(logo), k = Math.min(900 / w, 520 / h), a = w * k, b = h * k, p = Math.max(36, Math.min(a, b) * .18), c = canvas(a + p * 2, b + p * 2), g = c.getContext('2d'), r = p * .7;
+    g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 8; g.beginPath(); g.moveTo(4 + r, 4); for (const [x1, y1, x2, y2] of [[c.width - 4, 4, c.width - 4, c.height - 4], [c.width - 4, c.height - 4, 4, c.height - 4], [4, c.height - 4, 4, 4], [4, 4, c.width - 4, 4]]) g.arcTo(x1, y1, x2, y2, r); g.closePath(); g.fill(); g.stroke();
+    const blank = canvas(c.width, c.height); blank.getContext('2d').drawImage(c, 0, 0); g.imageSmoothingQuality = 'high'; g.drawImage(logo, p, p, a, b); const s = trace ? trace(logo, Math.min(45 / c.width, 48 / c.height) * a) : [], low = Math.min(...rows(logo).map(q => q.y1 - q.y0 + 1)) * k; // low: kleinste Zeile, danach wächst das Schild (stamp)
+    return s.length ? Object.assign(c, { blank, low, strokes: s.map(q => q.map(([u, v]) => [(p + u * a) / c.width, (p + v * b) / c.height])) }) : c;
+  }
+
+  G.RobotProduct = { isLogo, ink, rows, chest, emblem, board, PLACES, MAX, byAI, LINE_PROMPT, clean, sheet, scale, named, letters, plain, cutout, sized, stamp, body, outside };
 })(typeof window !== 'undefined' ? window : globalThis);

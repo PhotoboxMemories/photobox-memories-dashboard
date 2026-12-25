@@ -1,6 +1,199 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.161": {
+   "date": "2026-12-25",
+   "notes": {
+    "de": [
+     "67 neue fertige Themen für den Zeichenroboter, jetzt über 100: zum Beispiel Geburtstag, Karneval, Volksfest, Abschluss, Basketball, Friseur, Zauberer, Wikinger und Safari – einfach im Dashboard antippen.",
+     "Karikaturen vom Zeichenroboter mit mehr Leben: größere Köpfe, und die Gäste sind mitten in der Handlung – sie fliegen, tanzen oder fahren Ski.",
+     "Jeder Gast bleibt, wie er vor der Kamera steht: Wer ernst schaut, wird ernst gezeichnet, wer lacht, lacht auch auf dem Papier.",
+     "Eigene Themen im Dashboard ganz neu: Ausschnitt und Zeichenstil per Bild antippen, Figur, Handlung und Ort beschreiben und die Zeichnung sofort ansehen – mit Testpersonen oder deinem eigenen Foto.",
+     "Jedes eigene Thema wird genau in dem Zeichenstil gezeichnet, den du gewählt hast – auch bei „Schnell“."
+    ],
+    "en": [
+     "67 new ready-made themes for the drawing robot, now more than 100: for example birthday, carnival, folk festival, graduation, basketball, hairdresser, wizard, Viking and safari – just tap them in the dashboard.",
+     "Livelier caricatures from the drawing robot: bigger heads, and guests are right in the middle of the action – flying, dancing or skiing.",
+     "Every guest stays the way they stand in front of the camera: serious faces are drawn serious, laughing faces laugh on paper too.",
+     "Your own themes in the dashboard, completely new: tap crop and drawing style by picture, describe character, action and place, and see the drawing right away – with test people or your own photo.",
+     "Every theme of your own is drawn exactly in the drawing style you chose – with “Fast” too."
+    ],
+    "tr": [
+     "Çizim robotu için 67 yeni hazır tema, artık 100’den fazla: örneğin doğum günü, karnaval, halk festivali, mezuniyet, basketbol, kuaför, büyücü, Viking ve safari – panelde dokunman yeterli.",
+     "Çizim robotundan daha canlı karikatürler: daha büyük kafalar ve misafirler olayın tam ortasında – uçuyor, dans ediyor ya da kayak yapıyor.",
+     "Her misafir kameranın önünde durduğu gibi kalır: Ciddi bakan ciddi çizilir, gülen kâğıtta da güler.",
+     "Paneldeki kendi temaların yepyeni: Kadrajı ve çizim stilini resimden seç, figürü, eylemi ve mekânı tarif et, çizimi hemen gör – test kişileriyle veya kendi fotoğrafınla.",
+     "Kendi temalarının her biri tam olarak seçtiğin çizim stilinde çizilir – “Hızlı” seçiliyken de."
+    ],
+    "es": [
+     "67 nuevos temas listos para el robot dibujante, ya son más de 100: por ejemplo cumpleaños, carnaval, fiesta popular, graduación, baloncesto, peluquería, mago, vikingo y safari; solo tócalos en el panel.",
+     "Caricaturas con más vida del robot dibujante: cabezas más grandes y los invitados en plena acción: vuelan, bailan o esquían.",
+     "Cada invitado sigue tal como está ante la cámara: quien está serio se dibuja serio y quien ríe, ríe también en el papel.",
+     "Tus propios temas en el panel, totalmente nuevos: toca el encuadre y el estilo de dibujo con imágenes, describe personaje, acción y lugar y mira el dibujo al momento, con personas de prueba o con tu propia foto.",
+     "Cada tema propio se dibuja exactamente en el estilo que has elegido, también con «Rápido»."
+    ],
+    "fr": [
+     "67 nouveaux thèmes prêts à l’emploi pour le robot dessinateur, plus de 100 au total : anniversaire, carnaval, fête bavaroise, remise de diplôme, basket, coiffeur, magicien, viking ou safari – il suffit de les toucher dans le tableau de bord.",
+     "Des caricatures plus vivantes avec le robot dessinateur : des têtes plus grandes et des invités en pleine action – ils volent, dansent ou skient.",
+     "Chaque invité reste comme il est devant l’appareil photo : un visage sérieux est dessiné sérieux, un visage qui rit rit aussi sur le papier.",
+     "Tes propres thèmes dans le tableau de bord, tout nouveaux : touche le cadrage et le style de dessin en images, décris personnage, action et lieu, et vois le dessin aussitôt – avec des personnes test ou ta propre photo.",
+     "Chacun de tes thèmes est dessiné exactement dans le style que tu as choisi – aussi avec « Rapide »."
+    ],
+    "it": [
+     "67 nuovi temi pronti per il robot disegnatore, ora sono più di 100: per esempio compleanno, carnevale, festa popolare, laurea, basket, parrucchiere, mago, vichingo e safari – basta toccarli nella dashboard.",
+     "Caricature più vivaci dal robot disegnatore: teste più grandi e ospiti nel pieno dell’azione – volano, ballano o sciano.",
+     "Ogni ospite resta com’è davanti alla fotocamera: chi è serio viene disegnato serio, chi ride, ride anche sulla carta.",
+     "I tuoi temi nella dashboard, tutti nuovi: tocca ritaglio e stile di disegno con le immagini, descrivi personaggio, azione e luogo e guarda subito il disegno – con persone di prova o con la tua foto.",
+     "Ogni tuo tema viene disegnato esattamente nello stile che hai scelto – anche con «Veloce»."
+    ]
+   }
+  },
+  "1.18.160": {
+   "date": "2026-12-24",
+   "notes": {
+    "de": [
+     "Zeichnungen auf dem Startbildschirm: Alle fertigen Zeichnungen des Ereignisses laufen groß als Diashow und locken Gäste an. Einschalten im Dashboard unter Zeichenroboter → Einstellungen.",
+     "Nochmal zeichnen direkt beim Ereignis: „Alle Zeichnungen“ antippen, Zeichnung auswählen, der Arm zeichnet sie noch einmal – ohne neue AI-Kosten."
+    ],
+    "en": [
+     "Drawings on the start screen: all finished drawings of the event run as a large slideshow and attract guests. Switch it on in the dashboard under Drawing robot → Settings.",
+     "Draw again right at the event: tap “All drawings”, choose a drawing and the arm draws it once more – without new AI costs."
+    ],
+    "tr": [
+     "Başlangıç ekranında çizimler: Etkinliğin tamamlanan tüm çizimleri büyük bir slayt gösterisi olarak döner ve misafirleri çeker. Panelde Çizim robotu → Ayarlar altında açılır.",
+     "Etkinlikte doğrudan yeniden çizdirme: “Tüm çizimler”e dokunun, bir çizim seçin, kol onu yeni AI maliyeti olmadan bir kez daha çizer."
+    ],
+    "es": [
+     "Dibujos en la pantalla de inicio: todos los dibujos terminados del evento pasan en grande y atraen a los invitados. Se activa en el panel en Robot dibujante → Ajustes.",
+     "Volver a dibujar en pleno evento: toca «Todos los dibujos», elige uno y el brazo lo dibuja otra vez, sin nuevos costes de IA."
+    ],
+    "fr": [
+     "Dessins sur l’écran d’accueil : tous les dessins terminés de l’événement défilent en grand et attirent les invités. À activer dans le tableau de bord sous Robot dessinateur → Paramètres.",
+     "Redessiner pendant l’événement : touchez « Tous les dessins », choisissez un dessin et le bras le refait, sans nouveaux frais d’IA."
+    ],
+    "it": [
+     "Disegni nella schermata iniziale: tutti i disegni finiti dell'evento scorrono in grande e attirano gli ospiti. Si attiva nella dashboard in Robot disegnatore → Impostazioni.",
+     "Ridisegnare durante l'evento: tocca «Tutti i disegni», scegli un disegno e il braccio lo rifà, senza nuovi costi AI."
+    ]
+   }
+  },
+  "1.18.159": {
+   "date": "2026-12-24",
+   "notes": {
+    "de": [
+     "Sieben neue Zeichenstile im Dashboard: Niedlich, Comic, Trickfilm, Eine Linie, Manga, Fein und Glamour – dazu wählst du Karikatur, Porträt oder „Wie auf dem Foto“.",
+     "Zwei oder drei Blätter an einem Arm: Der Zeichenroboter zeichnet direkt nacheinander und fragt erst nach neuem Papier, wenn alle voll sind. Einstellen an der Fotobox unter Zeichenroboter → „Blätter am Arm“.",
+     "Firmenlogo in der Zeichnung: Lade es im Dashboard unter „Logo & Produkte“ hoch, und der Arm zeichnet das Original auf die Kleidung der Gäste oder groß als Schild. Eintippen musst du nichts mehr.",
+     "Zeichenroboter: Die Anzeige der Restzeit rechnet jetzt so, wie der Arm wirklich fährt, und lernt mit jeder Zeichnung dazu.",
+     "Köpfe und Haare werden vollständig gezeichnet, auch wenn das Blatt nah am Arm liegt. Die Fotobox passt die Größe von selbst an.",
+     "Dein Logo auf dem Bildschirm: Lade es als PNG hoch, und die Gäste sehen es unten auf dem Blatt, während der Arm zeichnet."
+    ],
+    "en": [
+     "Seven new drawing styles in the dashboard: Cute, Comic, Cartoon, One line, Manga, Fine and Glamour – combined with caricature, portrait or “As in the photo”.",
+     "Two or three sheets at one arm: the drawing robot draws one after the other and only asks for new paper when all are full. Set it at the photo booth under Drawing robot → “Sheets at the arm”.",
+     "Company logo in the drawing: upload it in the dashboard under “Logo & products” and the arm draws the original on the guests’ clothing or large on a sign. Nothing to type in any more.",
+     "Drawing robot: the remaining time now matches how the arm really moves, and it learns with every drawing.",
+     "Heads and hair are drawn completely, even if the sheet is close to the arm. The photo booth adjusts the size by itself.",
+     "Your logo on the screen: upload it as a PNG and guests see it at the bottom of the sheet while the arm draws."
+    ],
+    "tr": [
+     "Panoda yedi yeni çizim stili: Sevimli, Çizgi roman, Çizgi film, Tek çizgi, Manga, İnce ve Glamur – karikatür, portre veya “Fotoğraftaki gibi” ile birlikte.",
+     "Bir kolda iki veya üç kâğıt: Çizim robotu art arda çizer ve ancak hepsi dolunca yeni kâğıt ister. Fotoğraf kabininde Çizim robotu → “Koldaki kâğıtlar” altında ayarlanır.",
+     "Çizimde firma logosu: Panelde “Logo ve ürünler” altına yükle, kol orijinalini misafirlerin kıyafetine veya büyük bir tabelaya çizsin. Artık hiçbir şey yazman gerekmiyor.",
+     "Çizim robotu: Kalan süre artık kolun gerçek hareketine göre hesaplanıyor ve her çizimle daha da öğreniyor.",
+     "Kâğıt kola yakın olsa bile başlar ve saçlar eksiksiz çiziliyor. Fotoğraf kabini boyutu kendisi ayarlıyor.",
+     "Logon ekranda: PNG olarak yükle, kol çizerken misafirler onu kâğıdın altında görsün."
+    ],
+    "es": [
+     "Siete nuevos estilos de dibujo en el panel: Tierno, Cómic, Dibujos animados, Una línea, Manga, Fino y Glamour, combinables con caricatura, retrato o «Como en la foto».",
+     "Dos o tres hojas en un brazo: el robot dibujante dibuja una tras otra y solo pide papel nuevo cuando todas están llenas. Se ajusta en el fotomatón en Robot dibujante → «Hojas en el brazo».",
+     "Logotipo de empresa en el dibujo: súbelo en el panel, en «Logotipo y productos», y el brazo dibuja el original en la ropa de los invitados o en grande en un cartel. Ya no tienes que escribir nada.",
+     "Robot dibujante: el tiempo restante ahora corresponde al movimiento real del brazo y aprende con cada dibujo.",
+     "Las cabezas y el pelo se dibujan completos, aunque la hoja esté cerca del brazo. El fotomatón ajusta el tamaño por sí solo.",
+     "Tu logotipo en la pantalla: súbelo como PNG y los invitados lo ven en la parte inferior de la hoja mientras el brazo dibuja."
+    ],
+    "fr": [
+     "Sept nouveaux styles de dessin dans le tableau de bord : Mignon, BD, Dessin animé, Une seule ligne, Manga, Fin et Glamour – avec caricature, portrait ou « Comme sur la photo ».",
+     "Deux ou trois feuilles pour un bras : le robot dessinateur dessine l’une après l’autre et ne demande du papier que lorsque toutes sont pleines. À régler sur le photobooth sous Robot dessinateur → « Feuilles près du bras ».",
+     "Logo d’entreprise dans le dessin : importe-le dans le tableau de bord sous « Logo et produits », et le bras dessine l’original sur les vêtements des invités ou en grand sur un panneau. Plus rien à saisir.",
+     "Robot dessinateur : le temps restant correspond maintenant au vrai mouvement du bras et s’affine à chaque dessin.",
+     "Les têtes et les cheveux sont dessinés en entier, même si la feuille est proche du bras. Le photobooth adapte la taille tout seul.",
+     "Ton logo à l’écran : importe-le en PNG et les invités le voient en bas de la feuille pendant que le bras dessine."
+    ],
+    "it": [
+     "Sette nuovi stili di disegno nella dashboard: Tenero, Fumetto, Cartone animato, Una linea, Manga, Fine e Glamour, da combinare con caricatura, ritratto o «Come nella foto».",
+     "Due o tre fogli a un braccio: il robot disegnatore disegna uno dopo l'altro e chiede nuova carta solo quando sono tutti pieni. Si imposta al photo booth in Robot disegnatore → «Fogli al braccio».",
+     "Logo aziendale nel disegno: caricalo nella dashboard in «Logo e prodotti» e il braccio disegna l’originale sui vestiti degli ospiti o in grande su un cartello. Non devi più scrivere nulla.",
+     "Robot disegnatore: il tempo rimanente ora corrisponde al movimento reale del braccio e migliora a ogni disegno.",
+     "Teste e capelli vengono disegnati per intero, anche se il foglio è vicino al braccio. Il photobooth adatta la dimensione da solo.",
+     "Il tuo logo sullo schermo: caricalo come PNG e gli ospiti lo vedono in basso sul foglio mentre il braccio disegna."
+    ]
+   }
+  },
+  "1.18.158": {
+   "date": "2026-12-24",
+   "notes": {
+    "de": [
+     "Zeichenroboter mit Stand-by-Tanz: Wenn gerade niemand zeichnet, bewegt sich der Arm auf und ab und lockt Gäste an.",
+     "Du schaltest den Tanz im Dashboard oder an der Fotobox ein und aus. Tippt ein Gast auf den Bildschirm, hört der Arm auf und ist bereit."
+    ],
+    "en": [
+     "Drawing robot with standby dance: when nobody is drawing, the arm moves up and down and attracts guests.",
+     "You switch the dance on and off in the dashboard or on the photo booth. When a guest taps the screen, the arm stops and is ready."
+    ],
+    "tr": [
+     "Bekleme danslı çizim robotu: Çizim yapılmadığında kol yukarı aşağı hareket eder ve misafirlerin ilgisini çeker.",
+     "Dansı panelden veya fotoğraf kabininden açıp kapatırsınız. Bir misafir ekrana dokunduğunda kol durur ve hazır olur."
+    ],
+    "es": [
+     "Robot dibujante con baile en espera: cuando nadie dibuja, el brazo se mueve arriba y abajo y atrae a los invitados.",
+     "Activas y desactivas el baile en el panel o en el fotomatón. Cuando un invitado toca la pantalla, el brazo se detiene y está listo."
+    ],
+    "fr": [
+     "Robot dessinateur avec danse de veille : quand personne ne dessine, le bras monte et descend et attire les invités.",
+     "Vous activez ou désactivez la danse dans le tableau de bord ou sur la borne photo. Dès qu’un invité touche l’écran, le bras s’arrête et il est prêt."
+    ],
+    "it": [
+     "Robot disegnatore con danza in standby: quando nessuno disegna, il braccio si muove su e giù e attira gli ospiti.",
+     "Attivi e disattivi la danza nella dashboard o sul photo booth. Quando un ospite tocca lo schermo, il braccio si ferma ed è pronto."
+    ]
+   }
+  },
+  "1.18.157": {
+   "date": "2026-12-24",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Du wählst jetzt zwischen „Schnell“, „Ausgewogen“ und „Sauber“ – im Dashboard beim Zeichenstil oder direkt an der Fotobox.",
+     "„Schnell“ zeichnet Kopf und Schultern groß auf das Blatt, passend verkleidet zu jedem Thema. So kommen mehr Gäste dran.",
+     "„Sauber“ lässt den Arm an Ecken und engen Bögen langsamer fahren."
+    ],
+    "en": [
+     "Drawing robot: you can now choose between “Fast”, “Balanced” and “Clean” – in the dashboard under drawing style or directly on the photo booth.",
+     "“Fast” draws head and shoulders large on the sheet, dressed up to match every theme. That way more guests get a turn.",
+     "“Clean” makes the arm move more slowly at corners and tight curves."
+    ],
+    "tr": [
+     "Çizim robotu: Artık “Hızlı”, “Dengeli” ve “Temiz” arasında seçim yapabilirsiniz – panelde çizim stilinde veya doğrudan fotoğraf kabininde.",
+     "“Hızlı”, başı ve omuzları kâğıda büyük çizer; kıyafet her temaya uyar. Böylece daha çok misafire sıra gelir.",
+     "“Temiz” seçeneğinde kol köşelerde ve dar kavislerde daha yavaş hareket eder."
+    ],
+    "es": [
+     "Robot dibujante: ahora puedes elegir entre «Rápido», «Equilibrado» y «Limpio», en el panel dentro del estilo de dibujo o directamente en el fotomatón.",
+     "«Rápido» dibuja la cabeza y los hombros en grande en la hoja, con un disfraz a juego con cada tema. Así dibuja a más invitados.",
+     "Con «Limpio», el brazo va más despacio en las esquinas y las curvas cerradas."
+    ],
+    "fr": [
+     "Robot dessinateur : vous choisissez maintenant entre « Rapide », « Équilibré » et « Soigné », dans le tableau de bord sous le style de dessin ou directement sur le photobooth.",
+     "« Rapide » dessine la tête et les épaules en grand sur la feuille, avec un déguisement adapté à chaque thème. Ainsi, plus d’invités ont leur tour.",
+     "Avec « Soigné », le bras ralentit dans les angles et les courbes serrées."
+    ],
+    "it": [
+     "Robot disegnatore: ora puoi scegliere tra «Veloce», «Equilibrato» e «Pulito», nella dashboard nello stile di disegno o direttamente sul photo booth.",
+     "«Veloce» disegna testa e spalle in grande sul foglio, con un travestimento adatto a ogni tema. Così più ospiti hanno il loro turno.",
+     "Con «Pulito» il braccio rallenta negli angoli e nelle curve strette."
+    ]
+   }
+  },
   "1.18.156": {
    "date": "2026-12-24",
    "notes": {

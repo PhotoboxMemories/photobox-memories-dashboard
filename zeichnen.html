@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Zeichnung">
 <meta name="theme-color" content="#0e0e0d">
 <title>Zeichnung</title>
-<script>window.I18N_V = '20261225-1';</script>
+<script>window.I18N_V = '20261225-2';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache: ?l=… (von der Fotobox), sonst gemerkt, sonst die des iPads
 (function () { var q = new URLSearchParams(location.search).get('l'), m = ''; try { m = localStorage.getItem('pm_draw_lang') || ''; } catch (e) {}
@@ -301,7 +301,7 @@
     $('#thTitle').textContent = i.header ? i.header : T('Wähle ein Thema');
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     $('#grid').innerHTML = i.themes.map((t, k) => { const bg = String(t.bg || '').split(',').filter(c => /^#[0-9a-f]{3,8}$/i.test(c.trim()));
-      const th = /^(https:\/\/\S+|(draw|mini)-themes\/[a-z0-9-]+\.jpg)$/.test(t.thumb || '') ? t.thumb : ''; // Vorschaubild des Themas (seit 14.11.2026)
+      const th = /^(https:\/\/\S+|(draw|mini|kopf)-themes\/[a-z0-9-]+\.jpg)$/.test(t.thumb || '') ? t.thumb : ''; // Vorschaubild des Themas (seit 14.11.2026)
       if (th) return `<button class="tile pic" type="button" data-k="${k}" aria-label="${esc(t.custom ? t.name : T(t.name))}"><img src="${esc(th)}" alt="">${i.names === false ? '' : `<span ${t.custom ? 'translate="no"' : ''}>${esc(t.custom ? t.name : T(t.name))}</span>`}</button>`;
       return `<button class="tile" type="button" data-k="${k}" style="background:${bg.length > 1 ? `linear-gradient(150deg,${bg[0]},${bg[1]})` : bg[0] || '#F9CB38'}"><span class="e">${esc(t.icon || '✏️')}</span><span ${t.custom ? 'translate="no"' : ''}>${esc(t.custom ? t.name : T(t.name))}</span></button>`; }).join('');
     $('#grid').onclick = e => { const b = e.target.closest('.tile'); if (b) send(i.themes[+b.dataset.k].id); };
