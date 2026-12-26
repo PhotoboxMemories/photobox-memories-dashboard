@@ -377,7 +377,7 @@ window.AdminKunde = (() => {
       if (!await ask(on ? `${who} auf VIP stellen? Dann ist alles kostenlos und ohne Ablauf: Fotobox mit allen Funktionen, alle Zusatzfunktionen, die Offline-Warteschlange und der BoothDesigner.${hs ? (VIP_STRIPE_GRATIS
           ? ' Laufende Abos bei Stripe (auch der BoothDesigner) kosten ab der nächsten Rechnung 0 €.'
           : ' Achtung: Laufende Abos bei Stripe werden weiter abgebucht – bei Bedarf bei Stripe kündigen.') : ''}`
-        : `VIP bei ${who} ausschalten? Der Kunde bekommt genau seinen Stand von vorher zurück, auch die Zahl der Fotoboxen.${d?.free_mode === false ? ' Wurde das Preismodell seit dem Einschalten umgestellt, gilt dabei die neue Preisliste.' : ''}${hs && VIP_STRIPE_GRATIS
+        : `VIP bei ${who} ausschalten? Der Kunde bekommt genau seinen Stand von vorher zurück, auch die Zahl der Fotoboxen. Ohne Plus-Paket werden seine Online-Fotos, die älter als 1 Monat sind, in der nächsten Nacht gelöscht.${d?.free_mode === false ? ' Wurde das Preismodell seit dem Einschalten umgestellt, gilt dabei die neue Preisliste.' : ''}${hs && VIP_STRIPE_GRATIS
           ? ' Laufende Abos bei Stripe kosten ab der nächsten Rechnung wieder den normalen Preis (bzw. mit seinem Rabatt).' : ''}`, on ? 'VIP einschalten' : 'VIP ausschalten')) return;
       return run(keep, async () => {
         const v = await rpc('admin_set_vip', { p_owner: owner, p_on: on });

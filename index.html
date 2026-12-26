@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261225-3';</script>
+<script>window.I18N_V = '20261225-4';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
@@ -24,14 +24,14 @@
 <script src="caricature.js?v=20261129-6"></script>
 <script src="start-anim.js?v=20261020-1"></script>
 <script src="admin-schutz.js?v=20261108-1"></script>
-<script src="admin-kunde.js?v=20261125-1"></script>
+<script src="admin-kunde.js?v=20261225-1"></script>
 <script src="admin-besucher.js?v=20261101-1"></script>
 <script src="admin-boothdesigner.js?v=20261101-1"></script>
 <script src="designs.js?v=20261123-1"></script>
 <script src="foto-aufgaben.js?v=20261108-1"></script>
 <script src="fernwartung.js?v=20261113-2"></script>
 <script src="ki-verbinden.js?v=20261224-1"></script>
-<script src="event.js?v=20261225-2"></script>
+<script src="event.js?v=20261225-9"></script>
 <script src="studio.js?v=20261114-1"></script>
 <script src="vendor/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <style>
@@ -343,11 +343,11 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
         <p id="shopTier" style="margin:0 0 6px"></p>
         <p class="small muted" id="shopHint" style="margin-bottom:14px" data-paid></p>
         <div class="plans" id="shopPlans" data-paid></div>
-        <div class="row hidden" id="trialRow" style="margin-top:16px"><button class="btn primary" id="trialGo"><span data-freemode class="hidden">1 Monat Zusatzfunktionen kostenlos testen</span><span data-paid>1 Jahr alles kostenlos testen</span></button><span class="small muted hidden" data-freemode>Ohne Zahlungsdaten · Fotomosaik, Live-Karikatur, Videonachricht und 10 KI-Credits · endet von selbst, danach geht es kostenlos weiter</span><span class="small muted" data-paid>Fotobox-Abo und alle Zusatzfunktionen · ohne Zahlungsdaten · endet nach 1 Jahr von selbst</span></div>
+        <div class="row hidden" id="trialRow" style="margin-top:16px"><button class="btn primary" id="trialGo"><span data-freemode class="hidden">1 Monat Zusatzfunktionen kostenlos testen</span><span data-paid>1 Jahr alles kostenlos testen</span></button><span class="small muted hidden" data-freemode>Ohne Zahlungsdaten · Fotomosaik und Videonachricht · endet von selbst, danach geht es kostenlos weiter</span><span class="small muted" data-paid>Fotobox-Abo und alle Zusatzfunktionen · ohne Zahlungsdaten · endet nach 1 Jahr von selbst</span></div>
         <div class="row" id="promoRow" style="margin-top:12px;gap:8px;flex-wrap:wrap"><input id="promoCode" maxlength="40" placeholder="Gutscheincode" autocomplete="off" spellcheck="false" style="max-width:200px;text-transform:uppercase"><button class="btn" id="promoGo" type="button">Einlösen</button><span class="small muted" id="promoMsg"></span></div>
         <h3 style="margin:22px 0 6px">Zusatzfunktionen</h3>
         <p class="small muted" style="margin:0 0 10px" data-paid>Einzeln dazubuchbar – monatlich oder jährlich.</p>
-        <p class="small muted hidden" style="margin:0 0 10px" data-freemode>Fotomosaik, Live-Karikatur und Videonachricht schaltet Photobox Memories auf Anfrage frei – oder du testest sie 1 Monat kostenlos.</p>
+        <p class="small muted hidden" style="margin:0 0 10px" data-freemode>Die Live-Karikatur ist für alle frei, sie braucht nur KI-Credits. Fotomosaik und Videonachricht schaltet Photobox Memories auf Anfrage frei – oder du testest sie 1 Monat kostenlos.</p>
         <div class="plans" id="shopAddons" data-paid></div>
         <p class="small muted" style="margin:16px 0 0" data-paid><a href="agb.html" target="_blank" rel="noopener">AGB</a> · <span>Nur für Unternehmer. Abos verlängern sich automatisch und sind jederzeit zum Ende der Laufzeit kündbar.</span></p>
       </div>
@@ -1457,7 +1457,7 @@ async function loadAd() {
   $('#adOn').checked = adData.on !== false;
   for (const f of AD_FIELDS) $('#ad_' + f).value = adData[f] || '';
   $('#ad_color').value = /^#[0-9a-f]{6}$/i.test(adData.color || '') ? adData.color : AD_YELLOW; $('#adColorHex').textContent = $('#ad_color').value;
-  adLogo(adData.logo || '');
+  adLogo(adData.logo || ''); adNote();
 }
 function adLogo(url) {
   adData.logo = url; $('#adLogoImg').classList.toggle('hidden', !url); if (url) $('#adLogoImg').src = url;
@@ -1489,6 +1489,9 @@ function adNote() {
   el.classList.toggle('hidden', !grace && !off);
   el.innerHTML = grace ? `<span>Deine eigene Werbung erscheint noch bis</span> ${new Date(myPlus.ad_until).toLocaleDateString('de-DE', { timeZone: 'Europe/Berlin' })}. <span>Danach zeigen die Gäste-Seiten die Werbung von Photobox Memories mit deiner Telefonnummer – mit dem Plus-Paket bleibt es deine eigene.</span>`
     : off ? '<span>Ohne Plus-Paket zeigen die Gäste-Seiten das Logo und die Werbung von Photobox Memories – mit deiner Telefon- und WhatsApp-Nummer. Mit dem Plus-Paket erscheint alles, was du hier einträgst.</span>' : '';
+  // Ohne Plus-Paket kommt vom Vermieter nur die Nummer – fehlt sie oder ist „anzeigen“ aus, erreicht der Gast bei Fragen niemanden
+  if ((grace || off) && adData && !(adData.on !== false && (adData.tel || adData.wa)))
+    el.innerHTML += ' <b>Wichtig: Ohne Plus-Paket sehen deine Gäste sonst keine Nummer von dir. Trage unten Telefon oder WhatsApp ein und lass „anzeigen“ eingeschaltet.</b>';
 }
 $('#adCard').addEventListener('input', adPreview);
 $('#adCard').addEventListener('change', adPreview);
@@ -1506,7 +1509,7 @@ $('#adSave').onclick = async () => {
   const blob = new Blob([JSON.stringify({ ...clean, at: new Date().toISOString() })], { type: 'application/json' });
   const { error } = await sb.storage.from('photos').upload(PM_AD.path(me.id), blob, { upsert: true, contentType: 'application/json', cacheControl: '60' });
   if (error) return toast('Fehler: ' + error.message, 6000);
-  adData = { ...adData, ...clean }; toast('Gespeichert – erscheint in deinen Galerien in etwa einer Minute', 4000);
+  adData = { ...adData, ...clean }; adNote(); toast('Gespeichert – erscheint in deinen Galerien in etwa einer Minute', 4000);
 };
 document.addEventListener('click', e => {
   const k = e.target.dataset?.copy; if (!k) return;
@@ -1518,8 +1521,20 @@ document.addEventListener('click', e => {
 let myPlus = null;
 async function loadMyPlus() {
   if (DEMO) { myPlus = { plus: false, keep_days: 30, storage_gb: 5, ad_own: true }; return; }
-  const { data, error } = await sb.rpc('my_plus');
-  myPlus = !error && data ? data : null;
+  const [{ data, error }, ad] = await Promise.all([sb.rpc('my_plus'),
+    sb.from('license_addons').select('id').eq('owner_id', me.id).eq('extra', 'plus').not('stripe_subscription', 'is', null).limit(1)]);
+  myPlus = !error && data ? { ...data, stripe: !!ad.data?.length } : null; // stripe: es gab schon ein Plus-Abo – Rechnungen und Zahlungsart bleiben erreichbar, auch nach dem Ende
+}
+// Nach der Bezahlung: Bis Stripe das Paket gemeldet hat, gibt es keinen Kauf-Knopf (sonst bucht jemand doppelt). '' | 'wait' | 'late'
+let plusWait = '';
+async function plusPaid() {
+  plusWait = 'wait'; renderPlus();
+  for (let i = 0; i < 24 && plusWait; i++) { // 2 Minuten lang alle 5 Sekunden
+    await new Promise(r => setTimeout(r, 5000)); if (!me) return;
+    await loadMyPlus();
+    if (myPlus?.plus) { plusWait = ''; toast('Dein Plus-Paket ist freigeschaltet.', 6000); renderShop(); loadStorage(); return; }
+  }
+  plusWait = 'late'; renderPlus();
 }
 const PLUS_PRICE = { month: 1000, year: 10000 }; // Vorgabe, bis die Pläne plus-monat/plus-jahr eingeschaltet sind
 const KEEP_TXT = { 30: '1 Monat', 90: '3 Monate', 180: '6 Monate', 365: '1 Jahr' };
@@ -1531,14 +1546,18 @@ function renderPlus() {
   $('#plusPrice').innerHTML = `${euro(cents)}<small><span>${PER[shopBill]}</span> · <span>zzgl. USt.</span>${save > 0 ? ` · <span>${save} % gespart</span>` : ''}</small>`;
   const until = myPlus.until ? fmtDate(myPlus.until) : '';
   $('#plusState').innerHTML = myPlus.plus
-    ? `<span class="tag">${profile?.is_admin ? 'Für dich als Betreiber immer dabei' : 'Gebucht'}</span>${!profile?.is_admin && until ? ` <span class="small muted"><span>${myPlus.abo ? 'verlängert sich am' : 'bis'}</span> ${until}</span>` : ''}`
+    ? `<span class="tag">${profile?.is_admin ? 'Für dich als Betreiber immer dabei' : 'Gebucht'}</span>${!profile?.is_admin && until ? ` <span class="small muted"><span>${myPlus.abo ? 'läuft bis' : 'bis'}</span> ${until}</span>` : ''}${profile?.is_admin || myPlus.keep_days !== 30 ? ''
+      : '<p class="small" style="background:#FFFAEA;border-radius:10px;padding:8px 12px;margin:10px 0 0"><span>Deine Fotos werden zurzeit nach 1 Monat gelöscht. Mit dem Plus-Paket kannst du bis zu 1 Jahr einstellen.</span> <button class="btn small" type="button" data-keep>Frist wählen</button></p>'}`
+    : plusWait ? `<p class="small" style="background:#FFFAEA;border-radius:10px;padding:8px 12px;margin:0">${plusWait === 'wait' ? 'Deine Zahlung wird gerade bestätigt. Das dauert meist nur ein paar Sekunden.'
+      : 'Deine Zahlung ist noch nicht bestätigt. Je nach Zahlungsart kann das ein paar Tage dauern. Danach wird das Plus-Paket von selbst freigeschaltet – bitte nicht noch einmal buchen.'}</p>`
     : p ? `<button class="btn primary" data-buy type="button" ${shop.ready ? '' : 'disabled'}>Plus-Paket buchen</button>${shop.ready ? '' : ' <span class="small muted">Der Kauf wird gerade eingerichtet und ist bald verfügbar.</span>'}`
     : '<button class="btn" type="button" disabled>Bald buchbar</button>';
   if (profile?.is_admin && !any) $('#plusState').innerHTML += ' <span class="small muted">Für Kunden noch nicht buchbar – einschalten unter Verwaltung → Tarife („Für Kunden sichtbar“).</span>';
-  $('#plusPortal').classList.toggle('hidden', !myPlus.abo || !shop.ready);
+  if (!myPlus.plus && !plusWait && myPlus.stripe) $('#plusState').innerHTML = `<p class="small" style="background:#FFFAEA;border-radius:10px;padding:8px 12px;margin:0 0 10px">Dein Plus-Paket läuft nicht mehr. War eine Zahlung nicht möglich, ändere bitte zuerst die Zahlungsart unter „Abo &amp; Rechnungen verwalten“.</p>` + $('#plusState').innerHTML;
+  $('#plusPortal').classList.toggle('hidden', !myPlus.stripe || !shop.ready);
 }
 $('#plusPortal').onclick = () => $('#shopPortal').onclick();
-$('#plusCard').addEventListener('click', buyPlan);
+$('#plusCard').addEventListener('click', e => e.target.closest('[data-keep]') ? $('#keepBox').scrollIntoView({ behavior: 'smooth', block: 'center' }) : buyPlan(e));
 // Lösch-Frist der Online-Galerien: mit Plus-Paket wählbar (Server set_photo_keep), sonst fest 1 Monat
 function renderKeep() {
   $('#keepBox').classList.toggle('hidden', !myPlus); if (!myPlus) return;
@@ -2063,7 +2082,7 @@ let shop = { plans: [], ready: false, addons: [] }, shopBill = 'month';
 const PER = { month: 'pro Monat', year: 'pro Jahr', once: 'einmalig' };
 const TIER_NAME = { free: 'Kostenlos', basis: 'Basis', pro: 'Fotobox' };
 // AGB-Fassung, die der Kunde vor dem Kauf bestätigt – gleich in supabase/functions/license-shop (sonst lehnt der Server den Kauf ab)
-const AGB_V = '2026-11-21';
+const AGB_V = '2026-12-25';
 // Karten der Preisübersicht. Preise und Kauf kommen aus der Tabelle plans (Kennung <tarif>-monat bzw. -jahr); solange ein Tarif
 // noch nicht eingeschaltet ist, zeigt die Karte den geplanten Preis und „bald buchbar“. Fotobox-Abo (Betreiber 05.11.2026): ein Preis
 // für beliebig viele Fotoboxen, 10 € im Monat oder 100 € im Jahr. devices_included >= FLAT_DEVICES bedeutet „beliebig viele“.
@@ -2193,7 +2212,7 @@ function renderShop() {
   $('#trialRow').classList.toggle('hidden', !!myTier?.trial_until || mine.some(l => l.trial || (l.tier && l.tier !== 'free') || !('tier' in l)) || (!FREE && (!!myTier?.trial_used || paid)));
   const ext = (myTier?.extras || []).map(k => ({ mosaic: 'Fotomosaik', caricature: 'Live-Karikatur', videomsg: 'Videonachricht', studio: 'BoothDesigner', offline: 'Offline-Warteschlange' })[k]).filter(Boolean);
   const trial = myTier?.trial_until && new Date(myTier.trial_until) > new Date() ? ` <span class="small muted">· <span>Test bis</span> ${fmtDate(myTier.trial_until)}</span>` : '';
-  $('#shopTier').innerHTML = FREE ? `<span>Alle Funktionen sind kostenlos – mit deinem eigenen Logo. Nur KI-Bilder brauchen Credits.</span>${ext.length ? ` <span class="small muted">+ ${esc(ext.join(', '))}</span>` : ''}${trial}${mine.length ? '' : ' <button class="btn primary" data-free style="margin-left:8px">Kostenlos starten</button>'}`
+  $('#shopTier').innerHTML = FREE ? `<span>Die Fotobox-Software ist kostenlos – mit deinem eigenen Logo auf der Fotobox. KI-Bilder brauchen Credits, das Plus-Paket ist freiwillig.</span>${ext.length ? ` <span class="small muted">+ ${esc(ext.join(', '))}</span>` : ''}${trial}${mine.length ? '' : ' <button class="btn primary" data-free style="margin-left:8px">Kostenlos starten</button>'}`
     : cur ? `<span>Dein Tarif:</span> <b>${shown === 'test' ? 'Test' : esc(TIER_NAME[shown])}</b>${shown === 'pro' && boxes > 1 ? ` <span class="small muted">· ${boxN(boxes)}</span>` : ''}${ext.length ? ` <span class="small muted">+ ${esc(ext.join(', '))}</span>` : ''}${paid ? '' : ' ' + trialBadge()}${shown === 'test'
       ? '<br><span class="small muted">Nach dem Test läuft deine Fotobox kostenlos weiter (1 Layout, mit Photobox-Memories-Logo).</span>' : ''}`
     : '<span>Du hast noch keine Lizenz. Teste die Software 1 Jahr kostenlos mit allen Funktionen.</span>';
@@ -2248,6 +2267,8 @@ $('#shopCard').addEventListener('click', async e => {
   }
   return buyPlan(e);
 });
+// Klartext des Servers: Bei einem Fehler-Status steckt er in error.context, nicht in data
+const fnError = async (data, error) => data?.error || (error?.context?.json ? (await error.context.json().catch(() => null))?.error : '') || '';
 // Knopf [data-buy] in einer Karte .plan (Tarif, Zusatzfunktion oder Plus-Paket): Rückfrage, dann die Bezahlseite von Stripe
 async function buyPlan(e) {
   const b = e.target.closest('[data-buy]'); if (!b) return;
@@ -2256,14 +2277,15 @@ async function buyPlan(e) {
   if (dev) { dev.value = n; dev.dispatchEvent(new Event('input', { bubbles: true })); }
   b.disabled = true;
   const { data, error } = await sb.functions.invoke('license-shop', { body: { action: 'checkout', plan: c.dataset.plan, devices: n, agb: AGB_V } });
-  if (error || !/^https:\/\/checkout\.stripe\.com\//.test(data?.url || '')) { b.disabled = false; return toast(data?.error || 'Die Bezahlseite konnte nicht geöffnet werden.', 5000); }
+  if (error || !/^https:\/\/checkout\.stripe\.com\//.test(data?.url || '')) { b.disabled = false; return toast(await fnError(data, error) || 'Die Bezahlseite konnte nicht geöffnet werden.', 9000); }
+  try { sessionStorage.setItem('pm.kauf', c.dataset.plan); } catch {} // was gekauft wurde – für die Rückkehr von der Bezahlseite
   location.href = data.url;
 }
 $('#shopPortal').onclick = async () => {
   $('#shopPortal').disabled = true;
   const { data, error } = await sb.functions.invoke('license-shop', { body: { action: 'portal' } });
   $('#shopPortal').disabled = false;
-  if (error || !/^https:\/\/billing\.stripe\.com\//.test(data?.url || '')) return toast(data?.error || 'Die Verwaltung bei Stripe konnte nicht geöffnet werden.', 5000);
+  if (error || !/^https:\/\/billing\.stripe\.com\//.test(data?.url || '')) return toast(await fnError(data, error) || 'Die Verwaltung bei Stripe konnte nicht geöffnet werden.', 5000);
   location.href = data.url;
 };
 // Gutscheincode (SQL 202611050004): verlängert den Test um die Tage des Codes, einmal je Konto
@@ -2312,13 +2334,17 @@ $('#trialGo').onclick = async () => {
   const { error } = await sb.rpc('start_trial');
   $('#trialGo').disabled = false;
   if (error) return toast(error.message, 5000);
-  toast(freeMode() ? 'Dein Test läuft 1 Monat: Fotomosaik, Live-Karikatur und Videonachricht sind freigeschaltet, dazu 20 KI-Credits. Melde dich in der Fotobox mit diesem Konto an.'
+  toast(freeMode() ? 'Dein Test läuft 1 Monat: Fotomosaik und Videonachricht sind freigeschaltet. Melde dich in der Fotobox mit diesem Konto an.'
     : 'Dein Test läuft 1 Jahr: alle Fotobox-Funktionen und alle Zusatzfunktionen sind freigeschaltet. Melde dich in der Fotobox mit diesem Konto an.', 9000);
   await loadMyTier(); loadLicenses(); loadMyCredits();
 };
 { // Rückkehr von der Bezahlseite (Lizenz)
   const k = new URLSearchParams(location.search).get('lizenz');
-  if (k) { history.replaceState(null, '', location.pathname); setTimeout(() => toast(k === 'ok' ? 'Danke! Die Zahlung ist eingegangen – deine Lizenz wird in wenigen Sekunden freigeschaltet.' : 'Kauf abgebrochen – es wurde nichts berechnet.', 7000), 800);
+  let plus = false; try { plus = /^plus-/.test(sessionStorage.getItem('pm.kauf') || ''); if (k) sessionStorage.removeItem('pm.kauf'); } catch {}
+  if (k === 'ok' && plus) { // Plus-Paket: gleich zur Karte und warten, bis Stripe die Zahlung gemeldet hat
+    history.replaceState(null, '', location.pathname); plusWait = 'wait';
+    addEventListener('pm-ready', () => pickTarif('plus').then(() => myPlus?.plus ? (plusWait = '', renderPlus()) : plusPaid()), { once: true });
+  } else if (k) { history.replaceState(null, '', location.pathname); setTimeout(() => toast(k === 'ok' ? 'Danke! Die Zahlung ist eingegangen – deine Lizenz wird in wenigen Sekunden freigeschaltet.' : 'Kauf abgebrochen – es wurde nichts berechnet.', 7000), 800);
     if (k === 'ok') setTimeout(() => me && Promise.all([loadLicenses(), loadMyTier(), loadMyPlus()]).then(() => { loadShop(); loadStorage(); }), 6000); } // loadShop: auch gebuchte Zusatzfunktionen neu
 }
 // Verwaltung: Tarife pflegen
