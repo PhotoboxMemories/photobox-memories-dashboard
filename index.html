@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261225-4';</script>
+<script>window.I18N_V = '20261226-1';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
@@ -363,6 +363,7 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
               <li><b>25 GB Speicher</b> <span>für deine Online-Galerien statt 5 GB.</span></li>
               <li><b>Löschen, wann du willst:</b> <span>Fotos bleiben 1 Monat, 3 Monate, 6 Monate oder 1 Jahr online – das stellst du selbst ein.</span></li>
             </ul>
+            <p class="small muted" style="margin:0 0 12px">Gäste können ihr Foto auf deinen Seiten auch als Tasse oder Mauspad bestellen. Verkäufer ist Photobox Memories.</p>
             <div id="plusState"></div>
             <p class="small muted" style="margin:6px 0 0"><a href="agb.html" target="_blank" rel="noopener">AGB</a> · <span>Nur für Unternehmer. Alle Preise zzgl. USt. Das Plus-Paket verlängert sich automatisch und ist jederzeit zum Ende der Laufzeit kündbar.</span></p>
           </div>
@@ -2082,7 +2083,7 @@ let shop = { plans: [], ready: false, addons: [] }, shopBill = 'month';
 const PER = { month: 'pro Monat', year: 'pro Jahr', once: 'einmalig' };
 const TIER_NAME = { free: 'Kostenlos', basis: 'Basis', pro: 'Fotobox' };
 // AGB-Fassung, die der Kunde vor dem Kauf bestätigt – gleich in supabase/functions/license-shop (sonst lehnt der Server den Kauf ab)
-const AGB_V = '2026-12-25';
+const AGB_V = '2026-12-26';
 // Karten der Preisübersicht. Preise und Kauf kommen aus der Tabelle plans (Kennung <tarif>-monat bzw. -jahr); solange ein Tarif
 // noch nicht eingeschaltet ist, zeigt die Karte den geplanten Preis und „bald buchbar“. Fotobox-Abo (Betreiber 05.11.2026): ein Preis
 // für beliebig viele Fotoboxen, 10 € im Monat oder 100 € im Jahr. devices_included >= FLAT_DEVICES bedeutet „beliebig viele“.
