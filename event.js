@@ -638,9 +638,11 @@
     // Fotomosaik und Live-Karikatur nur mit Freigabe des Betreibers (Verwaltung → Lizenzen → „Freigaben“); ohne Freigabe
     // zeigt der Menüpunkt ein Schloss und die Seite nur einen Hinweis statt der Einstellungen
     const allowed = k => !ctx.extra || ctx.extra(k), LOCKS = { mosaic: 'mosaic', cari: 'caricature', videomsg: 'videomsg' };
-    const lockedPage = (title, text) => `<h1>${title} 🔒</h1><div class="card" style="background:#FFFAEA;max-width:640px">
-      <b>Diese Funktion ist für Ihr Konto noch nicht freigeschaltet.</b><p style="margin:10px 0">${text}</p>
-      <p style="margin:0;color:#6b6b78">Zum Freischalten melden Sie sich bitte bei Photobox Memories.</p></div>`;
+    const lockedPage = (title, text, k, plan) => `<h1>${title} 🔒</h1><div class="card" style="background:#FFFAEA;max-width:640px">
+      <b>Diese Funktion ist für dein Konto noch nicht freigeschaltet.</b><p style="margin:10px 0">${text}</p>
+      ${ctx.addonSale?.(k) ? `<p style="margin:0 0 12px;color:#6b6b78">Du kannst sie monatlich dazubuchen. Sie gilt dann für alle Fotoboxen deines Kontos.</p>
+      <button class="btn pri" data-a="tarife" data-pick="${plan}">Ansehen und buchen</button>`
+        : '<p style="margin:0;color:#6b6b78">Zum Freischalten melde dich bitte bei Photobox Memories.</p>'}</div>`;
     // Tarif (ctx.tier aus my_tier: 'free' | 'basis' | 'pro'; ohne Angabe wie Pro): diese Seiten und Teile gibt es erst ab Pro
     const pro = () => !ctx.tier || ctx.tier() === 'pro', freeTier = () => !!ctx.tier && ctx.tier() === 'free';
     const PRO_PAGES = { fx: 'Filter & Effekte', bg: 'Hintergrund entfernen', voice: 'Virtueller Berater', survey: 'Umfrage & Haftungsausschluss' };
@@ -820,7 +822,7 @@
     });
     $(root, '.navshade').addEventListener('click', () => root.classList.remove('navopen'));
     // Hilfe-Suche (hilfe.js, dieselbe wie in der Fotobox): Stichwort eintippen → wie man es einstellt, „Hingehen“ öffnet die Seite
-    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261225-9'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261227-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const closeEditor = () => close(); // Editor schließen (für Themen auf den Hauptseiten, z. B. „Meine Lizenzen“)
     async function openHelp() {
       try { await helpLib(); } catch { return ctx.toast('Die Hilfe konnte nicht geladen werden.'); }
@@ -1046,7 +1048,7 @@
     });
     main.addEventListener('dragend', () => { dragLay = ''; main.querySelectorAll('.lay.drop').forEach(n => n.classList.remove('drop')); });
     main.addEventListener('click', async e => {
-      if (e.target.closest('[data-a="tarife"]')) { await closeEditor(); G.showTarife?.(); return; } // Meine Lizenzen → Tarife und Preise
+      const tb = e.target.closest('[data-a="tarife"]'); if (tb) { await closeEditor(); G.showTarife?.(tb.dataset.pick); return; } // Meine Lizenzen → Tarife und Preise
       const pa = e.target.closest('[data-a]')?.dataset.a;
       if (PRO_ACTIONS.includes(pa) && !pro()) { ctx.toast('Eigene Vorlagen, Bildschirme und Startvideos gibt es ab dem Tarif Pro.', 5000); return; }
       // Virtueller Berater: Animationen wählen/entfernen, eigene Dateien hochladen/entfernen
@@ -2463,7 +2465,7 @@
             ${c.on ? '' : '<p style="margin:8px 0 0;color:#c98a00;font-size:13px">Zum Ausprobieren oben die Live-Karikatur einschalten.</p>'}</div>`;
       },
       videomsg() { // Zusatzfunktion: Gäste scannen den QR-Code auf dem Startbildschirm und nehmen mit dem eigenen Handy eine Videonachricht auf
-        if (!allowed('videomsg')) return lockedPage('Videonachricht', 'Gäste scannen einen QR-Code auf dem Startbildschirm der Fotobox und hinterlassen mit ihrem eigenen Handy eine Videonachricht (bis 30 Sekunden). Die Videos erscheinen in der Galerie des Events.');
+        if (!allowed('videomsg')) return lockedPage('Videonachricht', 'Gäste scannen einen QR-Code auf dem Startbildschirm der Fotobox und hinterlassen mit ihrem eigenen Handy eine Videonachricht (bis 30 Sekunden). Die Videos erscheinen in der Galerie des Events.', 'videomsg', 'videonachricht-monat');
         const V = S.x.videomsg, link = (location.origin + location.pathname).replace(/[^/]*$/, '') + 'nachricht.html?e=' + ev.id + '&l=' + (S.x.lang?.guest || window.PM_LANG || 'de');
         const pos = { br: 'right:4%;bottom:6%', bl: 'left:4%;bottom:6%', tr: 'right:4%;top:6%', tl: 'left:2.2%;top:31%' }[V.pos] || 'left:2.2%;top:31%', k = { s: .8, m: 1, l: 1.25 }[V.size] || 1;
         const card = `<div style="position:absolute;${pos};width:${17 * k}%;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;color:#1D1D1B;border:${2.5 * k}px solid ${esc(S.accent || '#F7C838')};border-radius:${9 * k}px;padding:${5 * k}px;box-shadow:0 6px 20px rgba(0,0,0,.45);text-align:center">
@@ -2489,7 +2491,7 @@
             <div style="position:absolute;left:50%;bottom:16%;translate:-50% 0;background:#F7C838;color:#1D1D1B;border-radius:999px;padding:4px 14px;font:600 11px Fredoka,system-ui,sans-serif">${esc(S.startText || 'Tippen zum Starten')}</div>${card}</div></div></div></div>`;
       },
       mosaic() {
-        if (!allowed('mosaic')) return lockedPage('Fotomosaik', 'Viele Gästefotos ergeben zusammen ein großes Bild – live auf dem Bildschirm und als Klebewand mit nummerierter Tafel.');
+        if (!allowed('mosaic')) return lockedPage('Fotomosaik', 'Viele Gästefotos ergeben zusammen ein großes Bild – live auf dem Bildschirm und als Klebewand mit nummerierter Tafel.', 'mosaic', 'mosaik-monat');
         const c = Mosaic.normalize(S.x.mosaic);
         const cmIn = (p, v, min, max, step) => `<input type="number" data-s="x.mosaic.${p}" data-num="1" min="${min}" max="${max}" step="${step}" value="${v}" style="width:110px">`;
         return `${titleSw('Fotomosaik', 'x.mosaic.on')}<div class="cols"><div class="left">
