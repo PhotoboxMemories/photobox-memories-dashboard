@@ -1,6 +1,35 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.165": {
+   "date": "2026-12-27",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Du stellst jetzt ein, auf welchem Teil des Blatts der Arm zeichnet – oben frei, unten frei fürs Logo und den Rand. Ein Bild zeigt es sofort, und es gilt für alle Papierfächer gleich.",
+     "Der Arm fährt jetzt flüssig in einem Zug von einem Papierfach zum nächsten."
+    ],
+    "en": [
+     "Drawing robot: you can now set which part of the sheet the arm draws on – free at the top, free at the bottom for the logo, and the margin. A picture shows it right away, and it applies equally to all paper trays.",
+     "The arm now moves smoothly from one paper tray to the next in a single motion."
+    ],
+    "tr": [
+     "Çizim robotu: Kolun kâğıdın hangi bölümüne çizeceğini artık sen ayarlarsın – üstte boşluk, altta logo için boşluk ve kenar payı. Bir resim bunu hemen gösterir ve ayar tüm kâğıt yuvaları için aynıdır.",
+     "Kol artık bir kâğıt yuvasından diğerine tek seferde akıcı şekilde gider."
+    ],
+    "es": [
+     "Robot dibujante: ahora ajustas en qué parte de la hoja dibuja el brazo: libre arriba, libre abajo para el logotipo y el margen. Una imagen lo muestra enseguida y se aplica igual a todas las bandejas de papel.",
+     "El brazo pasa ahora de una bandeja de papel a la siguiente con un solo movimiento fluido."
+    ],
+    "fr": [
+     "Robot dessinateur : tu règles maintenant sur quelle partie de la feuille le bras dessine – libre en haut, libre en bas pour le logo, et la marge. Une image le montre aussitôt, et le réglage est le même pour tous les bacs à papier.",
+     "Le bras passe maintenant d’un bac à papier à l’autre d’un seul mouvement fluide."
+    ],
+    "it": [
+     "Robot disegnatore: ora imposti su quale parte del foglio disegna il braccio – libero in alto, libero in basso per il logo e il margine. Un’immagine lo mostra subito e vale allo stesso modo per tutti i vani carta.",
+     "Il braccio ora passa da un vano carta all’altro con un unico movimento fluido."
+    ]
+   }
+  },
   "1.18.164": {
    "date": "2026-12-27",
    "notes": {
