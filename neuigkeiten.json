@@ -1,6 +1,41 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.163": {
+   "date": "2026-12-27",
+   "notes": {
+    "de": [
+     "Mehrere Papierfächer am Zeichenroboter, jetzt viel übersichtlicher: Ein Bild zeigt alle Fächer von oben – antippen und jedes Fach einzeln einmessen, drehen und die Stifthöhe einstellen.",
+     "Du bestimmst, womit der Arm anfängt: links, in der Mitte oder rechts.",
+     "„Alle Fächer abfahren“ zeigt dir auf einen Tipp, ob jedes Blatt richtig sitzt."
+    ],
+    "en": [
+     "Several paper trays for the drawing robot, now much clearer: a picture shows all trays from above – tap one and calibrate, rotate and set the pen height for each tray separately.",
+     "You decide where the arm starts: on the left, in the middle or on the right.",
+     "“Trace all trays” shows you with one tap whether every sheet is in the right place."
+    ],
+    "tr": [
+     "Çizim robotunda birden fazla kâğıt yuvası artık çok daha anlaşılır: Bir resim tüm yuvaları yukarıdan gösterir – dokun ve her yuvayı ayrı ayrı ölç, döndür ve kalem yüksekliğini ayarla.",
+     "Kolun nereden başlayacağını sen belirlersin: solda, ortada veya sağda.",
+     "“Tüm yuvaların kenarını göster” her kâğıdın doğru yerde olup olmadığını tek dokunuşla gösterir."
+    ],
+    "es": [
+     "Varias bandejas de papel en el robot dibujante, ahora mucho más claro: una imagen muestra todas las bandejas desde arriba; toca una y calibra, gira y ajusta la altura del lápiz de cada bandeja por separado.",
+     "Tú decides por dónde empieza el brazo: izquierda, centro o derecha.",
+     "«Recorrer todas las bandejas» te muestra con un toque si cada hoja está en su sitio."
+    ],
+    "fr": [
+     "Plusieurs bacs à papier pour le robot dessinateur, bien plus clair : une image montre tous les bacs vus du dessus – touche un bac et règle séparément son calibrage, sa rotation et la hauteur du stylo.",
+     "Tu décides par où le bras commence : à gauche, au milieu ou à droite.",
+     "« Parcourir tous les bacs » te montre d’un simple toucher si chaque feuille est bien placée."
+    ],
+    "it": [
+     "Più vani carta per il robot disegnatore, ora molto più chiaro: un’immagine mostra tutti i vani dall’alto – toccane uno e regola separatamente calibrazione, rotazione e altezza della penna.",
+     "Decidi tu da dove inizia il braccio: a sinistra, al centro o a destra.",
+     "«Percorri tutti i vani» ti mostra con un tocco se ogni foglio è al posto giusto."
+    ]
+   }
+  },
   "1.18.162": {
    "date": "2026-12-27",
    "notes": {
