@@ -1,6 +1,47 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.162": {
+   "date": "2026-12-27",
+   "notes": {
+    "de": [
+     "Foto-Seite ohne Internet neu gestaltet: Laden Gäste ihr Foto über „WLAN für Gäste“, sehen sie ein großes Bild, einen klaren Knopf zum Speichern und dieselbe Werbung wie auf der Online-Foto-Seite.",
+     "Gäste sehen ihr Foto dort auch auf Tasse und Mauspad und speichern sich mit einem Tipp den Link, um später zu Hause zu bestellen.",
+     "Fotomosaik und Videonachricht einzeln dazubuchen: je 5 € im Monat, im Online-Dashboard unter „Meine Lizenzen“.",
+     "Zeichenroboter im Dashboard aufgeräumt: Themen antippen, eigene Themen in wenigen Feldern anlegen und die Vorschau direkt daneben sehen."
+    ],
+    "en": [
+     "Redesigned photo page without internet: when guests load their photo via “Wi-Fi for guests”, they see a large picture, a clear save button and the same advertising as on the online photo page.",
+     "Guests also see their photo on a mug and a mouse pad there and save the link with one tap to order later at home.",
+     "Add photo mosaic and video message individually: €5 per month each, in the online dashboard under “My licences”.",
+     "Drawing robot tidied up in the dashboard: tap themes, create your own themes with just a few fields and see the preview right next to them."
+    ],
+    "tr": [
+     "İnternetsiz fotoğraf sayfası yenilendi: Misafirler fotoğraflarını “Misafirler için Wi-Fi” ile açtığında büyük bir resim, net bir kaydet düğmesi ve çevrim içi fotoğraf sayfasındaki reklamın aynısını görür.",
+     "Misafirler fotoğraflarını orada kupa ve mouse pad üzerinde de görür ve daha sonra evden sipariş vermek için bağlantıyı tek dokunuşla kaydeder.",
+     "Fotoğraf mozaiği ve video mesajı ayrı ayrı ekle: her biri ayda 5 €, çevrim içi panelde “Lisanslarım” altında.",
+     "Paneldeki çizim robotu sayfası sadeleşti: Temalara dokun, birkaç alanla kendi temanı oluştur ve önizlemeyi hemen yanında gör."
+    ],
+    "es": [
+     "Página de fotos sin internet con nuevo diseño: cuando los invitados abren su foto con «Wi-Fi para invitados», ven una imagen grande, un botón claro para guardarla y la misma publicidad que en la página de fotos en línea.",
+     "Los invitados también ven allí su foto en una taza y una alfombrilla, y guardan el enlace con un toque para pedir más tarde desde casa.",
+     "Añade el mosaico de fotos y el mensaje de vídeo por separado: 5 € al mes cada uno, en el panel en línea, en «Mis licencias».",
+     "El robot dibujante, más ordenado en el panel: toca los temas, crea los tuyos con pocos campos y mira la vista previa justo al lado."
+    ],
+    "fr": [
+     "Page photo sans internet repensée : quand les invités ouvrent leur photo via « Wi-Fi pour les invités », ils voient une grande image, un bouton clair pour l’enregistrer et la même publicité que sur la page photo en ligne.",
+     "Les invités y voient aussi leur photo sur une tasse et un tapis de souris, et enregistrent le lien d’un simple toucher pour commander plus tard à la maison.",
+     "Ajoute la mosaïque photo et le message vidéo séparément : 5 € par mois chacun, dans le tableau de bord en ligne sous « Mes licences ».",
+     "Robot dessinateur plus clair dans le tableau de bord : touche les thèmes, crée les tiens en quelques champs et vois l’aperçu juste à côté."
+    ],
+    "it": [
+     "Pagina delle foto senza internet rinnovata: quando gli ospiti aprono la foto tramite «Wi-Fi per gli ospiti», vedono un’immagine grande, un pulsante chiaro per salvarla e la stessa pubblicità della pagina foto online.",
+     "Lì gli ospiti vedono la loro foto anche su una tazza e un tappetino per il mouse e salvano il link con un tocco per ordinare più tardi da casa.",
+     "Aggiungi mosaico fotografico e videomessaggio singolarmente: 5 € al mese ciascuno, nella dashboard online in «Le mie licenze».",
+     "Robot disegnatore più ordinato nella dashboard: tocca i temi, crea i tuoi con pochi campi e guarda l’anteprima subito accanto."
+    ]
+   }
+  },
   "1.18.161": {
    "date": "2026-12-25",
    "notes": {
