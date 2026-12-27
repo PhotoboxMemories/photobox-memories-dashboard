@@ -1,6 +1,41 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.164": {
+   "date": "2026-12-27",
+   "notes": {
+    "de": [
+     "Der Papierhalter mit 3 Fächern für den Zeichenroboter ist da – mit oder ohne Feder. Die Fotobox führt dich in 6 einfachen Schritten durch die Einrichtung.",
+     "Die Seite „Zeichenroboter“ ist aufgeräumt: Papier, Zeichnung, Gäste & iPad und alle Zeichnungen haben jetzt eigene Reiter.",
+     "Eine Zeichnung lässt sich jetzt jederzeit am Bildschirm abbrechen – auch während die KI noch rechnet."
+    ],
+    "en": [
+     "The paper holder with 3 trays for the drawing robot is here – with or without a spring. The photo booth guides you through the setup in 6 easy steps.",
+     "The “Drawing robot” page is tidied up: paper, drawing, guests & iPad and all drawings now have their own tabs.",
+     "You can now cancel a drawing on the screen at any time – even while the AI is still working."
+    ],
+    "tr": [
+     "Çizim robotu için 3 yuvalı kâğıt tutucu geldi – yaylı veya yaysız. Fotoğraf kabini kurulumda seni 6 kolay adımda yönlendirir.",
+     "“Çizim robotu” sayfası düzenlendi: Kâğıt, çizim, misafirler ve iPad ile tüm çizimler artık ayrı sekmelerde.",
+     "Bir çizimi artık ekrandan istediğin zaman iptal edebilirsin – yapay zekâ hâlâ çalışırken bile."
+    ],
+    "es": [
+     "Ya está aquí el soporte de papel con 3 bandejas para el robot dibujante, con o sin muelle. El fotomatón te guía por la configuración en 6 pasos sencillos.",
+     "La página «Robot dibujante» está ordenada: papel, dibujo, invitados y iPad y todos los dibujos tienen ahora su propia pestaña.",
+     "Ahora puedes cancelar un dibujo en la pantalla en cualquier momento, incluso mientras la IA sigue trabajando."
+    ],
+    "fr": [
+     "Le support papier à 3 bacs pour le robot dessinateur est arrivé, avec ou sans ressort. Le photobooth te guide dans la configuration en 6 étapes simples.",
+     "La page « Robot dessinateur » est bien rangée : papier, dessin, invités et iPad et tous les dessins ont maintenant leur propre onglet.",
+     "Tu peux maintenant annuler un dessin à l’écran à tout moment, même pendant que l’IA travaille encore."
+    ],
+    "it": [
+     "È arrivato il portacarta con 3 vani per il robot disegnatore, con o senza molla. Il photobooth ti guida nella configurazione in 6 semplici passaggi.",
+     "La pagina «Robot disegnatore» è più ordinata: carta, disegno, ospiti e iPad e tutti i disegni hanno ora una scheda propria.",
+     "Ora puoi annullare un disegno sullo schermo in qualsiasi momento, anche mentre l’IA sta ancora lavorando."
+    ]
+   }
+  },
   "1.18.163": {
    "date": "2026-12-27",
    "notes": {
