@@ -1,6 +1,41 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.166": {
+   "date": "2026-12-27",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Das Einmessen ist jetzt ganz einfach. Jedes Papierfach hat eine eigene Zeile, und die Fotobox führt dich in 5 kurzen Schritten durch – mit einem großen Knopf pro Schritt.",
+     "Passt der Rand nicht genau? Mit den Pfeilen verschiebst du ihn, und der Arm zeigt es dir sofort.",
+     "Die Nummern der Papierfächer kannst du jetzt selbst ändern: einfach die Fächer im Bild der Reihe nach antippen."
+    ],
+    "en": [
+     "Drawing robot: calibrating is now really easy. Each paper tray has its own row, and the photo booth guides you through 5 short steps – with one big button per step.",
+     "The edge doesn’t fit exactly? Move it with the arrows and the arm shows you right away.",
+     "You can now change the numbers of the paper trays yourself: just tap the trays in the picture one after the other."
+    ],
+    "tr": [
+     "Çizim robotu: Ayarlama artık çok kolay. Her kâğıt yuvasının kendi satırı var ve fotoğraf kabini seni 5 kısa adımda yönlendirir – her adımda tek büyük düğme.",
+     "Kenar tam uymuyor mu? Oklarla kaydırırsın, kol sana hemen gösterir.",
+     "Kâğıt yuvalarının numaralarını artık kendin değiştirebilirsin: Resimdeki yuvalara sırayla dokunman yeterli."
+    ],
+    "es": [
+     "Robot dibujante: calibrar ahora es muy fácil. Cada bandeja de papel tiene su propia línea y el fotomatón te guía en 5 pasos cortos, con un botón grande por paso.",
+     "¿El borde no encaja del todo? Muévelo con las flechas y el brazo te lo muestra enseguida.",
+     "Ahora puedes cambiar tú mismo los números de las bandejas de papel: solo tienes que pulsar las bandejas en la imagen una tras otra."
+    ],
+    "fr": [
+     "Robot dessinateur : le calibrage est maintenant très simple. Chaque bac à papier a sa propre ligne et la borne te guide en 5 étapes courtes – avec un seul grand bouton par étape.",
+     "Le bord n’est pas tout à fait bon ? Déplace-le avec les flèches, le bras te le montre aussitôt.",
+     "Tu peux maintenant changer toi-même les numéros des bacs à papier : touche simplement les bacs sur l’image l’un après l’autre."
+    ],
+    "it": [
+     "Robot disegnatore: calibrare ora è facilissimo. Ogni vano carta ha la sua riga e la photobox ti guida in 5 brevi passi, con un grande pulsante per ogni passo.",
+     "Il bordo non combacia del tutto? Spostalo con le frecce e il braccio te lo mostra subito.",
+     "Ora puoi cambiare tu stesso i numeri dei vani carta: basta toccare i vani nell’immagine uno dopo l’altro."
+    ]
+   }
+  },
   "1.18.165": {
    "date": "2026-12-27",
    "notes": {
