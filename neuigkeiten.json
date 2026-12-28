@@ -1,6 +1,59 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.170": {
+   "date": "2026-12-28",
+   "notes": {
+    "de": [
+     "Zeichenroboter: Das „Tempo des Arms“ wirkt jetzt richtig. Mit „Ultra“ ist eine Zeichnung deutlich schneller fertig, „Ruhig“ zeichnet weiter am saubersten.",
+     "Von einem Papierfach zum nächsten fährt der Arm jetzt zügiger.",
+     "Neu: Jedes Papierfach hat einen Schalter. Fächer, die du nicht brauchst, schaltest du mit einem Tipp aus.",
+     "Neu: Die Stifthöhe stellst du für jedes Fach einzeln und frei ein – mit dem Regler oder als Zahl. Auch wie weit der Stift zwischen zwei Strichen abhebt.",
+     "Neuer Tanz: Wenn niemand zeichnet, malt der Arm jetzt weiche, runde Figuren in die Luft – eine Acht, ein Herz, einen Kreis.",
+     "Eigene Themen mit Produkt: Das Produkt lässt die Gesichter der Gäste jetzt immer frei."
+    ],
+    "en": [
+     "Drawing robot: The arm speed setting now really makes a difference. With “Ultra” a drawing is finished much sooner, “Calm” still draws the cleanest lines.",
+     "The arm now moves faster from one paper tray to the next.",
+     "New: Every paper tray has a switch. Turn off trays you don’t need with one tap.",
+     "New: Set the pen height freely for each tray – with the slider or as a number. You can also set how far the pen lifts between two strokes.",
+     "New dance: When nobody is drawing, the arm now paints soft, round shapes in the air – a figure eight, a heart, a circle.",
+     "Your own themes with a product: The product now always leaves the guests’ faces clear."
+    ],
+    "tr": [
+     "Çizim robotu: Kolun hız ayarı artık gerçekten fark yaratıyor. “Ultra” ile çizim çok daha çabuk biter, “Sakin” en temiz çizgileri çizmeye devam eder.",
+     "Kol artık bir kâğıt yuvasından diğerine daha hızlı geçiyor.",
+     "Yeni: Her kâğıt yuvasının bir düğmesi var. İhtiyacın olmayan yuvaları tek dokunuşla kapat.",
+     "Yeni: Kalem yüksekliğini her yuva için ayrı ve serbestçe ayarla – kaydırıcıyla veya sayı olarak. Kalemin iki çizgi arasında ne kadar kalkacağını da.",
+     "Yeni dans: Kimse çizdirmiyorken kol artık havaya yumuşak, yuvarlak şekiller çiziyor – bir sekiz, bir kalp, bir daire.",
+     "Ürünlü kendi temaların: Ürün artık misafirlerin yüzlerini her zaman açık bırakır."
+    ],
+    "es": [
+     "Robot dibujante: la velocidad del brazo ahora se nota de verdad. Con «Ultra» el dibujo termina mucho antes, «Tranquilo» sigue dando las líneas más limpias.",
+     "El brazo pasa ahora más rápido de una bandeja de papel a la siguiente.",
+     "Nuevo: cada bandeja de papel tiene un interruptor. Desactiva con un toque las que no necesites.",
+     "Nuevo: ajusta libremente la altura del bolígrafo en cada bandeja, con el control deslizante o con un número. También cuánto se levanta entre dos trazos.",
+     "Nuevo baile: cuando nadie dibuja, el brazo traza en el aire figuras suaves y redondas: un ocho, un corazón, un círculo.",
+     "Tus propios temas con producto: el producto ya siempre deja libres las caras de los invitados."
+    ],
+    "fr": [
+     "Robot dessinateur : le réglage de vitesse du bras fait maintenant une vraie différence. Avec « Ultra », un dessin est terminé bien plus vite, « Calme » donne toujours les traits les plus propres.",
+     "Le bras passe maintenant plus vite d’un bac à papier à l’autre.",
+     "Nouveau : chaque bac à papier a un interrupteur. Désactive d’un geste ceux dont tu n’as pas besoin.",
+     "Nouveau : règle librement la hauteur du stylo pour chaque bac, avec le curseur ou en chiffres. Et aussi la hauteur à laquelle il se lève entre deux traits.",
+     "Nouvelle danse : quand personne ne dessine, le bras trace dans l’air des formes douces et rondes : un huit, un cœur, un cercle.",
+     "Tes propres thèmes avec produit : le produit laisse maintenant toujours les visages des invités dégagés."
+    ],
+    "it": [
+     "Robot disegnatore: la velocità del braccio ora si nota davvero. Con “Ultra” un disegno è pronto molto prima, “Calmo” continua a fare le linee più pulite.",
+     "Il braccio passa ora più velocemente da un vano della carta all’altro.",
+     "Novità: ogni vano della carta ha un interruttore. Disattiva con un tocco quelli che non ti servono.",
+     "Novità: regola liberamente l’altezza della penna per ogni vano, con il cursore o con un numero. Anche quanto si solleva tra due tratti.",
+     "Nuovo ballo: quando nessuno disegna, il braccio traccia nell’aria figure morbide e rotonde: un otto, un cuore, un cerchio.",
+     "I tuoi temi con prodotto: il prodotto ora lascia sempre liberi i volti degli ospiti."
+    ]
+   }
+  },
   "1.18.169": {
    "date": "2026-12-28",
    "notes": {
