@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Zeichnung">
 <meta name="theme-color" content="#0e0e0d">
 <title>Zeichnung</title>
-<script>window.I18N_V = '20261227-11';</script>
+<script>window.I18N_V = '20261228-7';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache: ?l=… (von der Fotobox), sonst gemerkt, sonst die des iPads
 (function () { var q = new URLSearchParams(location.search).get('l'), m = ''; try { m = localStorage.getItem('pm_draw_lang') || ''; } catch (e) {}
@@ -243,6 +243,8 @@
   const WHY = { 'Ereignis nicht gestartet': 'Für das Team: An der Fotobox das Ereignis starten (Startbildschirm des Ereignisses) – dann ist der Roboter bereit.',
     'kein Ereignis gewählt': 'Für das Team: An der Fotobox ein Ereignis wählen und starten.',
     'Zeichnung für Gäste ist aus': 'Für das Team: Im Ereignis ist der Zeichenroboter aus: Dashboard → Ereignis → Zeichenroboter → „Zeichenroboter aktivieren“ einschalten.',
+    'Arm nicht gestartet': 'Für das Team: An der Fotobox Einstellungen → Extras → Zeichenroboter → „Start“ drücken.',
+    'Papierhalter nicht eingerichtet': 'Für das Team: An der Fotobox den Papierhalter einrichten: Einstellungen → Extras → Zeichenroboter.',
     'Arm nicht bereit': 'Für das Team: Der Arm antwortet nicht – an der Fotobox prüfen, ob er eingeschaltet und per USB angeschlossen ist.' };
   function pill() {
     const p = $('#pill'), s = state || {}, i = s.info || {}, n = +s.waiting || 0; let cls = '', t;

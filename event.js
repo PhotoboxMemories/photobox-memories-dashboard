@@ -299,6 +299,7 @@
   #ws .rbsearch input:focus{outline:0;border-color:var(--y);box-shadow:0 0 0 3px rgba(247,200,56,.28)}
   #ws .rbchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}#ws .rbchips button{border:0;background:#f0f0f4;border-radius:8px;padding:6px 12px;font:500 13px system-ui,sans-serif;cursor:pointer;color:#3c3c46}
   #ws .rbchips button:hover{background:#e6e6ec}#ws .rbchips button.on{background:var(--ink);color:#fff}
+  #ws .rbdirs{margin:0 0 12px}#ws .rbchips .dir{display:inline-flex;align-items:center;gap:6px}#ws .rbchips .dir small{opacity:.65;font:inherit}
   #ws .rbchecks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}#ws .rbchecks label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:13.5px}#ws .rbchecks input,#ws .rbcheck input{width:18px;height:18px;accent-color:#F7C838;flex:none;margin:0}
   #ws .rbcol{border:1px solid var(--line);border-radius:14px;background:#f8f8fa;display:flex;flex-direction:column;min-width:0;padding:14px 0 0 14px}
   #ws .rbcol h3{margin:0;padding:0 14px 10px 0;min-height:46px;font:600 16px Fredoka,system-ui,sans-serif;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}#ws .rbcol h3 small{display:block;font:400 12.5px/1.3 system-ui,sans-serif;color:var(--muted)}
@@ -316,7 +317,7 @@
   #ws .rbstyles{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}#ws .rbstyle{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;padding:6px 6px 9px;cursor:pointer;font:inherit;color:inherit;text-align:center}
   #ws .rbstyle:hover{border-color:#b9b9c4}#ws .rbstyle.on{border-color:var(--y);box-shadow:0 0 0 1px var(--y);background:#FFFDF3}#ws .rbstyle .pic{display:block;width:100%;aspect-ratio:4/5;border-radius:8px;background:#fff center/contain no-repeat;margin-bottom:5px}#ws .rbstyle b{font:600 13.5px/1.25 system-ui,sans-serif}
   #ws .rbstyle .ok{position:absolute;right:7px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--y);display:none;place-items:center}#ws .rbstyle.on .ok{display:grid}
-  #ws .rbown{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 6px;margin-bottom:18px;scrollbar-width:thin}#ws .rbown button{flex:none;display:flex;align-items:center;gap:8px;max-width:210px;height:42px;border:1px solid #dfdfe7;border-radius:10px;background:#fff;padding:0 13px 0 6px;font:500 13.5px system-ui,sans-serif;color:inherit;cursor:pointer}
+  #ws .rbown{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 6px;margin-bottom:18px;scrollbar-width:thin}#ws .rbown button{flex:none;display:flex;align-items:center;gap:8px;max-width:270px;height:42px;border:1px solid #dfdfe7;border-radius:10px;background:#fff;padding:0 13px 0 6px;font:500 13.5px system-ui,sans-serif;color:inherit;cursor:pointer}
   #ws .rbown button i{width:30px;height:32px;border-radius:6px;background:#fff center/contain no-repeat;display:grid;place-items:center;font-style:normal}#ws .rbown button b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ws .rbown button:hover{border-color:#b9b9c4}#ws .rbown .on{border-color:var(--y);background:#FFF8DD}#ws .rbown .new{padding:0 14px;border-style:dashed}
   #ws .rbmake{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:24px;align-items:start}#ws .rbmake .side{position:sticky;top:0}#ws .rbform{display:grid;gap:16px;min-width:0}
   #ws .rbf{position:relative}#ws .rbf>label{position:absolute;left:11px;top:-8px;z-index:1;background:#fff;padding:0 5px;font-size:12px;line-height:16px;color:var(--muted);max-width:calc(100% - 22px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#ws .rbf input,#ws .rbf textarea{display:block}#ws .rbf textarea{resize:vertical}
@@ -822,7 +823,7 @@
     });
     $(root, '.navshade').addEventListener('click', () => root.classList.remove('navopen'));
     // Hilfe-Suche (hilfe.js, dieselbe wie in der Fotobox): Stichwort eintippen → wie man es einstellt, „Hingehen“ öffnet die Seite
-    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261227-9'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261228-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const closeEditor = () => close(); // Editor schließen (für Themen auf den Hauptseiten, z. B. „Meine Lizenzen“)
     async function openHelp() {
       try { await helpLib(); } catch { return ctx.toast('Die Hilfe konnte nicht geladen werden.'); }
@@ -888,7 +889,7 @@
 
     main.addEventListener('input', e => {
       if (e.target.matches?.('[data-rbq]')) { rbq = e.target.value.trim().toLowerCase(); rbFilter(); return; }
-      if (/^x\.robot\.custom\.\d+\./.test(e.target.dataset?.s || '')) setTimeout(() => { const w = main.querySelector('.rblong'), c = (S.x.robot.custom || [])[+e.target.dataset.s.split('.')[3]]; if (w && c) w.hidden = !rbLong(c); }); // erst nach dem Speichern unten
+      if (/^x\.robot\.custom\.\d+\./.test(e.target.dataset?.s || '')) { clearTimeout(rbLongT); rbLongT = setTimeout(() => { const w = main.querySelector('.rblong'), c = (S.x.robot.custom || [])[+e.target.dataset.s.split('.')[3]]; if (w && c) w.hidden = !rbLong(c); }, 300); } // erst nach dem Speichern unten
       if (/^x\.robot\.custom\.\d+\.name$/.test(e.target.dataset?.s || '')) { const b = main.querySelector('.rbown .on b'); if (b) { if (e.target.value) b.setAttribute('translate', 'no'); else b.removeAttribute('translate'); b.textContent = e.target.value || 'Eigenes Thema'; } }
       const t = e.target, p = t.dataset.s;
       if (t.dataset.langl) { // angebotene Gästesprachen (mindestens die Standardsprache)
@@ -929,14 +930,17 @@
       if (t.type === 'radio' || p === 'startDisplay' || p === 'askCopies' || p === 'x.caricature.on' || p === 'x.ai.only' || p === 'x.robot.cut' || p === 'x.robot.enabled' || p === 'x.robot.guestPick' || p === 'x.robot.random' || /^x\.robot\.custom\.\d+\.base$/.test(p) || p === 'x.ai.logo.on' || p === 'x.ai.logo.mode' || p === 'x.ai.logo.pos' || p === 'x.ai.logo.size' || p === 'x.tasks.on' || t.dataset.rerender || (p.startsWith('x.videomsg.') && t.tagName === 'SELECT')) render();
     });
     let tapDown = false; main.addEventListener('pointerdown', () => { tapDown = true; const up = () => { tapDown = false; removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); }; addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); }, true);
+    // Nach dem Verlassen eines Textfelds: erst neu zeichnen, wenn der Klick auf den nächsten Knopf durch ist, und das Feld, in dem der Kunde inzwischen steht, behält den Cursor
+    const neuDanach = () => { const neu = () => setTimeout(() => { const a = document.activeElement, id = main.contains(a) ? a.id : '', pos = id ? a.selectionStart : null; render(); const n = id && document.getElementById(id); if (n) { n.focus({ preventScroll: true }); try { n.setSelectionRange(pos, pos); } catch {} } }); if (tapDown) addEventListener('pointerup', neu, { once: true }); else neu(); };
     main.addEventListener('change', e => {
       const t = e.target;
       if (t.dataset.e) { E[t.dataset.e] = t.value; renderNav(); save(); }
       if (t.dataset.sub) { sub[t.dataset.sub] = t.value; render(); }
       // Schalter auf der Übersicht ändern auch den Link-Text und den Hinweis in der Galerie
+      if (/^x\.robot\.custom\.\d+\.dir$/.test(t.dataset.s || '') && t.value !== t.defaultValue) { const c = S.x.robot.custom?.[+t.dataset.s.split('.')[3]]; if (c) { c.dir = rbDir(c); if (sub.rbd && !rbInDir(c, sub.rbd)) sub.rbd = c.dir ? 'd:' + c.dir : ''; save(); neuDanach(); } return; }
       if (/^x\.robot\.products\.\d+\.text$/.test(t.dataset.s || '')) { // Vorschau mit dem neuen Namen; das bezahlte Beispiel mit dem alten Namen passt nicht mehr
         const p = S.x.robot.products[+t.dataset.s.split('.')[3]]; if (p?.thumb) { p.thumb = ''; save(); }
-        if (tapDown) addEventListener('pointerup', () => setTimeout(render), { once: true }); else setTimeout(render); // erst neu zeichnen, wenn der Klick auf den nächsten Knopf durch ist
+        neuDanach();
       }
       if (page === 'dash' && (t.dataset.s === 'x.gallery.link' || t.dataset.s === 'x.share.cloud')) render();
     });
@@ -948,10 +952,15 @@
     let rbg = ''; // gewählte Gruppe (Stichwort-Knopf)
     const RB_GROUPS = { feier: ['Feiern', 'wedding christmas halloween dj rockstar royal dancer birthday newyear carnival oktoberfest easter valentine graduation schoolstart baby bachelorette gala casino disco twenties garden santa sleigh elf'], beruf: ['Berufe', 'chef doctor firefighter police soldier pilot captain craftsman scientist teacher farmer gardener detective nurse paramedic hairdresser mechanic baker waiter barista artist photographer programmer office judge vet electrician trucker'],
       sport: ['Sport', 'football surfer skier racer boxer dancer tennis basketball volleyball handball golf cyclist runner fitness yoga climber skater hockey rider swimmer sailor'], held: ['Helden & Abenteuer', 'superhero astronaut pirate cowboy knight robot angel detective wizard fairy mermaid viking ninja musketeer gladiator egypt dragon explorer adventurer agent magician diver balloon biker camping beach animal'], stil: ['Ohne Verkleidung', 'classic caricature manga comic'], eigen: ['Eigene', ''] };
-    const rbShown = it => (!rbg || (rbg === 'eigen' ? !!it.custom : RB_GROUPS[rbg][1].split(' ').includes(it.id))) && (!rbq || it.kw.includes(rbq));
+    // Ordner der eigenen Themen (custom[].dir, 28.12.2026): nur zum Ordnen im Dashboard, Gäste sehen ihn nicht. sub.rbd: offener Ordner unter „Eigenes Thema“ ('' = alle, '-' = ohne Ordner, sonst 'd:' + Name)
+    const rbDir = c => String(c?.dir || '').trim().replace(/\s+/g, ' ');
+    const rbDirs = () => [...new Set(rbCustom().map(rbDir).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'de'));
+    const rbDirBtn = (a, v, name, on) => `<button class="dir ${on === v ? 'on' : ''}" data-a="${a}" data-v="${esc(v)}">${ICON('folder', 14)}<span translate="no">${esc(name)}</span><small translate="no">${rbCustom().filter(c => rbInDir(c, v)).length}</small></button>`;
+    const rbInDir = (c, d) => !d || (d === '-' ? !rbDir(c) : 'd:' + rbDir(c) === d);
+    const rbShown = it => (!rbg || (rbg.startsWith('d:') ? !!it.custom && 'd:' + it.dir === rbg : rbg === 'eigen' ? !!it.custom : RB_GROUPS[rbg][1].split(' ').includes(it.id))) && (!rbq || it.kw.includes(rbq));
     const rbFilter = () => { let n = 0; main.querySelectorAll('.rbav .rbt[data-rbid]').forEach(b => { const it = rbItem(b.dataset.rbid); b.hidden = !it || !rbShown(it); n += !b.hidden; }); const e = main.querySelector('.rbnone'); if (e) e.hidden = n > 0; };
     // Produkte in der Zeichnung (Seite Zeichenroboter → Produkte): robot-product.js und mini-figur.js sind dieselben Dateien wie in der Fotobox
-    const prodLib = () => G.RobotProduct && G.MiniFigur ? Promise.resolve() : Promise.all(['robot-product.js', 'mini-figur.js'].map(f => new Promise((res, rej) => { const s = document.createElement('script'); s.src = f + '?v=20261225-2'; s.onload = res; s.onerror = () => rej(new Error('Die Seite konnte nicht ganz geladen werden – bitte neu laden.')); document.head.appendChild(s); })));
+    const prodLib = () => G.RobotProduct && G.MiniFigur ? Promise.resolve() : Promise.all(['robot-product.js', 'mini-figur.js'].map(f => new Promise((res, rej) => { const s = document.createElement('script'); s.src = f + '?v=20261228-7'; s.onload = res; s.onerror = () => rej(new Error('Die Seite konnte nicht ganz geladen werden – bitte neu laden.')); document.head.appendChild(s); })));
     const loadImg = (src, cors = false) => new Promise((res, rej) => { const i = new Image(); if (cors) i.crossOrigin = 'anonymous'; i.onload = () => res(i); i.onerror = () => rej(new Error('Das Bild konnte nicht geöffnet werden.')); i.src = src; });
     const rbLogo = p => ['logo', 'sign'].includes(p.place), rbPlace = p => rbLogo(p) ? p.place : rbFast() ? 'front' : p.place, rbPvBg = p => !rbFast() && p.place === 'front' && S.x.robot.bg !== false && ['simple', 'scene', 'mini'].includes(S.x.robot.cut || 'simple'), rbProds = () => (S.x.robot.products || []).filter(p => p && p.id), rbPv = {}, rbPvKey = p => (rbLogo(p) ? p.img + '|' + p.place : p.line) + '|' + (rbFast() ? 'kopf' : p.place) + '|' + (p.size || '') + '|' + (p.text || '') + '|' + rbPvBg(p); // rbPv: sofortige Vorschau für „vor“ und „hinter den Personen“ (ohne KI)
     // Fenster inzwischen geschlossen (die KI braucht bis zu einer Minute)? Dann erst den neuesten Stand holen, sonst überschriebe das Speichern spätere Änderungen
@@ -985,7 +994,7 @@
       try { await prodLib(); const [base, line] = await Promise.all([loadImg(fast ? 'produkte/basis-kopf.jpg?v=2' : rbPvBg(p) ? 'produkte/basis-hg.jpg?v=1' : 'produkte/basis.jpg?v=1'), loadImg(p.line, true)]), cut = G.RobotProduct.cutout(line); rbPv[key] = cut ? G.RobotProduct.stamp(base, cut, place, 2, G.RobotProduct.scale({ ...p, place }), fast, p.text).toDataURL('image/jpeg', .85) : 'err'; } catch { rbPvFail(key, p); }
       if (page === 'robot' && sub.rb === 'prod') render();
     }
-    let rbq = '', rbDrag = null, rbOwnPhoto = '', rbTest = 'paar'; const rbBusy = {}; // rbTest: wer auf der Vorschau zu sehen ist ('paar', '1'–'4', 'eigen')
+    let rbLongT = 0, rbq = '', rbDrag = null, rbOwnPhoto = '', rbTest = 'paar'; const rbBusy = {}; // rbTest: wer auf der Vorschau zu sehen ist ('paar', '1'–'4', 'eigen')
     // rbOwnPhoto: eigenes Testfoto für die Vorschau (nur in diesem Fenster) // Zeichenroboter: Suche, Ziehen, Vorschau in Arbeit
     // Zeichenroboter-Themen (Betreiber 14.11.2026, „Motive auswählen“): Auswahl in fester Reihenfolge, eigene Themen mit Kennung „c…“ dürfen darin stehen.
     // Eigene Themen ohne Eintrag und ohne off gelten als ausgewählt (wie bisher, ans Ende). rbSel() liest, rbSet() schreibt Reihenfolge und off zurück.
@@ -1025,7 +1034,7 @@
     const rbStyleKey = c => rbLookOf(c, rbCutOf(c, S.x.robot)) || 'classic'; // welcher Zeichenstil bei diesem Thema wirklich gilt
     const rbPrevKey = c => rbArea(c) + '|' + rbStyleKey(c); // zu welchem Ausschnitt und Stil die gespeicherte Vorschau gehört
     const rbItem = id => { const t = DRAW_THEMES.find(x => x.id === id); if (t) return { id, name: t.name, icon: t.icon, thumb: rbThumb(rbFast() ? t.kthumb : ['mini', 'simple', 'scene'].includes(S.x.robot.cut || 'simple') ? t.mthumb : t.thumb), kw: (t.name + ' ' + t.kw).toLowerCase() };
-      const c = rbCustom().find(x => x.id === id); return c && { id, name: c.name || 'Eigenes Thema', icon: '✨', thumb: rbThumb(c.thumb), kw: [c.name, c.kw, c.figure, c.scene, c.prompt, 'eigen'].map(v => String(v || '')).join(' ').toLowerCase(), custom: true }; };
+      const c = rbCustom().find(x => x.id === id); return c && { id, name: c.name || 'Eigenes Thema', icon: '✨', thumb: rbThumb(c.thumb), dir: rbDir(c), kw: [c.name, c.dir, c.kw, c.figure, c.scene, c.prompt, 'eigen'].map(v => String(v || '')).join(' ').toLowerCase(), custom: true }; };
     main.addEventListener('dragstart', e => { const b = e.target.closest?.('.rbt[data-rbid]'); if (b) { rbDrag = { id: b.dataset.rbid, from: b.closest('.rbsel') ? 'sel' : 'av' }; e.dataTransfer.effectAllowed = 'move'; } });
     main.addEventListener('dragover', e => { if (!rbDrag) return; const z = e.target.closest?.('.rbsel, .rbav'); if (!z) return; e.preventDefault(); main.querySelectorAll('.rbt.drop').forEach(n => n.classList.remove('drop')); e.target.closest?.('.rbsel .rbt')?.classList.add('drop'); });
     main.addEventListener('drop', e => {
@@ -1097,9 +1106,11 @@
       if (a === 'rb-speed') { S.x.robot.speed = t.dataset.v; save(); render(); return; }
       if (a === 'rb-cut') { if (t.dataset.v !== rbKind()) S.x.robot.cut = t.dataset.v; save(); render(); return; }
       if (a === 'rb-look') { S.x.robot.look = t.dataset.v; save(); render(); return; }
-      if (a === 'rb-cedit') { e.stopPropagation(); sub.rb = 'make'; sub.rbc = t.dataset.id; render(); return; }
-      if (a === 'rb-cadd') { const id = 'c' + Date.now().toString(36); S.x.robot.custom = [...(S.x.robot.custom || []), { id, name: '', base: 'simple', style: rbStyleKey({}), body: '', clothes: '', figure: '', action: '', scene: '', prompt: '', bgMode: '', kw: '' }]; sub.rb = 'make'; sub.rbc = id; rbSet([...rbSel(), id]); return; }
+      if (a === 'rb-dir') { sub.rbd = t.dataset.v; const c = rbCustom().find(x => rbInDir(x, sub.rbd)); if (c && !rbCustom().some(x => x.id === sub.rbc && rbInDir(x, sub.rbd))) sub.rbc = c.id; render(); return; }
+      if (a === 'rb-cedit') { e.stopPropagation(); sub.rb = 'make'; sub.rbc = t.dataset.id; if (!rbInDir(rbCustom().find(x => x.id === sub.rbc), sub.rbd)) sub.rbd = ''; render(); return; }
+      if (a === 'rb-cadd') { const id = 'c' + Date.now().toString(36); S.x.robot.custom = [...(S.x.robot.custom || []), { id, name: '', base: 'simple', style: rbStyleKey({}), body: '', clothes: '', figure: '', action: '', scene: '', prompt: '', bgMode: '', kw: '', ...(sub.rb === 'make' && sub.rbd?.startsWith('d:') ? { dir: sub.rbd.slice(2) } : {}) }]; if (sub.rb !== 'make' || sub.rbd === '-') sub.rbd = ''; sub.rb = 'make'; sub.rbc = id; rbSet([...rbSel(), id]); return; }
       if (a === 'rb-cdel') { const c = (S.x.robot.custom || [])[+t.dataset.i]; if (!c || !await (G.pmConfirm || (async x => confirm(x)))('Dieses Thema wirklich löschen?', 'Löschen')) return;
+        { const l = rbCustom().filter(x => rbInDir(x, sub.rbd)), k = l.findIndex(x => x.id === c.id); sub.rbc = (l[k + 1] || l[k - 1])?.id || ''; } // im offenen Ordner bleiben: Sonst sprang die Ansicht auf das allererste Thema, und der nächste Papierkorb traf einen anderen Ordner
         S.x.robot.custom = (S.x.robot.custom || []).filter(x => x?.id !== c.id); // nach Kennung: Während der Frage kann der Abgleich mit der Fotobox S.x ersetzt haben
         rbSet(rbSel().filter(x => x !== c?.id)); return; }
       if (a === 'rb-padd' || a === 'rb-pline') { // neues Produkt / Strichzeichnung neu erzeugen
@@ -1180,14 +1191,17 @@
           // Genau der Weg der Fotobox (rbLineArt): Vom Foto bekommt die KI nur die Köpfe, der Rest kommt vom Thema. Das ganze Foto nur, wenn es nicht anders
           // geht: „Wie auf dem Foto“, „Nur mein Text“, „Kleidung vom Foto“ oder kein Gesicht gefunden
           await prodLib(); const M = G.MiniFigur, fig = rbQuickFig(c) ? M.quickText(drawPrompt(c)) : '', cut0 = fig ? 'simple' : rbCutOf(c, S.x.robot), look = rbLookOf(c, cut0), cut = look && cut0 === 'bigheads' ? 'simple' : cut0, key = rbPrevKey(c);
-          const pr = G.RobotProduct?.clean(rbProds())[0], logo = pr?.place === 'logo', hinten = t => rbQuick() ? M.ohneHinten(t) : t; // Produkte und Logo setzt die Fotobox danach auf, sie nimmt dafür aber eine andere Vorlage
+          // Produktbild nur laden, wenn diese Vorschau es zeigt. Geht es nicht auf, hört sie vor dem Bezahlen auf
+          const pu = /^https:\/\/\S+$/.test(c.prod || '') ? c.prod : '', mit = pu && G.RobotProduct && !rbIsBust(c, cut) && ['simple', 'scene'].includes(cut) && M.headsOnly(fig || drawPrompt(c)), bild = mit ? await loadImg(pu, true).then(G.RobotProduct.cutout).catch(() => null) : null;
+          if (mit && !bild) throw new Error('Das Produktbild zu diesem Thema konnte nicht geöffnet werden.');
+          const fp = bild ? { img: bild, place: ['side', 'figur', 'frei'].includes(c.prodAt) ? c.prodAt : 'hand' } : null, pr = pu ? null : G.RobotProduct?.clean(rbProds())[0], logo = pr?.place === 'logo', hinten = t => rbQuick() ? M.ohneHinten(t) : t; // Produkte und Logo setzt die Fotobox danach auf, sie nimmt dafür aber eine andere Vorlage
           const full = fig || drawPrompt(c), bgAn = !fig && autoBg(c) && S.x.robot.bg !== false && pr?.place !== 'back', auto = bgAn || (!fig && autoBg(c) && cut === 'scene'), rein = cut === 'own' ? full : M.nurKostuem(full), bust = rbIsBust(c, cut), keep = c.clothes === 'keep';
           let photo = '', prompt = look ? M.wholePrompt(look, null, full) : rbPromptFor(cut, bgAn ? autoText(cut, rein, rbPromptFor) : rein);
           const T = await rbTestPic(), aspect = 2 / 3, jpg = x => x.toDataURL('image/jpeg', .9), alle = T.faces.length > 0 && T.all.length <= T.faces.length;
-          if (bust) { if (keep || !alle) { prompt = hinten(M.bustPrompt(full, T.all.length, true, true, false, look)); if (T.all.length) photo = await rbSheetPhoto(rbKopfBild(T, keep), 'simple'); } else { photo = jpg(M.bust(T.src, T.faces, aspect, T.all, !!pr)); prompt = hinten(M.bustPrompt(full, T.faces.length, true, false, logo, look)); } }
+          if (bust) { if (keep || !alle) { prompt = hinten(M.bustPrompt(full, T.all.length, true, true, false, look)); if (T.all.length) photo = await rbSheetPhoto(rbKopfBild(T, keep), 'simple'); } else { photo = jpg(M.bust(T.src, T.faces, aspect, T.all, !!(pr || pu))); prompt = hinten(M.bustPrompt(full, T.faces.length, true, false, logo, look)); } }
           else if (alle && ['simple', 'scene'].includes(cut) && M.headsOnly(full)) { const half = M.isHalf(full), brust = t => !logo ? t : [' ' + M.CHEST + '.', ' Brust ganz leer und weiß.', ''].map(x => t + x).find(x => x.length <= 1199) || t;
             if (pr && !half) { photo = jpg(M.montage(T.src, T.faces, aspect, T.all, logo ? { ...pr, img: null, field: { w: 93, h: 124 } } : null)); prompt = brust(M.own(full, T.faces.length, auto, look)); }
-            else { photo = jpg(M.frei(T.src, T.faces, aspect, T.all, half)); prompt = brust(M.freiText({ text: full }, T.faces.length, auto, look)); } }
+            else { const v = M.frei(T.src, T.faces, aspect, T.all, half, fp); photo = jpg(v); prompt = brust(M.freiText({ text: full, ...(v.prod ? { prod: fp.place } : {}) }, T.faces.length, auto, look)); } }
           if (!photo) { const own = rbTest === 'eigen' ? rbOwnPhoto : RB_TEST[rbTest] ? (() => { const k = document.createElement('canvas'); k.width = T.src.width; k.height = T.src.height; k.getContext('2d').drawImage(T.src, 0, 0); return jpg(k); })() : ''; photo = own ? await rbSheetPhoto(own, bust ? 'simple' : cut) : await rbHeadPhoto(cut !== 'heads' || ['bigheads', 'full'].includes(c.body)); }
           if (!photo) throw new Error('Das Testfoto konnte nicht geladen werden.');
           const { data, error } = await ctx.sb.functions.invoke('ai-generate', { body: { image: photo, prompt, consent: true, style: 'custom', eventId: ev.id, requestId: crypto.randomUUID(), test: true } });
@@ -1919,6 +1933,7 @@
     const rbPic = (it, extra = '') => `<span class="pic" ${it.thumb ? `style="background-image:url('${esc(it.thumb)}')"` : ''}>${it.thumb ? '' : it.icon}${extra}</span>`;
     const rbThemes = () => {
       if (rbg === 'eigen' && !rbCustom().length) rbg = ''; // letztes eigenes Thema gelöscht: Knopf „Eigene“ ist weg
+      if (rbg.startsWith('d:') && !rbDirs().includes(rbg.slice(2))) rbg = ''; // Ordner gibt es nicht mehr
       const chosen = rbSel(), all = [...rbCustom().map(c => c.id), ...DRAW_THEMES.map(t => t.id)].map(rbItem).filter(Boolean);
       const edit = it => it.custom ? `<span class="ed" data-a="rb-cedit" data-id="${esc(it.id)}" title="Bearbeiten">${ICON('pen', 16)}</span>` : '';
       const name = it => `<b title="${esc(it.name)}" ${it.custom && it.name !== 'Eigenes Thema' ? 'translate="no"' : ''}>${esc(it.name)}</b>`;
@@ -1926,7 +1941,7 @@
       const arrows = it => `<span class="mv"><span data-a="rb-up" data-id="${esc(it.id)}" title="Nach vorn">‹</span><span data-a="rb-down" data-id="${esc(it.id)}" title="Nach hinten">›</span></span>`;
       const right = (it, n) => `<button class="rbt" draggable="true" data-rbid="${esc(it.id)}" data-a="rb-none">${rbPic(it, arrows(it))}<span class="n">${n + 1}</span><span class="x" data-a="rb-rem" data-id="${esc(it.id)}" title="Entfernen">×</span>${name(it)}</button>`;
       return `<div class="rbbox"><div class="rbcols"><div><div class="rbsearch">${ICON('search', 18)}<input type="search" data-rbq placeholder="Suchen: Thema, Hobby, Stichwort" value="${esc(rbq)}"></div>
-          <div class="rbchips">${[['', 'Alle'], ...Object.entries(RB_GROUPS).filter(([k]) => k !== 'eigen' || rbCustom().length).map(([k, v]) => [k, v[0]])].map(([k, n]) => `<button data-a="rb-grp" data-v="${k}" class="${rbg === k ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+          <div class="rbchips">${[['', 'Alle'], ...Object.entries(RB_GROUPS).filter(([k]) => k !== 'eigen' || rbCustom().length).map(([k, v]) => [k, v[0]])].map(([k, n]) => `<button data-a="rb-grp" data-v="${k}" class="${rbg === k ? 'on' : ''}">${n}</button>`).join('')}${rbDirs().map(d => rbDirBtn('rb-grp', 'd:' + d, d, rbg)).join('')}</div></div>
         <div>${rbField('x.robot.header', 'Überschrift der Auswahl', 'Wähle ein Thema')}
           <div class="rbchecks">${rbCheck('x.robot.guestPick', 'Gäste wählen das Thema')}${S.x.robot.guestPick ? '' : rbCheck('x.robot.random', 'Jeder Gast bekommt ein zufälliges Thema')}${rbCheck('x.robot.names', 'Namen unter den Bildern zeigen')}</div>
           ${S.x.robot.guestPick || S.x.robot.random ? '' : '<p class="rbnote">Alle Gäste bekommen das Thema mit der Nummer 1.</p>'}</div></div>
@@ -1992,14 +2007,15 @@
     const rbLong = c => { const M = G.MiniFigur; if (!M || !drawPrompt({ ...c, body: '' })) return false;
       const fig = rbQuickFig(c) ? M.quickText(drawPrompt(c)) : '', cut = fig ? 'simple' : rbCutOf(c, S.x.robot), look = rbLookOf(c, cut), full = fig || drawPrompt(c), rein = cut === 'own' ? full.trim() : M.nurKostuem(full);
       if (rbIsBust(c, cut)) return !M.bustPrompt(full, 2, true, c.clothes === 'keep', false, look).includes(M.bustText(full));
-      const p = ['simple', 'scene', ...(look ? ['bigheads'] : [])].includes(cut) && M.headsOnly(full) ? (G.RobotProduct?.clean(rbProds()).length && !M.isHalf(full) ? M.own(full, 2, !fig, look) : M.freiText({ text: full }, 2, !fig, look)) : look ? M.wholePrompt(look, null, full) : rbPromptFor(cut, rein);
+      const p = ['simple', 'scene', ...(look ? ['bigheads'] : [])].includes(cut) && M.headsOnly(full) ? (!c.prod && G.RobotProduct?.clean(rbProds()).length && !M.isHalf(full) ? M.own(full, 2, !fig, look) : M.freiText({ text: full, ...(c.prod ? { prod: c.prodAt || 'hand' } : {}) }, 2, !fig, look)) : look ? M.wholePrompt(look, null, full) : rbPromptFor(cut, rein);
       // Feste Sätze (Kleidung, Ausschnitt, alter Karikatur-Satz) lässt die Fotobox mit Absicht weg: geprüft wird nur, was der Vermieter selbst schreibt
       const eigen = ['figure', 'action', ...(fig ? [] : ['scene']), 'prompt'].map(k => drawPrompt({ [k]: c[k] })).filter(Boolean).at(-1); if (!eigen) return false; // so, wie der Satz wirklich ankommt
       const e = (cut === 'own' ? eigen : M.nurKostuem(eigen)).replace(/[.!?]*$/, '').slice(-20).trim(); return !!e && !p.replace(/\s+/g, ' ').includes(e.replace(/\s+/g, ' ')); };
     const rbMake = () => {
       if (!G.MiniFigur) prodLib().then(() => { const w = main.querySelector('.rblong'), c = rbCustom().find(x => x.id === sub.rbc) || rbCustom()[0]; if (w && c) w.hidden = !rbLong(c); }).catch(() => {}); // für rbLong
       const all = S.x.robot.custom || [], i = Math.max(0, all.findIndex(c => c.id === sub.rbc)), c = all[i], P = `x.robot.custom.${i}`;
-      const strip = `<div class="rbown"><button class="new" data-a="rb-cadd">+ Neues Thema</button>${all.map(x => { const it = rbItem(x.id); return it ? `<button class="${x === c ? 'on' : ''}" data-a="rb-cedit" data-id="${esc(x.id)}"><i ${it.thumb ? `style="background-image:url('${esc(it.thumb)}')"` : ''}>${it.thumb ? '' : it.icon}</i><b ${x.name ? 'translate="no"' : ''}>${esc(it.name)}</b></button>` : ''; }).join('')}</div>`;
+      const dirs = rbDirs(); if (sub.rbd && !(c && rbInDir(c, sub.rbd))) sub.rbd = '';
+      const strip = `${dirs.length ? `<div class="rbchips rbdirs"><button data-a="rb-dir" data-v="" class="${sub.rbd ? '' : 'on'}">Alle</button>${dirs.map(d => rbDirBtn('rb-dir', 'd:' + d, d, sub.rbd)).join('')}${rbCustom().some(x => !rbDir(x)) ? `<button data-a="rb-dir" data-v="-" class="${sub.rbd === '-' ? 'on' : ''}">Ohne Ordner</button>` : ''}</div>` : ''}<div class="rbown"><button class="new" data-a="rb-cadd">+ Neues Thema</button>${all.filter(x => x?.id && rbInDir(x, sub.rbd)).map(x => { const it = rbItem(x.id); return it ? `<button class="${x === c ? 'on' : ''}" data-a="rb-cedit" data-id="${esc(x.id)}"><i ${it.thumb ? `style="background-image:url('${esc(it.thumb)}')"` : ''}>${it.thumb ? '' : it.icon}</i><b ${x.name ? 'translate="no"' : ''}>${esc(it.name)}</b></button>` : ''; }).join('')}</div>`;
       if (!c) return `<div class="rbbox"><div class="empty" style="padding:40px 20px"><b style="font:600 18px Fredoka,system-ui,sans-serif;color:#1D1D1B">Noch kein eigenes Thema</b><p style="margin:6px auto 16px;max-width:460px">Beschreibe, wer die Gäste sein sollen. Die KI zeichnet eine Vorschau.</p><button class="btn pri" data-a="rb-cadd">Erstes Thema erstellen</button></div></div>`;
       const own = c.base === 'own', busy = rbBusy[c.id], pic = rbThumb(c.thumb);
       const area = rbArea(c), look = rbStyleKey(c), pics = !['own', 'photo'].includes(area), pk = { full: 'k', half: 'h', port: 'p' }[area];
@@ -2011,6 +2027,7 @@
       // „Nur mein Text“: die Beschreibung ist das Wichtigste und steht oben, Figur, Handlung und Ort gelten weiter und stehen unter „Mehr Angaben“
       const mehr = (own ? figur : beschr) + rbField(`${P}.kw`, 'Stichworte für die Suche', 'z. B. firma feier jubiläum'), gefuellt = own ? c.figure || c.action || c.scene : c.prompt;
       return `<div class="rbbox">${strip}<div class="rbmake"><div class="rbform">${rbField(`${P}.name`, 'Name des Themas (sehen die Gäste)', 'z. B. Firmenjubiläum')}
+        ${rbField(`${P}.dir`, 'Ordner (optional, sehen die Gäste nicht)', 'z. B. Messe').replace('<input ', '<input list="rbdirlist" maxlength="40" ')}<datalist id="rbdirlist">${dirs.map(d => `<option value="${esc(d)}">`).join('')}</datalist>
         <div class="rbline">${pics ? rbDrop('Zeichenstil', `<i style="background-image:url('${spic(look)}')"></i>`, styles.find(s => s[0] === look)[1], `<div class="rbstyles">${styles.map(([k, n]) => `<button class="rbstyle ${look === k ? 'on' : ''}" data-a="rb-cstyle" data-i="${i}" data-v="${k}"><span class="pic" style="background-image:url('${spic(k)}')"></span><b>${n}</b></button>`).join('')}</div>`) : ''}
           ${rbDrop('Was ist zu sehen?', '', RB_AREA.find(a => a[0] === area)[1], `<div class="rbmenu">${RB_AREA.map(([k, n]) => `<button class="${area === k ? 'on' : ''}" data-a="rb-area" data-i="${i}" data-v="${k}">${n}</button>`).join('')}</div>`)}
           ${area === 'photo' ? '' : `<label class="rbcheck"><input type="checkbox" data-a="rb-cwear" data-i="${i}" ${c.clothes === 'keep' ? 'checked' : ''}><span>Kleidung vom Foto übernehmen</span></label>`}</div>
@@ -2022,7 +2039,7 @@
           <button class="btn pri" data-a="rb-cprev" data-i="${i}" ${busy ? 'disabled' : ''}>${busy ? 'Zeichnung entsteht …' : (c.thumb ? 'Neu erzeugen' : 'Erzeugen')}${ctx.admin ? '' : ' (1 Credit)'}</button>
           <button class="ghost" style="margin-left:auto" data-a="rb-cdel" data-i="${i}" title="Thema löschen" aria-label="Thema löschen">${ICON('trash', 15)}</button></div></div>
         <div class="side"><div class="rbframe ${pic ? 'has' : ''}" ${pic ? `style="background-image:url('${esc(pic)}')"` : ''}>${busy ? '<b style="background:#fff;padding:8px 14px;border-radius:999px">Zeichnung entsteht …</b>' : pic ? '' : `${ICON('pen', 30)}<span>Hier erscheint deine Zeichnung</span>`}</div>
-          ${alt ? '<p class="rbnote rbwarn">Diese Vorschau zeigt noch den alten Stil oder Ausschnitt. Tippe auf „Neu erzeugen“.</p>' : ''}${pic && rbProds().some(p => !p.off) ? '<p class="rbnote">Dein Produkt oder Logo kommt an der Fotobox dazu.</p>' : ''}
+          ${alt ? '<p class="rbnote rbwarn">Diese Vorschau zeigt noch den alten Stil oder Ausschnitt. Tippe auf „Neu erzeugen“.</p>' : ''}${pic && (c.prod ? !(['full', 'half'].includes(area) && !bust && c.clothes !== 'keep') : rbProds().some(p => !p.off)) ? '<p class="rbnote">Dein Produkt oder Logo kommt an der Fotobox dazu.</p>' : ''}
           <label class="rbcheck" style="margin-top:12px"><input type="checkbox" data-a="rb-theme" data-id="${esc(c.id)}" ${rbSel().includes(c.id) ? 'checked' : ''}><span>Gäste können dieses Thema wählen</span></label></div></div></div>`;
     };
     const PAGES = {

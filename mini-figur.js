@@ -315,7 +315,7 @@
       + (v < 1 ? 'Gesicht, Frisur und Ausdruck genau vom Foto, ' + (o.wear ? '' : 'Frau bleibt Frau, ') + 'ernst bleibt ernst. ' : 'Jede Person ist sofort wiedererkennbar: ' + (v > 4 ? 'Kopfform, Frisur, Brauen, Nase' : 'Gesicht und Frisur') + ' wie auf dem Foto. ' + (v > 1 ? 'Mund und Ausdruck genau vom Foto, ernst bleibt ernst. ' : 'Ausdruck genau vom Foto, ernst bleibt ernst. '))
       + (v > 0 ? BART : BART0) + '. '
       + 'Keine Farben, Schraffur, Grautöne oder Flächen, kein Text, keine Logos' + (o.half ? '.' : ', weißer Rand, nichts angeschnitten.');
-    const t = o.text || ''; return [6, 5, 4, 3, 2, 1, 0].map(v => make(t, v)).find(p => p.length <= 1199) || make(kappe(t, 1199 - (make(t, 0).length - t.length)), 0);
+    const t = o.text || ''; return [6, 5, 4, 3, 2, 1, 0].map(v => make(t, v)).find(p => p.length <= (o.max || 1199)) || make(kappe(t, 1199 - (make(t, 0).length - t.length)), 0);
   }
   // Ohne Vorlage (kein Gesicht erkannt, große Gruppe, Kleidung vom Foto): dieselben Stile mit dem ganzen Foto
   const wholePrompt = (look, id, text = '', bg = true) => text ? styled(look, { whole: true, half: isHalf(text), text: nurKostuem(text).replace(HALF, ''), keep: /Übernimm die Kleidung/.test(text) }) : styled(look, { whole: true, wear: LOOK[id] || LOOK.classic, scene: bg ? SCENE[id] || SCENE.classic : '' });
@@ -601,12 +601,12 @@
   // half: „Halber Körper“ (eigenes Thema, Betreiber 25.12.2026) – größere Köpfe, Oberkörper mit Armen bis zur Hüfte
   const isHalf = text => /als halbe Figur bis zur Hüfte/.test(String(text || ''));
   const HALF = /Zeige die Personen als halbe Figur bis zur Hüfte\. ?/g;
-  function frei(src, faces, aspect = 2 / 3, around = faces, half = false) {
-    const n = faces.length; if (!n) return null;
+  function frei(src, faces, aspect = 2 / 3, around = faces, half = false, prod = null) { // prod: { img, place } = Produkt eines eigenen Themas, fertig als Strichzeichnung
+    const n = faces.length; if (!n) return null; const neben = !!prod?.img && !['hand', 'frei'].includes(prod.place) && n === 1; // allein: hohes Produkt oder Figur daneben, sonst vorne in der Mitte
     const H = aspect < 1 ? 1280 : Math.round(1280 / aspect), W = Math.round(H * aspect), rows = n === 4 && aspect < 1 ? 2 : 1, cols = n / rows, ch = H / rows, out = canvas(W, H), g = out.getContext('2d');
     g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
     const cell = W * (n === 2 && aspect < 1 ? .86 : .9) / cols, tief = n === 3 && aspect < 1, hF = cols === 1 ? Math.min(W * (half ? .56 : .46), ch * (half ? .4 : .3)) : Math.min(cell / (tief ? 1.12 : half ? 1.3 : 1.42), ch * (half ? .34 : .27)), step = Math.min(cell, hF * 1.7), m = Math.ceil(hF * 2.6) / 2;
-    const pos = faces.map((f, i) => { const c = i % cols; return [W / 2 + (c - (cols - 1) / 2) * step, (Math.floor(i / cols) + (cols === 1 ? half ? .42 : .38 : tief ? (half ? c === 1 ? .65 : .4 : c === 1 ? .52 : .27) : (c % 2 ? .42 : .36) + (half && rows === 1 ? .1 : 0))) * ch, cols === 1 ? -1 : Math.sign(c - (cols - 1) / 2)]; });
+    const pos = faces.map((f, i) => { const c = i % cols; return [W * (neben ? .36 : .5) + (c - (cols - 1) / 2) * step, (Math.floor(i / cols) + (cols === 1 ? half ? .42 : .38 : tief ? (half ? c === 1 ? .65 : .4 : c === 1 ? .52 : .27) : (c % 2 ? .42 : .36) + (half && rows === 1 ? .1 : 0))) * ch, cols === 1 ? -1 : Math.sign(c - (cols - 1) / 2)]; });
     // Rumpf mit breiten Schultern direkt unter dem Kinn und zwei Armansätzen, leicht schräg. Vorher war er oben rund an einem dünnen Hals: Das sah aus wie
     // ein eigenes Männchen, und bei Helm oder Fliegerbrille bekam es in jedem dritten Bild einen zweiten Kopf (40 Bilder, 25.12.2026)
     g.strokeStyle = g.fillStyle = '#d2d2d2'; g.lineCap = g.lineJoin = 'round';
@@ -618,6 +618,11 @@
     const frei1 = (i, s) => Math.min(1, ...pos.filter((p, j) => j !== i && (p[0] - pos[i][0]) * s > 1).map(p => Math.max(.62, Math.hypot(p[0] - pos[i][0], p[1] - pos[i][1]) / hF - .62)));
     faces.forEach((f, i) => g.drawImage(head(src, f, around, hF, [frei1(i, -1), frei1(i, 1)]), pos[i][0] - m, pos[i][1] - m)); // Köpfe aufhellen gegen schwarz ausgemalte Haare half nicht (verglichen 25.12.2026)
     out.spots = pos.map(([x, y]) => ({ x: x / W, y: y / H, rx: hF * .5 / W, ry: hF * .5 / H }));
+    // Produkt so groß wie möglich, damit der Name auf dem Blatt zu lesen ist, aber nie über einem Gesicht. Zwei Reihen (vier Personen hochkant): kein Platz (out.prod fehlt)
+    if (prod?.img && rows === 1) {
+      const P = prod.img, chin = Math.max(...pos.map(p => p[1])) + hF * .64, li = Math.max(W * .5, pos[0][0] + hF * .52), b = neben ? { x: (li + W * .98) / 2, y: H * .64, w: W * .98 - li, h: H * .62 } : { x: W / 2, y: (chin + H * .97) / 2, w: W * (n === 1 && aspect < 1 ? .88 : .8), h: Math.min(H * .4, H * .97 - chin) };
+      const k = Math.min(b.w / P.width, b.h / P.height), pw = P.width * k, ph = P.height * k; g.drawImage(G.RobotProduct ? G.RobotProduct.sized(P, pw, ph) : P, b.x - pw / 2, b.y - ph / 2, pw, ph); out.prod = { x: (b.x - pw / 2) / W, y: (b.y - ph / 2) / H, w: pw / W, h: ph / H };
+    }
     return out;
   }
   // Text dazu. o: id (fertiges Thema) oder text (eigenes Thema, EventWS.drawPrompt); n Personen; bg = schlichter Hintergrund. Nie über 1199 Zeichen: Erst
@@ -634,9 +639,19 @@
   const NICHT_AUF = /(?<!\p{L})(?:ohne|kein(?:e[nmrs]?)?)\s[^,.]*|[^,.]{0,40}(?:unter (?:dem|den) Arm|um den Hals)[^,.]*/giu;
   const kopfSatz = (n, text, v = 1) => { const w = [...new Set((String(text || '').replace(NICHT_AUF, '').match(AUF) || []).filter(x => !/^(?:\p{L}*bohren|wilhelm|baumkronen?|motorhauben?)$/iu.test(x)).map(x => x[0].toUpperCase() + x.slice(1)))].slice(0, v ? 2 : 1).join(' und ');
     return (n ? 'Genau ' + n + (n > 1 ? ' Köpfe' : ' Kopf') + ' im Bild' : 'Keine weiteren Menschen') + (w ? ': ' + w + ' auf den riesigen Kopf, darunter gleich der Hals' : '') + ', am Körper kein zweiter Kopf' + (n && v ? ', keine weiteren Menschen' : '') + '. '; };
+  // Eigenes Thema mit Produkt: Die KI übernimmt die fertige Strichzeichnung aus der Vorlage (frei) und legt die Hände darum. Sonst verbietet der Text jede Schrift
+  const PROD = { hand: 'Vorne ist ihr Produkt schon fertig gezeichnet: genau so übernehmen, gleich groß, Schrift Buchstabe für Buchstabe; sie halten es mit den Händen.', side: 'Daneben ist ihr Produkt schon fertig gezeichnet: genau so übernehmen, gleich groß, Schrift Buchstabe für Buchstabe; sie halten es fest.', frei: 'Vorne ist ihr Produkt schon fertig gezeichnet: genau so übernehmen, gleich groß, Schrift Buchstabe für Buchstabe.' /* was sie damit tun, steht im Thema: darauf reiten, darin fliegen */, figur: 'Die Figur daneben ist schon fertig gezeichnet: genau so übernehmen, gleich groß; sie legen den Arm um sie.' };
   function freiText(o, n = 0, bg = true, look = '') {
+    if (o.prod) { // Produktsatz zählt zum Thema
+      let hg = bg; const satz = ' ' + (n > 1 ? (PROD[o.prod] || PROD.hand).replace('Daneben ist', 'Vorne ist').replace('Die Figur daneben', 'Die Figur vorne') : PROD[o.prod] || PROD.hand) /* ab zwei Personen steht es vorne in der Mitte (frei) */, ganz = p => p.length <= 1199 && p.includes(satz.trim());
+      const um = (t, w, max) => freiText({ text: t + satz, max }, n, hg, look).replace(/kein Text(, keine Logos)?/, w), neu = (t, w) => { const q = um(t, w); return q.length > 1199 ? um(t, w, 1208 - w.length) : q; }; // „kein Text“ hat 9 Zeichen
+      // Ohne Verbot zeichnet die KI gern das Zeichen einer Sportmarke auf die Schuhe (28.12.2026): die längste Fassung, die passt, ohne dass vom Thema etwas wegfällt
+      let t = String(o.text || '').trim(), p = ''; const W = ['Schrift und Logos nur auf dem Produkt, nie auf Kleidung und Schuhen', 'Schrift, Logos nur auf dem Produkt', 'Schrift nur auf dem Produkt'];
+      for (hg of bg ? [true, false] : [false]) for (const w of W) if (ganz(p = neu(t, w))) return p; // eher fällt der automatische Hintergrund weg als die Handlung
+      while (!ganz(p) && t.length > 40) p = neu(t = t.slice(0, -20).replace(/\S*$/, '').replace(/[\s,.;:]+$/, '') + '.', W[2]); return p;
+    }
     const own = o.text !== undefined; const half = own && isHalf(o.text), body = half ? n > 2 ? 'Oberkörper mit Armen, an der Hüfte sauber mit einer Linie geschlossen, keine Beine' /* zwei Reihen: Nur die untere reicht bis zum Rand, sonst hingen die Linien lose in der Luft */ : 'Oberkörper mit Armen, den der untere Blattrand an der Hüfte abschneidet, keine Beine' : 'Körper mit Armen, Beinen und Schuhen'; let t = own ? nurKostuem(o.text).replace(HALF, '').replace(/Zeige die Personen in ganzer Figur[^.]*\. ?/, '').replace(/Die Kleidung passt zur Figur\. ?/, '').replace(/Zeichne eine witzige Karikatur mit liebevoll übertriebenen Gesichtszügen\. ?/, '').trim() : ''; if (t && !/[.!?]$/.test(t)) t += '.';
-    if (STYLE[look]) return styledFrei(look, { n, body, half, leer: !bg && !/hintergrund|Szene:/i.test(t), text: t, wear: own ? '' : wear(o.id), scene: !bg ? '' : own ? (/hintergrund|Szene:/i.test(t) ? '' : 'passend zum Thema') : SCENE[o.id] || SCENE.classic });
+    if (STYLE[look]) return styledFrei(look, { max: o.max, n, body, half, leer: !bg && !/hintergrund|Szene:/i.test(t), text: t, wear: own ? '' : wear(o.id), scene: !bg ? '' : own ? (/hintergrund|Szene:/i.test(t) ? '' : 'passend zum Thema') : SCENE[o.id] || SCENE.classic });
     const back = own ? (/hintergrund/i.test(t) ? '' : /Szene:/.test(t) ? 'Hintergrund schlicht: wenige große Umrisse. ' : bg ? 'Dahinter schlicht, wenige große Umrisse passend zum Thema. ' : 'Kein Hintergrund. ') : bg ? 'Dahinter schlicht, wenige große Umrisse: ' + (SCENE[o.id] || SCENE.classic) + '. ' : 'Kein Hintergrund. ';
     const make = (x, v) => 'Wandle das Foto in eine saubere schwarze Strichzeichnung um: lustige Karikatur mit dickem Filzstift' + (v > 8 ? ' wie im Malbuch' : '') + '. '
       + (own ? (x ? 'Thema: ' + x + ' ' : '') + (v > 2 ? 'Jede Person trägt ein deutliches Kostüm dazu, Gesicht frei. ' : '') + (n > 1 ? 'Alle ' + n + ' sind' : 'Die Person ist') + ' mitten in der Handlung' + (v > 1 ? half ? ', die Arme machen mit' : ', Arme und Beine machen mit' : '') + '. '
@@ -645,7 +660,7 @@
       + 'Aus jedem Kopf und seinem Rumpf wird EINE Figur: riesiger Kopf am selben Platz' + (v > 6 ? ' in derselben Größe' : '') + ', daran ein kleiner ' + body + '. ' + kopfSatz(n, own ? t : wear(o.id), v > 0 ? 1 : 0)
       + 'Jede Person ist sofort wiedererkennbar: ' + (v > 4 ? 'Kopfform, Frisur, Augen, Brauen, Nase ' : 'Gesicht und Frisur ') + 'wie auf dem Foto. ' + (v > 5 ? 'Mund, Blick, Ausdruck genau vom Foto: ernst bleibt ernst, geschlossener Mund bleibt zu. ' : 'Mund und Ausdruck genau vom Foto, ernst bleibt ernst. ')
       + back + (v > 0 ? 'Haare' + (v > 1 ? ' und Kleidung' : '') + ' innen weiß' + (v > 7 ? ', Haare mit wenigen langen Linien' : '') + '. ' + BART : BART0) + '. ' + 'Nur dicke, glatte schwarze Konturen, keine Farben, Schraffur, Grautöne oder Flächen, kein Text' + (v > 4 ? ', keine Logos' : '') + (half ? '.' : ', weißer Rand, nichts angeschnitten.');
-    return [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(v => make(t, v)).find(p => p.length <= 1199) || make(kappe(t, 1199 - (make(t, 0).length - t.length)), 0);
+    return [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map(v => make(t, v)).find(p => p.length <= (o.max || 1199)) || make(kappe(t, 1199 - (make(t, 0).length - t.length)), 0);
   }
 
   // Fehlt in der Zeichnung jemand? Bei drei Personen ließ die KI manchmal welche weg (geprüft 23.12.2026): An jedem Platz muss ein gezeichnetes Gesicht sein

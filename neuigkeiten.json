@@ -1,6 +1,59 @@
 {
  "_hinweis": "Was ist neu in der Fotobox-Software – erscheint im Dashboard als Hinweis, sobald diese Version zum Herunterladen bereitsteht. Für Kunden verständlich, kurz, in allen 6 Sprachen. Neueste Version oben ergänzen.",
  "versions": {
+  "1.18.169": {
+   "date": "2026-12-28",
+   "notes": {
+    "de": [
+     "Neu: Deine eigenen Themen für den Zeichenroboter sortierst du jetzt in Ordner – zum Beispiel für jede Firma oder Messe einen.",
+     "Zeichenroboter: Den Papierhalter richtest du jetzt in einer Minute ein. Zeige dem Arm mit der Hand die Mitte der Zeichenfläche, tippe einmal – danach zeigt er dir von selbst jedes Fach.",
+     "Neu: Jedes Fach stellst du direkt mit dem Arm ein. Mit den Pfeilen schiebst du den Stift, dazu gibt es „Stift aufsetzen“, „Stift anheben“, „Stift höher“ und „Stift tiefer“.",
+     "Neu: Die Zeichenfläche lässt jetzt auch links und rechts Platz für dein Logo – in Millimetern einstellbar, gleich für alle Fächer.",
+     "Jedes Papierfach lässt sich einzeln ein- und ausschalten. Nach jeder Zeichnung zählt die Fotobox von selbst ein Blatt weniger, leere Fächer lässt der Arm aus.",
+     "Neu: Du siehst jederzeit, wo der Stift gerade steht – als Punkt im Bild „Von oben gesehen“ und in Millimetern."
+    ],
+    "en": [
+     "New: You can now sort your own drawing robot themes into folders – for example one for each company or trade fair.",
+     "Drawing robot: you now set up the paper holder in a minute. Show the arm the centre of the drawing area by hand and tap once – it then shows you every tray by itself.",
+     "New: adjust each tray directly with the arm. Move the pen with the arrows, plus “Lower the pen”, “Lift the pen”, “Pen higher” and “Pen lower”.",
+     "New: the drawing area can now also leave space for your logo on the left and right – adjustable in millimetres, the same for all trays.",
+     "Each paper tray can be switched on and off individually. After every drawing the photo booth counts one sheet less by itself, and the arm skips empty trays.",
+     "New: you can always see where the pen is – as a dot in the “Seen from above” picture and in millimetres."
+    ],
+    "tr": [
+     "Yeni: Çizim robotu için kendi temalarını artık klasörlere ayırabilirsin – örneğin her firma veya fuar için bir klasör.",
+     "Çizim robotu: Kâğıt tutucuyu artık bir dakikada kuruyorsun. Kola çizim alanının ortasını elinle göster, bir kez dokun – sonra her yuvayı kendiliğinden gösterir.",
+     "Yeni: Her yuvayı doğrudan kolla ayarlarsın. Kalemi oklarla kaydırırsın; ayrıca “Kalemi indir”, “Kalemi kaldır”, “Kalem daha yukarı” ve “Kalem daha aşağı” var.",
+     "Yeni: Çizim alanı artık solda ve sağda da logon için yer bırakabilir – milimetre olarak ayarlanır, tüm yuvalar için aynıdır.",
+     "Her kâğıt yuvası ayrı ayrı açılıp kapatılabilir. Fotoğraf kutusu her çizimden sonra kendiliğinden bir kâğıt eksiltir, kol boş yuvaları atlar.",
+     "Yeni: Kalemin nerede olduğunu her an görürsün – „Yukarıdan görünüm“ resminde nokta olarak ve milimetre cinsinden."
+    ],
+    "es": [
+     "Nuevo: ahora ordenas tus propios temas del robot de dibujo en carpetas, por ejemplo una para cada empresa o feria.",
+     "Robot de dibujo: ahora configuras el portapapeles en un minuto. Muéstrale al brazo con la mano el centro de la zona de dibujo y toca una vez: después te enseña cada bandeja por sí solo.",
+     "Nuevo: ajustas cada bandeja directamente con el brazo. Mueves el lápiz con las flechas y tienes «Apoyar el lápiz», «Levantar el lápiz», «Lápiz más alto» y «Lápiz más bajo».",
+     "Nuevo: la zona de dibujo ahora también puede dejar espacio para tu logotipo a la izquierda y a la derecha, ajustable en milímetros e igual en todas las bandejas.",
+     "Cada bandeja de papel se puede activar y desactivar por separado. Después de cada dibujo, el fotomatón descuenta una hoja por sí solo y el brazo se salta las bandejas vacías.",
+     "Nuevo: ves en todo momento dónde está el lápiz, como punto en la imagen «Vista desde arriba» y en milímetros."
+    ],
+    "fr": [
+     "Nouveau : tu classes maintenant tes propres thèmes du robot dessinateur dans des dossiers, par exemple un par entreprise ou par salon.",
+     "Robot dessinateur : tu règles maintenant le support à papier en une minute. Montre au bras le centre de la zone de dessin à la main, appuie une fois – il te montre ensuite chaque bac tout seul.",
+     "Nouveau : tu règles chaque bac directement avec le bras. Les flèches déplacent le stylo, avec en plus « Poser le stylo », « Lever le stylo », « Stylo plus haut » et « Stylo plus bas ».",
+     "Nouveau : la zone de dessin peut maintenant aussi laisser de la place pour ton logo à gauche et à droite – réglable en millimètres, identique pour tous les bacs.",
+     "Chaque bac à papier s’active et se désactive séparément. Après chaque dessin, le photobooth compte une feuille de moins tout seul, et le bras saute les bacs vides.",
+     "Nouveau : tu vois à tout moment où se trouve le stylo – sous forme de point dans l’image « Vu d’en haut » et en millimètres."
+    ],
+    "it": [
+     "Novità: ora ordini i tuoi temi del robot da disegno in cartelle, per esempio una per ogni azienda o fiera.",
+     "Robot disegnatore: ora configuri il portacarta in un minuto. Mostra al braccio con la mano il centro dell’area di disegno e tocca una volta: poi ti mostra da solo ogni vano.",
+     "Novità: regoli ogni vano direttamente con il braccio. Sposti la penna con le frecce, e in più ci sono “Appoggia la penna”, “Solleva la penna”, “Penna più in alto” e “Penna più in basso”.",
+     "Novità: l’area di disegno ora può lasciare spazio per il tuo logo anche a sinistra e a destra – regolabile in millimetri, uguale per tutti i vani.",
+     "Ogni vano carta si può attivare e disattivare singolarmente. Dopo ogni disegno la photobooth conta da sola un foglio in meno e il braccio salta i vani vuoti.",
+     "Novità: vedi sempre dove si trova la penna – come punto nell’immagine “Vista dall’alto” e in millimetri."
+    ]
+   }
+  },
   "1.18.166": {
    "date": "2026-12-27",
    "notes": {
