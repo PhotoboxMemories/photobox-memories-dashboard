@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Photobox Memories – Dashboard</title>
+<script>// Neutrale Adresse (31.12.2026): meine-eventfotos.de ohne Foto-Link zeigt die Startseite für Gäste; unter dashboard.meine-eventfotos.de steht nirgends zuerst unser Name
+if (/^(www\.)?meine-eventfotos\.de$/.test(location.hostname)) location.replace('/willkommen.html');
+else if (/(\.meine-eventfotos\.de|\.pages\.dev)$/.test(location.hostname)) document.title = 'Dashboard';</script>
 <link rel="stylesheet" href="fonts-fredoka/fredoka.css">
-<script>window.I18N_V = '20261228-8';</script>
+<script>window.I18N_V = '20270102-2';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache der Oberfläche: gespeichert, sonst die des Browsers. Das Wörterbuch kommt gleich mit (kein deutsches Aufblitzen).
 (function () { var l = ''; try { l = localStorage.getItem('pm-lang') || ''; } catch (e) {} if (I18N.CODES.indexOf(l) < 0) l = I18N.guess('en');
   window.PM_LANG = l; document.documentElement.lang = l; if (l !== 'de') document.write('<script src="lang/' + l + '.js?v=' + I18N_V + '"><\/script>'); })();</script>
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
-<script src="ad.js?v=20261206-1"></script>
+<script src="ad.js?v=20261231-1"></script>
 <script src="shop.js?v=20261225-3"></script>
 <script src="render.js?v=20261214-1"></script>
 <script src="advisor-anim.js?v=20261126-1"></script>
@@ -31,7 +34,7 @@
 <script src="foto-aufgaben.js?v=20261108-1"></script>
 <script src="fernwartung.js?v=20261113-2"></script>
 <script src="ki-verbinden.js?v=20261224-1"></script>
-<script src="event.js?v=20261228-8"></script>
+<script src="event.js?v=20261231-1"></script>
 <script src="studio.js?v=20261114-1"></script>
 <script src="vendor/supabase.js" integrity="sha384-TcHRA3zBbn+Lexh5n+Oil4guNPOS3rjNDpGRAN46u/s/mB2IZ50ceC6TYDU2yvgK" crossorigin="anonymous"></script>
 <style>
@@ -143,6 +146,9 @@ tr:last-child td{border-bottom:0}
 .plan{display:flex;flex-direction:column;gap:8px}
 .plusGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start}
 .plusGrid ul{padding-left:20px}.plusGrid li{margin:5px 0}
+.plusCmp{width:100%;border-collapse:collapse;margin:20px 0 0;font-size:14px}.plusCmp th,.plusCmp td{text-align:left;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.plusCmp th{font-size:inherit;text-transform:none;letter-spacing:0;color:inherit;hyphens:auto}.plusCmp thead th{border-top:0;font-size:15px}.plusCmp tbody th{width:34%;font-weight:600}
+@media(max-width:560px){.plusCmp{font-size:12.5px}.plusCmp th,.plusCmp td{padding:8px 6px}.plusCmp thead th{font-size:13px}}.plusCmp td:last-child,.plusCmp thead th:last-child{background:#FFFAEA}
 .plusEx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.plusEx figure{margin:0;text-align:center}
 .plusEx img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#f4f4f6}
 .plusEx figcaption{margin-top:8px;font-size:13px;line-height:1.35}.plusEx figcaption b{display:block;font-size:14px}
@@ -235,6 +241,7 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
       <a href="#" id="aForgot">Passwort vergessen?</a>
     </div>
     <div id="aMsg" class="msg hidden"></div>
+    <div class="muted small hidden" id="aNeutral" style="border-top:1px solid var(--line);padding-top:12px">Mit dem Plus-Paket: dein eigenes Logo und eine neutrale Adresse.</div>
   </div>
 </section>
 
@@ -361,6 +368,7 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
             <div class="price" id="plusPrice"></div>
             <ul>
               <li><b>Eigene Werbung beim QR-Code:</b> <span>dein Logo, dein Text, deine Webseite und alle deine Kontaktdaten – auf jeder Foto- und Galerieseite deiner Gäste.</span></li>
+              <li><b>Neutrale Adresse:</b> <span>deine Gäste sehen beim QR-Code meine-eventfotos.de. Du kannst auch unsere Adresse wählen. Oben im Dashboard steht dein eigenes Logo.</span></li>
               <li><b>25 GB Speicher</b> <span>für deine Online-Galerien statt 5 GB.</span></li>
               <li><b>Löschen, wann du willst:</b> <span>Fotos bleiben 1 Monat, 3 Monate, 6 Monate oder 1 Jahr online – das stellst du selbst ein.</span></li>
             </ul>
@@ -376,6 +384,19 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
             <p class="small muted" style="margin:10px 0 0;text-align:center">Beispiel: Das sehen deine Gäste, wenn sie den QR-Code an der Fotobox scannen.</p>
           </div>
         </div>
+        <table class="plusCmp">
+          <thead><tr><th>Das bekommst du</th><th>Kostenlos</th><th>Plus-Paket</th></tr></thead>
+          <tbody>
+            <tr><th>Fotobox-Software mit allen Updates</th><td>✓</td><td>✓</td></tr>
+            <tr><th>Eigenes Logo auf der Fotobox</th><td>✓</td><td>✓</td></tr>
+            <tr><th>Seite beim QR-Code und Online-Galerie</th><td>unser Logo und unsere Werbung</td><td>dein Logo und deine Werbung</td></tr>
+            <tr><th>Adresse, die deine Gäste sehen</th><td translate="no">dashboard.<wbr>photobox-<wbr>memories.de</td><td><span translate="no">meine-<wbr>eventfotos.de</span> <span>oder unsere – du wählst</span></td></tr>
+            <tr><th>Logo oben im Dashboard</th><td>unser Logo</td><td>dein eigenes Logo</td></tr>
+            <tr><th>Speicher für Online-Galerien</th><td translate="no">5 GB</td><td translate="no">25 GB</td></tr>
+            <tr><th>So lange bleiben Fotos online</th><td>1 Monat</td><td>1 Monat bis 1 Jahr – du wählst</td></tr>
+          </tbody>
+        </table>
+        <p class="small muted" style="margin:10px 0 0">An der Fotobox gilt das mit der neuesten Version der Software. Schon gedruckte QR-Codes funktionieren weiter.</p>
       </div>
       <div class="card hidden" id="adCard" style="margin-top:20px">
         <p class="small" id="adFreeNote" hidden style="background:#FFFAEA;border-radius:10px;padding:8px 12px;margin:0 0 10px">In der kostenlosen Version zeigen die Fotobox und die Gäste-Seiten das Logo und die Werbung von Photobox Memories. Mit dem Fotobox-Abo erscheint hier deine eigene.</p>
@@ -383,7 +404,7 @@ code.key{white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace;fo
         <div class="pagehead" style="margin-bottom:6px"><h2 style="margin:0">Deine Werbung in der Galerie</h2><label class="row" style="gap:8px;margin:0;font-size:14px"><input type="checkbox" id="adOn" checked> anzeigen</label></div>
         <p class="small muted" style="margin-bottom:14px">Erscheint oben auf jeder Foto- und Galerieseite deiner Gäste (QR-Code an der Fotobox und Freigabe-Link der Galerie). Leere Felder werden nicht gezeigt.</p>
         <div class="grid2">
-          <div><label>Firmenname</label><input id="ad_name" maxlength="60" placeholder="z. B. Photobox Memories"></div>
+          <div><label>Firmenname</label><input id="ad_name" maxlength="60" placeholder="z. B. Fotobox Müller"></div>
           <div><label>Logo</label><div class="row"><img id="adLogoImg" alt="" class="hidden" style="height:40px;max-width:120px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff;padding:3px"><button class="btn" id="adLogoPick" type="button">Logo wählen</button><button class="btn hidden" id="adLogoDel" type="button">Entfernen</button><input type="file" id="adLogoFile" accept="image/*" class="hidden"></div></div>
           <div style="grid-column:1/-1"><label>Kurzer Text</label><input id="ad_text" maxlength="160" placeholder="z. B. Fotobox mieten für Hochzeit, Geburtstag und Firmenfeier"></div>
           <div><label>Webseite</label><input id="ad_web" placeholder="www.deine-seite.de"></div>
@@ -860,14 +881,14 @@ $('#logout').onclick = () => { window.KiVerbinden?.forget(); sb.auth.signOut({ s
 
 sb.auth.onAuthStateChange((ev, session) => {
   if (ev === 'PASSWORD_RECOVERY') { $('#pwForce')?.remove(); show('reset'); return; }
-  if (session?.user) { if (me?.id !== session.user.id) { me = session.user; boot(); } }
-  else { me = null; addonWait = null; plusWait = ''; shop.addons = []; window.KiVerbinden?.signedOut(); kiHint(); show('auth'); }
+  if (session?.user) { if (me?.id !== session.user.id) { me = session.user; adData = null; boot(); } }
+  else { me = null; adData = null; addonWait = null; plusWait = ''; shop.addons = []; adrSetzen(null); marke = NEUTRAL ? {} : null; markePaint(); window.KiVerbinden?.signedOut(); kiHint(); show('auth'); }
 });
 function show(id) { ['auth', 'reset', 'app'].forEach(s => $('#' + s).classList.toggle('hidden', s !== id)); }
 
 async function boot() {
   show('app');
-  $('#who').textContent = me.email;
+  $('#who').textContent = me.email; markeBoot();
   $('#acctIni').textContent = (me.email || '?').charAt(0).toUpperCase();
   if (me.user_metadata?.pm_pw_temp && !DEMO) pwForce(); // Einmal-Passwort vom Betreiber: zuerst ein eigenes festlegen
   const { data } = await sb.from('profiles').select('*').eq('id', me.id).single();
@@ -901,7 +922,38 @@ kiHint();
 
 /* ---------- Tabs ---------- */
 // Logo & Icons einsetzen
-document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = LOGO(34, !el.closest('header')); });
+/* Eigene Marke und neutrale Adresse (Betreiber 31.12.2026: „überall steht Photobox Memories, das erschreckt andere Anbieter“).
+   guestUrl: neutrale Adresse für QR-Codes und Links der Gäste – der Server gibt sie nur Konten mit Paket (brand_info, SQL 202612310001).
+   gastWahl: was der Kunde mit Paket gewählt hat, 'neutral' (Vorgabe) oder 'main' = unsere Adresse; leer = kein Paket. Das eigene Logo bleibt bei beiden.
+   marke: null = unser Logo (kostenlos und Betreiber), sonst { name, logo } des Kunden – leer = neutraler Schriftzug. Unter der neutralen
+   Adresse steht vor der Anmeldung immer der neutrale Schriftzug. Gemerkt je Konto (pm.marke), damit unser Logo beim Laden nicht aufblitzt. */
+const NEUTRAL = PM_AD.neutralHost(location.hostname);
+let guestUrl = '', gastWahl = '', marke = NEUTRAL ? {} : null;
+const adrSetzen = a => { guestUrl = PM_AD.guestUrl(a); gastWahl = ['neutral', 'main'].includes(a?.guest_choice) ? a.guest_choice : ''; };
+const guestBase = () => guestUrl || (NEUTRAL ? PM_AD.MAIN : location.origin + location.pathname.replace(/[^/]*$/, ''));
+function markeLogo(h, dark) {
+  if (!marke) return LOGO(h, dark);
+  if (marke.logo) return `<span style="display:inline-flex;background:#fff;border-radius:8px;padding:3px 8px"><img src="${esc(marke.logo)}" alt="${esc(marke.name || 'Logo')}" style="height:${h}px;max-width:190px;object-fit:contain;display:block"></span>`;
+  const c = dark ? '#1D1D1B' : '#fff';
+  return `<span style="display:inline-flex;align-items:center;gap:8px;font-size:${Math.round(h * .55)}px;font-weight:700;color:${c}">${ICON('camera', Math.round(h * .75))}<b ${marke.name ? 'translate="no" ' : ''}style="max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(marke.name || 'Fotobox-Dashboard')}</b></span>`;
+}
+const markeTitel = () => marke ? (marke.name ? marke.name + ' – ' : '') + 'Dashboard' : I18N_UI('Photobox Memories – Dashboard');
+function markePaint() {
+  document.querySelectorAll('[data-logo]').forEach(el => { el.innerHTML = markeLogo(34, !el.closest('header')); });
+  document.title = markeTitel(); $('#aNeutral').classList.toggle('hidden', NEUTRAL);
+}
+function markeBoot() { // gleich nach der Anmeldung: was für dieses Konto zuletzt galt
+  let c = null; try { c = JSON.parse(localStorage.getItem('pm.marke') || 'null'); } catch {}
+  adrSetzen(c?.id === me.id ? { guest_url: c.url, guest_choice: c.wahl } : null);
+  if (gastWahl) { marke = { name: c.name, logo: c.logo }; markePaint(); }
+}
+function markeSetzen() { // sobald Paket (gastWahl) und Werbung (adData) bekannt sind
+  const own = gastWahl && !profile?.is_admin, b = own && adData ? PM_AD.normalize(adData, me.id, CFG) : null;
+  if (own && !adData && !marke) marke = {}; else if (b) marke = { name: b.name, logo: b.logo }; else if (!own) marke = null;
+  try { own ? localStorage.setItem('pm.marke', JSON.stringify({ id: me.id, url: guestUrl, wahl: gastWahl, ...marke })) : localStorage.removeItem('pm.marke'); } catch {}
+  markePaint();
+}
+markePaint();
 document.querySelectorAll('[data-ic]').forEach(el => el.insertAdjacentHTML('afterbegin', ICON(el.dataset.ic, 17)));
 $('#nav').onclick = e => {
   const t = e.target.closest('[data-tab]')?.dataset.tab; if (!t) return;
@@ -1103,7 +1155,7 @@ async function uploadFile(file) {
 }
 function openEvent(ev, page) {
   EventWS.open(ev, {
-    sb, me, toast, uploadFile, devices, admin: !!profile?.is_admin, demo: DEMO, page, extra: hasExtra, addonSale, tier: curTier, locations: allLocations,
+    sb, me, toast, uploadFile, devices, admin: !!profile?.is_admin, demo: DEMO, guestBase, logo: markeLogo, titel: markeTitel, page, extra: hasExtra, addonSale, tier: curTier, locations: allLocations,
     leadsCount: id => (typeof leads !== 'undefined' && leads.length) ? leads.filter(l => l.event_id === id).length : '–',
     onClose: () => loadEvents(),
     onDelete: async (e, closeWs) => { if (await deleteEventFull(e)) closeWs(); }
@@ -1459,7 +1511,7 @@ async function loadAd() {
   $('#adOn').checked = adData.on !== false;
   for (const f of AD_FIELDS) $('#ad_' + f).value = adData[f] || '';
   $('#ad_color').value = /^#[0-9a-f]{6}$/i.test(adData.color || '') ? adData.color : AD_YELLOW; $('#adColorHex').textContent = $('#ad_color').value;
-  adLogo(adData.logo || ''); adNote();
+  adLogo(adData.logo || ''); adNote(); markeSetzen(); renderPlus();
 }
 function adLogo(url) {
   adData.logo = url; $('#adLogoImg').classList.toggle('hidden', !url); if (url) $('#adLogoImg').src = url;
@@ -1511,7 +1563,7 @@ $('#adSave').onclick = async () => {
   const blob = new Blob([JSON.stringify({ ...clean, at: new Date().toISOString() })], { type: 'application/json' });
   const { error } = await sb.storage.from('photos').upload(PM_AD.path(me.id), blob, { upsert: true, contentType: 'application/json', cacheControl: '60' });
   if (error) return toast('Fehler: ' + error.message, 6000);
-  adData = { ...adData, ...clean }; adNote(); toast('Gespeichert – erscheint in deinen Galerien in etwa einer Minute', 4000);
+  adData = { ...adData, ...clean }; adNote(); markeSetzen(); renderPlus(); toast('Gespeichert – erscheint in deinen Galerien in etwa einer Minute', 4000);
 };
 document.addEventListener('click', e => {
   const k = e.target.dataset?.copy; if (!k) return;
@@ -1523,8 +1575,11 @@ document.addEventListener('click', e => {
 let myPlus = null;
 async function loadMyPlus() {
   if (DEMO) { myPlus = { plus: false, keep_days: 30, storage_gb: 5, ad_own: true }; return; }
-  const [{ data, error }, ad] = await Promise.all([sb.rpc('my_plus'),
-    sb.from('license_addons').select('id').eq('owner_id', me.id).eq('extra', 'plus').not('stripe_subscription', 'is', null).limit(1)]);
+  const adrP = PM_AD.info(me.id, CFG).catch(() => null); // neutrale Adresse für dieses Konto
+  const [{ data, error }, ad, adr] = await Promise.all([sb.rpc('my_plus'),
+    sb.from('license_addons').select('id').eq('owner_id', me.id).eq('extra', 'plus').not('stripe_subscription', 'is', null).limit(1), adrP]);
+  if (adr) adrSetzen(adr); // Abfrage gescheitert: es bleibt, was für dieses Konto zuletzt galt
+  markeSetzen();
   myPlus = !error && data ? { ...data, stripe: !!ad.data?.length } : null; // stripe: es gab schon ein Plus-Abo – Rechnungen und Zahlungsart bleiben erreichbar, auch nach dem Ende
 }
 // Nach der Bezahlung: Bis Stripe das Paket gemeldet hat, gibt es keinen Kauf-Knopf (sonst bucht jemand doppelt). '' | 'wait' | 'late'
@@ -1540,6 +1595,24 @@ async function plusPaid() {
 }
 const PLUS_PRICE = { month: 1000, year: 10000 }; // Vorgabe, bis die Pläne plus-monat/plus-jahr eingeschaltet sind
 const KEEP_TXT = { 30: '1 Monat', 90: '3 Monate', 180: '6 Monate', 365: '1 Jahr' };
+// Auswahl der Adresse (Betreiber 02.01.2027): zwei Zeilen zum Antippen, gespeichert wird sofort
+const adrZeile = (v, name, text) => `<label style="display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid ${gastWahl === v ? 'var(--accent)' : '#e5e5ea'};border-radius:10px;padding:10px 12px;margin-top:8px;cursor:pointer;font-weight:400">
+  <input type="radio" name="gastAdr" value="${v}"${gastWahl === v ? ' checked' : ''} style="width:20px;height:20px;margin:0;flex:none;accent-color:var(--brand-dark)"><span style="min-width:0;overflow-wrap:anywhere"><b translate="no">${esc(name)}</b><br><span class="muted">${text}</span></span></label>`;
+const neutralInfo = () => !gastWahl || profile?.is_admin ? '' : `<div class="small" id="adrBox" style="background:#f5f5f7;border-radius:10px;padding:10px 12px;margin:10px 0 0"><b>Welche Adresse sollen deine Gäste sehen?</b>
+  <div style="margin-top:4px">Sie steht im QR-Code und in den Links zur Galerie.</div>
+  ${adrZeile('neutral', PM_AD.NEUTRAL, 'Neutral, ohne unseren Namen')}${adrZeile('main', new URL(PM_AD.MAIN).host, 'Unsere Adresse')}
+  <div style="margin-top:10px">Dein Dashboard öffnest du auch hier – melde dich dort einmal mit denselben Zugangsdaten an:</div>
+  <a href="https://dashboard.${esc(PM_AD.NEUTRAL)}/" target="_blank" rel="noopener" translate="no"><b>dashboard.${esc(PM_AD.NEUTRAL)}</b></a>
+  ${adData?.logo ? '' : '<div style="margin-top:8px">Tipp: Lade unter „Deine Werbung in der Galerie“ dein Logo hoch, dann steht es auch oben im Dashboard.</div>'}
+  <div class="muted" style="margin-top:8px">An der Fotobox gilt deine Auswahl nach spätestens einer halben Stunde, mit der neuesten Version der Software. Schon gedruckte QR-Codes funktionieren weiter.</div></div>`;
+$('#plusCard').addEventListener('change', async e => {
+  if (e.target.name !== 'gastAdr') return;
+  const id = me.id, v = e.target.value; $$('#adrBox input').forEach(i => { i.disabled = true; });
+  const { data, error } = await sb.rpc('set_guest_address', { p_neutral: v === 'neutral' }).then(r => r, x => ({ error: x }));
+  if (me?.id !== id) return; // inzwischen abgemeldet
+  if (!error && data) { adrSetzen(data); markeSetzen(); }
+  renderPlus(); toast(error ? error.message : 'Gespeichert', error ? 6000 : undefined);
+});
 function renderPlus() {
   $('#plusCard').classList.toggle('hidden', !myPlus); renderKeep(); if (!myPlus) return;
   const { p, any, cents, save } = addonOffer('plus', PLUS_PRICE, shopBill);
@@ -1549,7 +1622,7 @@ function renderPlus() {
   const until = myPlus.until ? fmtDate(myPlus.until) : '';
   $('#plusState').innerHTML = myPlus.plus
     ? `<span class="tag">${profile?.is_admin ? 'Für dich als Betreiber immer dabei' : 'Gebucht'}</span>${!profile?.is_admin && until ? ` <span class="small muted"><span>${myPlus.abo ? 'läuft bis' : 'bis'}</span> ${until}</span>` : ''}${profile?.is_admin || myPlus.keep_days !== 30 ? ''
-      : '<p class="small" style="background:#FFFAEA;border-radius:10px;padding:8px 12px;margin:10px 0 0"><span>Deine Fotos werden zurzeit nach 1 Monat gelöscht. Mit dem Plus-Paket kannst du bis zu 1 Jahr einstellen.</span> <button class="btn small" type="button" data-keep>Frist wählen</button></p>'}`
+      : '<p class="small" style="background:#FFFAEA;border-radius:10px;padding:8px 12px;margin:10px 0 0"><span>Deine Fotos werden zurzeit nach 1 Monat gelöscht. Mit dem Plus-Paket kannst du bis zu 1 Jahr einstellen.</span> <button class="btn small" type="button" data-keep>Frist wählen</button></p>'}${neutralInfo()}`
     : plusWait ? `<p class="small" style="background:#FFFAEA;border-radius:10px;padding:8px 12px;margin:0">${plusWait === 'wait' ? 'Deine Zahlung wird gerade bestätigt. Das dauert meist nur ein paar Sekunden.'
       : 'Deine Zahlung ist noch nicht bestätigt. Je nach Zahlungsart kann das ein paar Tage dauern. Danach wird das Plus-Paket von selbst freigeschaltet – bitte nicht noch einmal buchen.'}</p>`
     : p ? `<button class="btn primary" data-buy type="button" ${shop.ready ? '' : 'disabled'}>Plus-Paket buchen</button>${shop.ready ? '' : ' <span class="small muted">Der Kauf wird gerade eingerichtet und ist bald verfügbar.</span>'}`
@@ -2049,7 +2122,7 @@ async function loadMyCredits() {
 $('#creditPacks').addEventListener('click', async e => {
   const b = e.target.closest('[data-pack]'); if (!b) return;
   b.disabled = true;
-  const { data, error } = await sb.functions.invoke('credits-checkout', { body: { pack: b.dataset.pack } });
+  const { data, error } = await sb.functions.invoke('credits-checkout', { body: { pack: b.dataset.pack, host: location.hostname } });
   if (error || !/^https:\/\/checkout\.stripe\.com\//.test(data?.url || '')) { b.disabled = false; return toast(await fnError(data, error) || 'Die Bezahlseite konnte nicht geöffnet werden.', 9000); }
   location.href = data.url;
 });
@@ -2084,7 +2157,7 @@ let shop = { plans: [], ready: false, addons: [] }, shopBill = 'month';
 const PER = { month: 'pro Monat', year: 'pro Jahr', once: 'einmalig' };
 const TIER_NAME = { free: 'Kostenlos', basis: 'Basis', pro: 'Fotobox' };
 // AGB-Fassung, die der Kunde vor dem Kauf bestätigt – gleich in supabase/functions/license-shop (sonst lehnt der Server den Kauf ab)
-const AGB_V = '2026-12-26';
+const AGB_V = '2026-12-31';
 // Karten der Preisübersicht. Preise und Kauf kommen aus der Tabelle plans (Kennung <tarif>-monat bzw. -jahr); solange ein Tarif
 // noch nicht eingeschaltet ist, zeigt die Karte den geplanten Preis und „bald buchbar“. Fotobox-Abo (Betreiber 05.11.2026): ein Preis
 // für beliebig viele Fotoboxen, 10 € im Monat oder 100 € im Jahr. devices_included >= FLAT_DEVICES bedeutet „beliebig viele“.
@@ -2330,14 +2403,14 @@ async function buyPlan(e) {
   const n = await askBuy(c); if (!n) return; // Anzahl Fotoboxen, Gesamtpreis und AGB bestätigen
   if (dev) { dev.value = n; dev.dispatchEvent(new Event('input', { bubbles: true })); }
   b.disabled = true;
-  const { data, error } = await sb.functions.invoke('license-shop', { body: { action: 'checkout', plan: c.dataset.plan, devices: n, agb: AGB_V } });
+  const { data, error } = await sb.functions.invoke('license-shop', { body: { action: 'checkout', plan: c.dataset.plan, devices: n, agb: AGB_V, host: location.hostname } });
   if (error || !/^https:\/\/checkout\.stripe\.com\//.test(data?.url || '')) { b.disabled = false; return toast(await fnError(data, error) || 'Die Bezahlseite konnte nicht geöffnet werden.', 9000); }
   try { sessionStorage.setItem('pm.kauf', c.dataset.plan); } catch {} // was gekauft wurde – für die Rückkehr von der Bezahlseite
   location.href = data.url;
 }
 $('#shopPortal').onclick = async () => {
   $('#shopPortal').disabled = true;
-  const { data, error } = await sb.functions.invoke('license-shop', { body: { action: 'portal' } });
+  const { data, error } = await sb.functions.invoke('license-shop', { body: { action: 'portal', host: location.hostname } });
   $('#shopPortal').disabled = false;
   if (error || !/^https:\/\/billing\.stripe\.com\//.test(data?.url || '')) return toast(await fnError(data, error) || 'Die Verwaltung bei Stripe konnte nicht geöffnet werden.', 5000);
   location.href = data.url;

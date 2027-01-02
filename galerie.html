@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Fotogalerie</title>
-<script>window.I18N_V = '20261228-8';</script>
+<script>window.I18N_V = '20270102-2';</script>
 <script src="i18n.js?v=20261021-4"></script>
 <script>// Sprache: vom QR-Code der Fotobox (?l=…), sonst die des Handys
 (function () { var q = new URLSearchParams(location.search).get('l'), l = I18N.CODES.indexOf(q) >= 0 ? q : I18N.guess('en');
@@ -43,6 +43,8 @@
   #light.on{display:flex}
   #light img,#light video{max-width:96vw;max-height:76vh;border-radius:8px;background:#000}
   #light .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  #light.sh img,#light.sh video{max-height:min(76vh,calc(100vh - 190px));max-height:min(76vh,calc(100dvh - 190px))} /* Platz für die zweite Knopfzeile „Als Geschenk bestellen“ */
+  #lShop.wait{visibility:hidden}
   #light .nav{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;padding:0;font-size:26px;background:rgba(255,255,255,.9);color:var(--k);border:0;cursor:pointer}
   #light .nav.l{left:10px}#light .nav.r{right:10px}
   footer{text-align:center;color:#6f6f78;font-size:12px;padding:26px 16px 34px}
@@ -125,6 +127,25 @@
   .hgo{display:block;width:100%;min-height:46px;border:0;border-radius:999px;background:#1D1D1B;color:#fff;font:700 15px system-ui,sans-serif;padding:11px 12px;cursor:pointer}
   .hs{display:block;margin-top:7px;font-size:12px;text-align:center;color:#5b5b60}
   @media(max-width:349px){.hero{grid-template-columns:1fr}.hmk>div{max-width:220px;margin:0 auto}}
+  /* Galerie: Karte „Lieblingsfoto als Tasse oder Mauspad“ und Fotoauswahl dazu */
+  .gshop{display:grid;grid-template-columns:minmax(0,320px) 1fr;align-items:center;background:#fff;color:#1D1D1B;border-radius:20px;overflow:hidden;margin:4px 0 18px}
+  .gmk{display:flex;background:#efeae1;align-self:stretch;align-items:center}.gmk>div{flex:1;min-width:0}.gmk .mk{border-radius:0}
+  .gshop .htx{padding:16px 20px}.gshop .htx h2{font-size:23px}.gshop .htx p{font-size:14.5px;margin:4px 0 0}
+  .gshop .htx .gpr{margin:8px 0 12px;font-size:13px}.gpr b{font-size:17px;color:#1D1D1B}
+  .gshop .hgo{max-width:320px}
+  .gshop.wait .htx>*{visibility:hidden}.gmk .mk{aspect-ratio:1}
+  @media(max-width:619px){.gshop{grid-template-columns:1fr}.gmk .mk{aspect-ratio:1.15}.gmk canvas{object-fit:cover}.gshop .htx{padding:12px 14px 14px}.gshop .htx h2{font-size:20px}.gshop .hgo{max-width:none}}
+  .gpick{position:fixed;inset:0;z-index:19;overflow-y:auto;overscroll-behavior:contain;background:#151513;outline:none}
+  .gpick .gph{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top));background:#151513;border-bottom:1px solid var(--line)}
+  .gpick h2{flex:1;min-width:0;margin:0;font:600 20px/1.2 Fredoka,system-ui,sans-serif;outline:none}
+  .gpick .sx{background:rgba(255,255,255,.12);color:#fff}
+  .gpick .gmsg{position:absolute;left:0;right:0;top:100%;margin:0;padding:10px 14px;background:#fff4cc;color:#6b4f00;font-size:14.5px;text-align:center}.gpick .gmsg:empty{display:none}
+  .gpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;padding:10px 10px calc(20px + env(safe-area-inset-bottom));max-width:1100px;margin:0 auto}
+  .gpg button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;background:#26262a;aspect-ratio:1;cursor:pointer}
+  .gpg img{width:100%;height:100%;object-fit:cover;display:block}
+  .gpg button:focus-visible{outline:3px solid var(--y);outline-offset:-3px}
+  .gpg button[aria-busy="true"] img{opacity:.35}.gpg button[aria-busy="true"]::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite}
+  .gback{display:inline-flex;align-items:center;min-height:44px;margin:0 0 6px;color:#e8e8ec;font-weight:600;font-size:15px;text-decoration:none}
   .smore{font:600 19px Fredoka,system-ui,sans-serif;margin:22px 0 10px}
   .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .sp{display:flex;flex-direction:column;gap:2px;text-align:left;background:#fff;color:#1D1D1B;border:0;border-radius:14px;padding:8px 8px 11px;font:inherit;cursor:pointer;transition:transform .15s}
@@ -265,13 +286,13 @@
 <div id="pmad"></div>
 <header><div id="brandTop"></div><h1 id="title">Fotogalerie</h1><p id="sub"></p></header>
 <main id="main"><div class="box"><p>Lädt …</p></div></main>
-<div id="light"><div id="lightMedia"></div><div class="row"><button class="btn" id="lDl">Herunterladen</button><button class="btn ghost" id="lClose">Schließen</button></div><div id="lInfo" style="color:#aaa;font-size:13px"></div>
+<div id="light"><div id="lightMedia"></div><div class="row"><button class="btn" id="lDl">Herunterladen</button><button class="btn ghost" id="lClose">Schließen</button></div><button class="btn" id="lShop" hidden>Als Geschenk bestellen</button><div id="lInfo" style="color:#aaa;font-size:13px"></div>
   <button class="nav l" id="lPrev" aria-label="Vorheriges">‹</button><button class="nav r" id="lNext" aria-label="Nächstes">›</button></div>
 <footer>Diese Seite ist nur über den persönlichen Link erreichbar. Bitte den Link nur an Gäste dieser Veranstaltung weitergeben.</footer>
 
 <script src="config.js?v=20261025-3"></script>
 <script src="icons.js?v=20261021-5"></script>
-<script src="ad.js?v=20261206-1"></script>
+<script src="ad.js?v=20261231-1"></script>
 <script src="shop.js?v=20261225-3"></script>
 <script>
 (function () {
@@ -393,25 +414,27 @@
           ? `<span class="tag msg">▶</span>${msgName(p) ? `<figcaption translate="no">${esc(msgName(p))}</figcaption>` : ''}` : p.kind !== 'photo' ? `<span class="tag">${p.kind === 'video' ? 'Video' : 'GIF'}</span>` : ''}</figure>`).join('')}</div>`;
     document.querySelectorAll('.grid').forEach(g => { g.onclick = e => { const f = e.target.closest('figure'); if (f) open(+f.dataset.i); }; });
     if ($('#zip')) $('#zip').onclick = zipAll;
+    shopCard(() => photos, c => $('#main .keep')?.after(c))();
     if ($('#ssGo')) $('#ssGo').onclick = () => { document.documentElement.requestFullscreen?.().catch(() => {}); slideshow(password); };
   }
 
   const isMsg = p => p.kind === 'video' && /^Videonachricht/.test(p.name || ''), msgName = p => String(p.name || '').replace(/^Videonachricht( von )?/, '').trim();
   const fileName = (p, i) => 'Foto-' + String(i + 1).padStart(3, '0') + '.' + (String(p.path).split('.').pop() || 'jpg');
   const save = (blob, name) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); };
+  let shown = null; // das Foto in der Großansicht selbst: beim Kunden-Link kann sich die Liste währenddessen ändern (Entfernen läuft noch)
   function open(i) {
-    current = (i + photos.length) % photos.length; const p = photos[current];
+    current = (i + photos.length) % photos.length; const p = shown = photos[current];
     $('#lightMedia').innerHTML = p.kind === 'video' ? `<video src="${esc(url(p.path))}" controls autoplay loop playsinline></video>` : `<img src="${esc(url(p.path))}" alt="">`;
     $('#lInfo').innerHTML = (isMsg(p) ? `<span>Videonachricht</span>${msgName(p) ? ` <span translate="no">· ${esc(msgName(p))}</span>` : ''} · ` : '') + `<span>${current + 1} von ${photos.length}</span>`;
     $('#lPrev').style.display = $('#lNext').style.display = photos.length > 1 ? '' : 'none';
-    $('#light').classList.add('on');
+    $('#light').classList.add('on'); shopLink(p);
   }
   const close = () => { $('#light').classList.remove('on'); $('#lightMedia').innerHTML = ''; };
   $('#lClose').onclick = close; $('#lPrev').onclick = () => open(current - 1); $('#lNext').onclick = () => open(current + 1);
   $('#light').onclick = e => { if (e.target.id === 'light') close(); };
   document.addEventListener('keydown', e => { if (!$('#light').classList.contains('on')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') open(current - 1); if (e.key === 'ArrowRight') open(current + 1); });
   $('#lDl').onclick = async () => {
-    const p = photos[current], b = $('#lDl'); b.disabled = true;
+    const p = shown, b = $('#lDl'); b.disabled = true;
     try { const r = await fetchAny(p.path); save(await r.blob(), fileName(p, current)); }
     catch { window.open(url(p.path), '_blank'); } // Notlösung: Bild im neuen Tab, dort lange drücken und speichern
     b.disabled = false;
@@ -428,6 +451,104 @@
       save(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), (info.name || 'Fotos').replace(/[^\wäöüÄÖÜß \-]/g, '_') + '.zip');
     } catch { alert('Das Herunterladen hat nicht geklappt. Bitte später noch einmal versuchen.'); }
     b.disabled = false; b.textContent = 'Alle herunterladen';
+  }
+
+  // ---------- Bestellen aus der Galerie (Betreiber 31.12.2026: „wenn wir alle Bilder schicken, auch Produkte haben“) ----------
+  // Karte über den Fotos und Knopf in der Großansicht, beim Gäste-Link (?g=) und beim Kunden-Link (?k=). Bestellt wird auf der Fotoseite
+  // des gewählten Fotos (?f=…#shop); sie kennt über sessionStorage den Weg zurück. Ohne Shop auf dem Server erscheint nichts.
+  const GBACK = 'pm-gal-back', evOf = path => String(path || '').replace(/^hz\//, '').split('/').slice(0, 2).join('/').toLowerCase();
+  const canShop = p => !!window.PM_SHOP && p?.kind === 'photo' && !p.hidden && /^(hz\/)?[0-9a-f-]{36}\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpe?g|png)$/i.test(p.path);
+  let shopInfo = null, shopNone = false; // Produkte und Preise gelten für alle Fotos: einmal je Galerie gefragt
+  const askShop = p => shopInfo = shopInfo || shopCall({ action: 'info', path: p.path }).then(s => ({ ...s, products: (s.products || []).filter(x => !x.needsOriginal
+    && !(x.type === 'mug' && x.area && x.area[0] / x.area[1] < 1.5)) })).then(s => { shopNone = !s.products.length; return s; }).catch(() => { shopInfo = null; return null; });
+  const bigImg = p => PM_SHOP.loadImg(url(p.path)).catch(e => { const a = window.FOTOBOX_PHOTOS?.altSrc?.(url(p.path)); if (!a) throw e; return PM_SHOP.loadImg(a); });
+  const sharpFor = (s, im) => (s?.products || []).filter(x => PM_SHOP.sharp(x.type, im.naturalWidth, im.naturalHeight, x.area, x.side)); // was mit diesem Foto scharf genug wird
+  // instead: aus der Fotoauswahl – ihr eigener Eintrag im Verlauf wird ersetzt, „Zurück“ führt dann direkt zur Galerie
+  const toOrder = (p, instead) => { try { sessionStorage.setItem(GBACK, JSON.stringify({ ev: evOf(p.path), q: location.search })); } catch {}
+    location[instead ? 'replace' : 'assign'](location.pathname + '?f=' + encodeURIComponent(p.path) + '&l=' + PM_LANG + '#shop'); };
+  const backHtml = () => { try { const o = JSON.parse(sessionStorage.getItem(GBACK) || 'null');
+    if (o?.ev !== evOf(single) || !/^\?/.test(o.q)) return ''; const q = new URLSearchParams(o.q); q.set('l', PM_LANG); // Sprache der Fotoseite mitnehmen
+    return `<a class="gback" href="${esc(location.pathname + '?' + q)}">‹&nbsp;<span>Zurück zur Galerie</span></a>`; } catch {} return ''; };
+  // Knopf in der Großansicht: Sein Platz ist von Anfang an frei, damit „Schließen“ nicht unter dem Finger wegspringt
+  async function shopLink(p) {
+    const b = $('#lShop'), im = $('#lightMedia img'), room = on => { b.hidden = !on; $('#light').classList.toggle('sh', on); };
+    b.classList.add('wait'); room(!shopNone && photos.some(canShop)); if (b.hidden || !canShop(p) || !im) return;
+    const s = await askShop(p); if (s && shopNone) return room(false); if (!s) return;
+    if (!(im.complete && im.naturalWidth)) await new Promise(ok => im.addEventListener('load', ok, { once: true })); // auch nach einem zweiten Versuch (config.js retry)
+    if (shown === p && im.isConnected && sharpFor(s, im).length) b.classList.remove('wait');
+  }
+  $('#lShop').onclick = () => { if (canShop(shown)) toOrder(shown); };
+  // Karte: zeigt das erste Foto, das scharf genug ist, auf bis zu zwei Produkten. list = die gerade sichtbaren Fotos, place = Karte einsetzen.
+  // Gibt sync zurück: nach jeder Änderung der Liste aufrufen – ist das gezeigte Foto weg, sucht die Karte ein neues, ohne Fotos verschwindet sie.
+  // Bis der Shop antwortet, hält eine leere Karte den Platz frei, damit die Fotos nicht unter dem Finger nach unten springen.
+  function shopCard(list, place) {
+    const el = document.createElement('section'); let cur = '', dead = '', busy = false, again = false, paint = null;
+    const show = () => { place(el); if (paint && el.isConnected) { const f = paint; paint = null; el.querySelector('.gmk').innerHTML = f(); } }; // Vorschau erst zeichnen, wenn die Karte wirklich auf der Seite ist (Papierkorb offen)
+    const text = (title, price, ready) => `<div class="gmk" aria-hidden="true"><div><div class="mk"></div></div><div><div class="mk"></div></div></div>
+      <div class="htx"><h2${ready ? ' id="gshopH"' : ''}>${title}</h2>
+        <p>Gedruckt und direkt zu dir nach Hause geschickt.</p>
+        <p class="gpr">${price}</p>
+        <button type="button" class="hgo" aria-haspopup="dialog"${ready ? '' : ' disabled'}>Foto aussuchen</button></div>`;
+    const priceLine = (s, cents) => `<span>ab</span> <b translate="no">${PM_SHOP.price(cents, LOC)}</b> · ${s.ship ? `<span>zzgl. Versand:</span> <span translate="no">${PM_SHOP.price(s.ship, LOC)}</span>` : '<span>Kostenloser Versand</span>'}${s.vat === 0 ? '' : ' · <span>Alle Preise inkl. MwSt.</span>'}`;
+    const wait = () => { cur = ''; paint = null; el.className = 'gshop wait'; el.removeAttribute('aria-labelledby'); el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = text('Dein Lieblingsfoto als Tasse oder Mauspad', priceLine({ ship: 1000 }, 1000), false); };
+    const find = async L => {
+      const s = await askShop(L[0]) || await new Promise(ok => setTimeout(ok, 3000)).then(() => askShop(L[0])); // ein zweiter Versuch, wie auf der Fotoseite
+      if (!s?.products.length) return null;
+      for (const p of L.slice(0, 4)) { try { const im = await bigImg(p), prod = sharpFor(s, im); if (prod.length) return { s, p, im, prod }; } catch {} }
+      return null;
+    };
+    const fill = ({ s, p, im, prod }) => {
+      PM_SHOP.addCss(); cur = p.path;
+      prod.sort((a, b) => (b.type === 'mug') - (a.type === 'mug'));
+      const has = t => prod.some(x => x.type === t), named = prod.filter(x => x.type === 'mug' || has('mug') && x.type === 'mousepad'), from = named.length ? named : prod; // „ab“ gilt für die Produkte in der Überschrift
+      el.className = 'gshop'; el.removeAttribute('aria-hidden'); el.setAttribute('aria-labelledby', 'gshopH');
+      el.innerHTML = text(has('mug') && has('mousepad') ? 'Dein Lieblingsfoto als Tasse oder Mauspad' : has('mug') ? 'Dein Lieblingsfoto als Tasse' : 'Dein Lieblingsfoto als Geschenk', priceLine(s, Math.min(...from.map(x => x.cents))), true);
+      paint = () => from.slice(0, 2).map(x => `<div>${PM_SHOP.mockup(x.type, im.src, im.naturalWidth > im.naturalHeight, { uid: x.uid, area: x.area, side: x.side })}</div>`).join('');
+      el.querySelector('.hgo').onclick = e => pickPhoto(list().filter(canShop), s, e.currentTarget);
+    };
+    return async function sync() {
+      const L = list().filter(canShop), key = L.slice(0, 4).map(p => p.path).join();
+      if (!L.length || key === dead) { cur = ''; el.remove(); return; }
+      if (cur && L.some(p => p.path === cur)) return show();
+      if (el.className !== 'gshop wait') wait();
+      show(); if (busy) { again = true; return; }
+      busy = true; const hit = await find(L).catch(() => null); busy = false;
+      if (hit) fill(hit); else dead = key;
+      if (again) { again = false; return sync(); }
+      hit ? show() : el.remove();
+    };
+  }
+  // Fotoauswahl im Vollbild. Reicht die Auflösung für kein Produkt, sagt sie das gleich hier, statt auf eine Seite ohne Produkte zu führen.
+  let pickShut = null, pickBack = false; // offene Auswahl; pickBack: „Zurück“ kam von uns selbst (× oder Esc)
+  addEventListener('popstate', () => { if (pickBack) { pickBack = false; return; } pickShut?.(true); });
+  addEventListener('pageshow', e => { if (e.persisted) pickShut?.(true); }); // aus dem Zwischenspeicher zurück: Galerie statt alter Auswahl
+  function pickPhoto(L, s, opener) {
+    const d = document.createElement('div'); d.className = 'gpick'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'gpickH');
+    d.innerHTML = `<div class="gph"><h2 id="gpickH" tabindex="-1">Welches Foto möchtest du bestellen?</h2><button type="button" class="sx" aria-label="Schließen">×</button><p class="gmsg" role="status"></p></div>
+      <div class="gpg">${L.map((p, i) => `<button type="button" data-i="${i}" aria-label="Foto ${photos.indexOf(p) + 1 || i + 1}"><img loading="lazy" src="${esc(url(p.thumb || p.path))}" alt=""></button>`).join('')}</div>`; // Nummer wie in der Galerie
+    const over = document.documentElement.style.overflow, shut = pop => { if (pickShut !== shut) return; pickShut = null; turn++; document.removeEventListener('keydown', key, true); document.documentElement.style.overflow = over; d.remove(); opener?.focus?.({ preventScroll: true });
+      if (pop !== true && history.state?.pick) { pickBack = true; history.back(); } };
+    const key = e => { if (e.key === 'Escape') { e.stopPropagation(); return shut(); } if (e.key !== 'Tab') return;
+      const f = d.querySelectorAll('button'), a = f[0], z = f[f.length - 1], n = document.activeElement; // Tab bleibt im Fenster
+      if (e.shiftKey && (n === a || !d.contains(n) || n.id === 'gpickH')) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && (n === z || !d.contains(n))) { e.preventDefault(); a.focus(); } };
+    d.querySelector('.sx').onclick = () => shut();
+    const say = t => { d.querySelector('.gmsg').textContent = t; }; let turn = 0; // zählt die Tipps: ein neues Foto löst die laufende Prüfung ab
+    d.querySelector('.gpg').onclick = async e => {
+      const b = e.target.closest('button[data-i]'); if (!b || b.hasAttribute('aria-busy')) return; const p = L[+b.dataset.i], my = ++turn;
+      d.querySelectorAll('[aria-busy]').forEach(x => x.removeAttribute('aria-busy')); say(''); b.setAttribute('aria-busy', 'true');
+      const check = async () => sharpFor(s, await bigImg(p)).length || (await shopCall({ action: 'info', path: p.path })).originals > 0; // mit Original aus der Kamera reicht es immer
+      let t = 0; const late = new Promise((_, no) => { t = setTimeout(() => no(new Error('Zeit')), 15000); });
+      try {
+        const ok = await Promise.race([check(), late]); if (my !== turn) return;
+        if (ok) return toOrder(p, !!history.state?.pick);
+        say('Dieses Foto ist für den Druck zu klein. Bitte wähle ein anderes.');
+      } catch { if (my === turn) say('Das Foto ist gerade nicht erreichbar. Bitte gleich noch einmal versuchen.'); }
+      finally { clearTimeout(t); b.removeAttribute('aria-busy'); }
+    };
+    pickShut = shut; if (!history.state?.pick) try { history.pushState({ pick: 1 }, ''); } catch {}
+    document.addEventListener('keydown', key, true); document.documentElement.style.overflow = 'hidden';
+    document.body.appendChild(d); d.querySelector('h2').focus({ preventScroll: true });
   }
 
   // Foto-Shop unter dem Einzelfoto: Tasse, Mauspad, Magnet … mit dem eigenen Foto (Druck und Versand: Printful oder Gelato,
@@ -480,7 +601,7 @@
     const cards = id => document.querySelectorAll('[data-mk]').forEach(c => { const p = s.products.find(x => x.id === c.dataset.mk); if (p && (!id || id === p.id)) c.innerHTML = mk(p); });
     let names = s.countries.join(', ');
     try { const dn = new Intl.DisplayNames([LOC], { type: 'region' }); names = s.countries.map(c => dn.of(c)).join(', '); } catch {}
-    const L = s.legal, link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : '';
+    const L = s.legal, link = (u, t) => u ? `<a href="${esc(PM_AD.neutralHost(location.hostname) && u.startsWith(PM_AD.MAIN) ? u.slice(PM_AD.MAIN.length) : u)}" target="_blank" rel="noopener">${t}</a>` : '';
     const vatTxt = s.vat === 0 ? '<span>Kein Ausweis der Umsatzsteuer (§ 19 UStG).</span>' : '<span>Alle Preise inkl. MwSt.</span>';
     const shipTxt = s.ship ? `<span>Versand:</span> <b translate="no">${eur(s.ship)}</b>` : '<span>Kostenloser Versand</span>';
     const fullQ = '<p class="snote">Gedruckt wird dein Foto ohne Rahmen in voller Qualität.</p>';
@@ -500,8 +621,10 @@
       <p class="slegal">${vatTxt} · ${shipTxt} · <span>Lieferung nach:</span> <span translate="no">${esc(names)}</span></p>
       <p class="slegal">${s.seller ? `<span>Verkäufer:</span> <span translate="no">${esc(s.seller)}</span> · ` : ''}${[link(L.agb, 'AGB'), link(L.privacy, 'Datenschutz'), link(L.imprint, 'Impressum'), link(L.withdrawal, 'Widerrufsbelehrung')].filter(Boolean).join(' · ')}</p>`;
     // Kam die Antwort spät, steht „Link an mich senden“ schon da: dann darunter einfügen, damit nichts unter dem Finger wegspringt
-    const late = $('.late'); if (late && !late.hidden) late.after(sec); else { ($('#shopAt') || $('#main')).appendChild(sec); if (late) late.hidden = false; }
+    const late = $('.late'), slow = !!late && !late.hidden; if (slow) late.after(sec); else { ($('#shopAt') || $('#main')).appendChild(sec); if (late) late.hidden = false; }
     shopCount('seite');
+    if (location.hash === '#shop') { if (!slow && scrollY < 10) sec.scrollIntoView({ block: 'start' }); // aus der Galerie: gleich zu den Produkten – nicht mehr, wenn der Gast schon liest
+      try { history.replaceState(history.state, '', location.pathname + location.search); } catch {} }
 
     const dlg = document.createElement('div'); dlg.id = 'sdlg'; dlg.className = 'sdlg';
     dlg.innerHTML = `<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sdName">
@@ -838,7 +961,7 @@
         // nicht die gezeigte. Einmal neu laden, klappt das nicht, Hinweis statt Bestellung.
         if (cur.area && !place) { await showEditor(rel()); if (stale(tk)) return; if (!place) throw new Error('Dein Foto konnte gerade nicht geladen werden.'); }
         const r4 = v => Math.round(v * 1e4) / 1e4;
-        const j = await shopCall({ action: 'checkout', path, ...(cur.area ? { area: cur.area } : {}), product: cur.id, qty, pick, lang: PM_LANG, test: testing, ...(place ? { place: { x: r4(place.x), y: r4(place.y), w: r4(place.w) } } : {}) });
+        const j = await shopCall({ action: 'checkout', path, ...(cur.area ? { area: cur.area } : {}), product: cur.id, qty, pick, lang: PM_LANG, host: location.hostname, test: testing, ...(place ? { place: { x: r4(place.x), y: r4(place.y), w: r4(place.w) } } : {}) });
         if (stale(tk)) return;
         // Antwort ohne Adresse: Shop inzwischen ausgeschaltet (der Server meldet dann products: []) oder ein anderer Fehler
         if (!j?.url) throw new Error(Array.isArray(j?.products) ? 'Bestellen ist gerade nicht möglich. Bitte später noch einmal versuchen.' : 'Das hat nicht geklappt. Bitte noch einmal versuchen.');
@@ -902,7 +1025,7 @@
       mainSrc = curSrc = src;
       const shareOk = canShare(new File([new Blob([''], { type })], fileName(), { type }));
       $('#title').textContent = vid ? 'Dein Video ist da!' : 'Dein Foto ist da!'; $('#sub').textContent = 'Speichern, teilen, Erinnerung behalten.';
-      $('#main').innerHTML = `${orderNote()}<div class="polaroid">${vid ? `<video src="${esc(src)}" controls autoplay loop playsinline muted></video>` : `<img src="${esc(blob ? URL.createObjectURL(blob) : src)}" alt="Dein Foto">`}
+      $('#main').innerHTML = `${backHtml()}${orderNote()}<div class="polaroid">${vid ? `<video src="${esc(src)}" controls autoplay loop playsinline muted></video>` : `<img src="${esc(blob ? URL.createObjectURL(blob) : src)}" alt="Dein Foto">`}
           <div class="cap">${capHtml()}</div></div>
         <div class="acts"><button class="btn" id="oneDl">${I('download')} ${vid ? 'Video speichern' : 'Foto speichern'}</button>${shareOk ? `<button class="btn ghost" id="oneSh">${I('share')} Teilen</button>` : ''}</div>
         <div id="shopAt"></div>
@@ -1048,6 +1171,7 @@
     const shareText = () => T('Hier sind die Fotos von unserer Feier:') + ' ' + guestLink + (r.guest_pw ? '\n' + T('Passwort:') + ' ' + r.guest_pw : '');
     const left = p => Math.max(1, Math.ceil((Date.parse(p.hidden) + TRASH_DAYS * 864e5 - Date.now()) / 864e5));
     const view = () => M.all.filter(p => !!p.hidden === M.bin);
+    const card = shopCard(() => M.all.filter(p => !p.hidden), c => { if (!M.bin) $('#main .mshare')?.after(c); }); // Bestell-Karte: draw() baut die Seite neu, die Karte bleibt dieselbe
     const draw = () => {
       const L = view(), nBin = M.all.filter(p => p.hidden).length, nOn = M.all.length - nBin, k = M.sel.size;
       photos = L; // Großansicht (Lupe) und Herunterladen zeigen die gerade sichtbare Liste
@@ -1065,6 +1189,7 @@
         ${M.bin ? `<p class="keep" style="margin:0 0 12px"><span>Fotos im Papierkorb werden nach 30 Tagen automatisch gelöscht.</span></p>` : ''}
         ${L.length ? `<div class="grid pick">${L.map((p, i) => `<figure data-i="${i}" class="${M.sel.has(p.path) ? 'sel' : ''}">${p.thumb || p.kind !== 'video' ? `<img loading="lazy" src="${esc(url(p.thumb || p.path))}" alt="">` : `<video src="${esc(url(p.path))}#t=0.5" preload="metadata" muted playsinline></video>`}<span class="ck">${M.sel.has(p.path) ? '✓' : ''}</span><button class="zoom" data-z="${i}" aria-label="Groß ansehen" title="Groß ansehen">🔍</button>${M.bin ? `<span class="left"><span>noch</span> ${left(p)} <span>${left(p) === 1 ? 'Tag' : 'Tage'}</span></span>` : p.kind !== 'photo' ? `<span class="tag">${p.kind === 'video' ? 'Video' : 'GIF'}</span>` : ''}</figure>`).join('')}</div>`
           : `<div class="box" style="margin:4vh auto"><p>${M.bin ? 'Der Papierkorb ist leer.' : 'Noch keine Fotos – sobald Fotos gemacht wurden, erscheinen sie hier.'}</p></div>`}`;
+      card();
     };
     const toast = t => { const d = document.createElement('div'); d.textContent = T(t); d.style.cssText = 'position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:30;background:#fff;color:#111;padding:10px 16px;border-radius:999px;font:600 14px system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.4)'; document.body.appendChild(d); setTimeout(() => d.remove(), 3000); };
     const reload = async () => { try { const n = await rpc('gallery_manage', { p_token: mtoken, p_password: password }); if (n.ok) M.all = n.photos || []; } catch {} };

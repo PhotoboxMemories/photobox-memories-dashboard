@@ -124,15 +124,25 @@
     if (pm && pm.on) for (const k of FROM_PM) x[k] = pm[k];
     return Object.assign(x, { on: true, tel: o ? o.tel : '', wa: o ? o.wa : '', privacy: own ? own.privacy : '' });
   }
+  // Was der Server über ein Konto sagt (brand_info): wessen Werbung (ad_owner) und unter welcher Adresse Gäste landen (guest_url)
+  const info = async (owner, cfg) => {
+    const r = await fetch(cfg.supabaseUrl + '/rest/v1/rpc/brand_info', { method: 'POST', body: JSON.stringify({ p_owner: owner }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined,
+      headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey } });
+    if (!r.ok) throw new Error('Server ' + r.status);
+    return r.json();
+  };
+  // Neutrale Adresse für Kunden mit Paket (SQL 202612310001): Gäste-Seiten unter NEUTRAL, das Dashboard unter dashboard.NEUTRAL.
+  // Dieselben Dateien liegen unter beiden Adressen. *.pages.dev = Testadresse derselben Seite bei Cloudflare.
+  const NEUTRAL = 'meine-eventfotos.de', MAIN = 'https://dashboard.photobox-memories.de/';
+  const neutralHost = h => { h = String(h || '').toLowerCase(); return h === NEUTRAL || h.endsWith('.' + NEUTRAL) || h.endsWith('.pages.dev'); };
+  const guestUrl = j => { const u = String(j?.guest_url || ''); return /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+\/$/.test(u) ? u : ''; };
   async function load(owner, cfg, raw) {
     if (!UUID.test(owner || '') || !cfg?.supabaseUrl) return null;
     owner = owner.toLowerCase();
     const ownAd = fetchAd(owner, cfg); // wird in jedem Fall gebraucht → gleich starten, nicht erst nach brand_info
     let brand = owner;
     if (!raw) try {
-      const r = await fetch(cfg.supabaseUrl + '/rest/v1/rpc/brand_info', { method: 'POST', body: JSON.stringify({ p_owner: owner }),
-        headers: { 'Content-Type': 'application/json', apikey: cfg.supabaseAnonKey, Authorization: 'Bearer ' + cfg.supabaseAnonKey } });
-      const j = r.ok ? await r.json() : null;
+      const j = await info(owner, cfg);
       // ad_owner (SQL 202611210001) entscheidet; ältere Datenbank: brand_owner wie bisher
       const k = UUID.test(j?.ad_owner || '') ? j.ad_owner : j?.brand_owner;
       if (UUID.test(k || '')) brand = k.toLowerCase();
@@ -141,5 +151,5 @@
     const [pm, own] = await Promise.all([fetchAd(brand, cfg), ownAd]);
     return pm || own ? withContact(pm, own) : null;
   }
-  G.PM_AD = { normalize, has, html, css: CSS, addCss, path, publicUrl, ownerOf, load, withContact, button, paint, contrast };
+  G.PM_AD = { normalize, has, html, css: CSS, addCss, path, publicUrl, ownerOf, load, info, guestUrl, neutralHost, NEUTRAL, MAIN, withContact, button, paint, contrast };
 })(typeof window !== 'undefined' ? window : globalThis);

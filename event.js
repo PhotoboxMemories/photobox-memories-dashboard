@@ -461,7 +461,9 @@
     #ws .wtop{gap:8px;padding:0 10px;height:52px}
     #ws .mnav{display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;padding:5px 11px}
     #ws .wtop .logo .pm-logo>span{display:none!important}
-    #ws .wtop .en{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+    #ws .wtop .logo{flex:0 1 auto;min-width:0;max-width:34%;overflow:hidden}
+    #ws .wtop .logo img{max-width:100%!important}
+    #ws .wtop .en{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:90px;flex:1}
     #ws .wtop .sp,#ws .wtop .st,#ws .tb .tl{display:none}
     #ws .tb{padding:7px 9px}
     #ws nav.side{position:fixed;left:0;top:52px;bottom:0;z-index:60;width:min(300px,84vw);transform:translateX(-102%);transition:transform .25s ease;box-shadow:4px 0 24px rgba(0,0,0,.18)}
@@ -654,7 +656,7 @@
     const PRO_ACTIONS = ['editlay', 'edit1', 'upattract', 'editscreen', 'editshare'];
     let page = ctx.page || 'dash', sub = {};
     const root = document.createElement('div'); root.id = 'ws';
-    root.innerHTML = `<div class="wtop"><button class="tb mnav" data-a="mnav" title="Menü" aria-label="Menü">☰</button><div class="logo">${LOGO(28)}</div><span class="en"></span><span class="sp"></span>
+    root.innerHTML = `<div class="wtop"><button class="tb mnav" data-a="mnav" title="Menü" aria-label="Menü">☰</button><div class="logo">${ctx.logo ? ctx.logo(28) : LOGO(28)}</div><span class="en"></span><span class="sp"></span>
       <span class="st"></span><button class="tb" data-a="help" title="Einstellung suchen">${ICON('search', 16)}<span class="tl"> Suchen</span></button><button class="tb" data-a="sharelink" title="Teilen">${ICON('share', 16)}<span class="tl"> Teilen</span></button><button class="tb" data-a="preview" title="Vorschau">${ICON('eye', 16)}<span class="tl"> Vorschau</span></button></div>
       <div class="wbody"><nav class="side"></nav><div class="navshade"></div><main class="wm"></main></div>`;
     document.body.appendChild(root);
@@ -666,7 +668,7 @@
     const ai = { p: '', a: '', pick: '', cat: '', custom: false, edit: -1, photo: '', result: '', busy: false, recent: [], lib: null };
     // „Meine KI-Stile“: getestete Stile (Name, Prompt, Vorschaubild) gehören zum Konto und lassen sich in jedes Event
     // übernehmen, ohne neu zu generieren (Tabelle ai_styles). Der Betreiber kann einzelne Stile für alle Kunden freigeben
-    // („Stile von Photobox Memories“); die sehen und übernehmen sie, ändern können sie sie nicht.
+    // („Fertige Stile“); die sehen und übernehmen sie, ändern können sie sie nicht.
     const aiLibLoad = async () => {
       ai.lib = 'loading';
       try {
@@ -684,7 +686,7 @@
     async function aiLibSave(item) {
       if (!Array.isArray(ai.lib)) return ctx.toast('„Meine KI-Stile“ ist noch nicht bereit.', 5000);
       if (aiInLib(item)) return ctx.toast('Dieser Stil ist schon in „Meine KI-Stile“.');
-      // Stile des Betreibers sind sofort für alle Kunden freigegeben („Stile von Photobox Memories“, mit 👥 zurücknehmbar)
+      // Stile des Betreibers sind sofort für alle Kunden freigegeben („Fertige Stile“, mit 👥 zurücknehmbar)
       const { data, error } = await ctx.sb.from('ai_styles').insert({ name: String(item.name || 'Mein Stil').slice(0, 60), prompt: String(item.prompt).slice(0, 1200), thumb: item.thumb || null, category: AI_CATS.includes(item.category) ? item.category : 'Sonstiges', ...(ctx.admin ? { shared: true } : {}) }).select('id,name,prompt,thumb,shared,owner,category').single();
       if (error) return ctx.toast('Speichern fehlgeschlagen: ' + error.message, 6000);
       ai.lib = [data, ...ai.lib]; render(); ctx.toast(ctx.admin ? 'In „Meine KI-Stile“ gespeichert und für alle Kunden freigegeben' : 'In „Meine KI-Stile“ gespeichert');
@@ -733,7 +735,7 @@
     // Stile nach Themen sortiert halten (Reihenfolge wie AI_CATS, eigene Stile ohne Thema zuerst) – so sehen Gäste sie an der Fotobox
     const aiCatRank = k => k ? (AI_CATS.indexOf(k) + 1 || AI_CATS.length) : 0;
     const aiSortPrompts = () => { S.ai.prompts = S.ai.prompts.map((p, i) => [p, i]).sort((x, y) => aiCatRank(x[0].cat) - aiCatRank(y[0].cat) || x[1] - y[1]).map(x => x[0]); };
-    // Stile aus „Meine KI-Stile“ bzw. „Stile von Photobox Memories“ übernehmen – einzeln, ein ganzes Thema oder alle (ohne Credits)
+    // Stile aus „Meine KI-Stile“ bzw. „Fertige Stile“ übernehmen – einzeln, ein ganzes Thema oder alle (ohne Credits)
     function aiAddStyles(list) {
       const have = new Set(S.ai.prompts.map(p => p.prompt)); let n = 0, full = false;
       for (const x of list) {
@@ -823,7 +825,7 @@
     });
     $(root, '.navshade').addEventListener('click', () => root.classList.remove('navopen'));
     // Hilfe-Suche (hilfe.js, dieselbe wie in der Fotobox): Stichwort eintippen → wie man es einstellt, „Hingehen“ öffnet die Seite
-    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20261228-2'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    const helpLib = () => G.FotoboxHelp ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'hilfe.js?v=20270102-1'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     const closeEditor = () => close(); // Editor schließen (für Themen auf den Hauptseiten, z. B. „Meine Lizenzen“)
     async function openHelp() {
       try { await helpLib(); } catch { return ctx.toast('Die Hilfe konnte nicht geladen werden.'); }
@@ -1353,7 +1355,7 @@
       }
       if (a === 'ai-lib-share-all') { // nur Betreiber: alle eigenen Stile auf einmal für alle Kunden freigeben
         const L = Array.isArray(ai.lib) ? ai.lib.filter(x => !x.shared) : []; if (!ctx.admin || !L.length) return;
-        if (!await (G.pmConfirm || (async x => confirm(x)))(`${L.length} Stil(e) für alle Kunden freigeben? Deine Kunden sehen sie dann unter „Stile von Photobox Memories“ – mit Bild. Tipp: vorher „Bilder mit Testpaar erneuern“, damit keine echten Personen zu sehen sind.`)) return;
+        if (!await (G.pmConfirm || (async x => confirm(x)))(`${L.length} Stil(e) für alle Kunden freigeben? Deine Kunden sehen sie dann unter „Fertige Stile“ – mit Bild. Tipp: vorher „Bilder mit Testpaar erneuern“, damit keine echten Personen zu sehen sind.`)) return;
         const { error } = await ctx.sb.from('ai_styles').update({ shared: true }).in('id', L.map(x => x.id));
         if (error) return ctx.toast(error.message, 6000);
         L.forEach(x => { x.shared = true; }); render(); ctx.toast(`${L.length} Stil(e) für alle Kunden freigegeben`); return;
@@ -1372,7 +1374,7 @@
               if (error) throw error; x.thumb = url; ok++; if (page === 'ai' && (i % 3 === 2 || i === L.length - 1)) render();
             } catch (e) { fail++; last = e?.message || String(e); console.warn('Testpaar-Bild', x.name, last); if (/Guthaben|anmelden|freigegeben|nicht erreichbar/i.test(last)) { stop = last; break; } }
           }
-        } finally { ai.busy = false; status(''); document.title = 'Photobox Memories – Dashboard'; render(); }
+        } finally { ai.busy = false; status(''); document.title = ctx.titel ? ctx.titel() : 'Dashboard'; render(); }
         ctx.toast(`${ok} von ${L.length} Bildern erzeugt${fail ? ` – ${fail} Fehler: ${last}` : ''}${stop ? ' (abgebrochen)' : ''}`, 12000); return;
       }
       if (a === 'ai-lib-add') { const p = S.ai.prompts[+t.dataset.i]; if (p) await aiLibSave(p); return; }
@@ -1392,7 +1394,7 @@
       }
       if (a === 'ai-cat-del') { // Stile dieses Ereignisses entfernen: ein Thema (data-cat, '' = eigene Stile) oder alle ('*')
         const k = t.dataset.cat ?? '*', drop = S.ai.prompts.filter(p => k === '*' || (p.cat || '') === k); if (!drop.length) return;
-        if (!await (G.pmConfirm || (async text => confirm(text)))(k === '*' ? `Alle ${drop.length} Stile aus diesem Event entfernen? „Meine KI-Stile“ und die Stile von Photobox Memories bleiben erhalten.` : `${drop.length} Stile aus dem Thema „${k || 'Eigene Stile'}“ aus diesem Event entfernen?`, 'Entfernen')) return;
+        if (!await (G.pmConfirm || (async text => confirm(text)))(k === '*' ? `Alle ${drop.length} Stile aus diesem Event entfernen? „Meine KI-Stile“ und die fertigen Stile bleiben erhalten.` : `${drop.length} Stile aus dem Thema „${k || 'Eigene Stile'}“ aus diesem Event entfernen?`, 'Entfernen')) return;
         const gone = new Set(drop.map(p => p.id)); S.ai.prompts = S.ai.prompts.filter(p => !gone.has(p.id));
         if (gone.has(S.ai.selectedId)) S.ai.selectedId = '';
         ai.edit = -1; S.ai = AIEvent.normalize(S.ai); save(); render(); ctx.toast(`${drop.length} Stile entfernt`); return;
@@ -1621,13 +1623,15 @@
     // Foto lädt auch nach allen neuen Versuchen nicht (FOTOBOX_PHOTOS.retry, z. B. leere Datei vom Hochladen): Kachel rot markieren
     if (!G.__pmGalKaputt) { G.__pmGalKaputt = true; document.addEventListener('error', e => { const el = e.target;
       if (el?.tagName === 'IMG' && el.closest('#ws .gal figure') && (+el.dataset.tries >= 5 || !G.FOTOBOX_PHOTOS?.retry)) el.closest('figure').classList.add('kaputt'); }, true); }
-    const shareLink = () => E.share_token ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'galerie.html?g=' + E.share_token : '';
+    // Adresse für alle Links der Gäste: mit Paket die neutrale (index.html, guestBase)
+    const gBase = () => ctx.guestBase ? ctx.guestBase() : location.origin + location.pathname.replace(/[^/]*$/, '');
+    const shareLink = () => E.share_token ? gBase() + 'galerie.html?g=' + E.share_token : '';
     // Kunden-Link (Betreiber 17.11.2026): eigener geheimer Link + Passwort nur für den Kunden des Vermieters (z. B. das Brautpaar).
     // Dort entfernt er selbst Fotos (Papierkorb, 30 Tage wiederherstellbar) und schickt den Gäste-Link weiter. Der Vermieter verschickt
     // ihn hier selbst: kopieren, WhatsApp oder E-Mail. Server: SQL 202611170002 (gallery_manage_link) + photo-store.
     const kun = { token: ev.manage_token || '', pw: ev.manage_pw || '', busy: false, missing: false };
     const kLang = () => S.x.lang?.guest || G.PM_LANG || 'de', kT = s => I18N.t(s, kLang());
-    const kundeLink = () => kun.token ? location.origin + location.pathname.replace(/[^/]*$/, '') + 'galerie.html?k=' + kun.token + (kLang() !== 'de' ? '&l=' + kLang() : '') : '';
+    const kundeLink = () => kun.token ? gBase() + 'galerie.html?k=' + kun.token + (kLang() !== 'de' ? '&l=' + kLang() : '') : '';
     const kundeText = () => [kT('Hallo! Hier ist eure Online-Galerie:') + ' ' + (S.title || E.name || ''), '',
       kT('Zum Verwalten – nur für euch, bitte nicht weitergeben:'), kundeLink(), kT('Passwort:') + ' ' + kun.pw, '',
       kT('Dort könnt ihr Fotos entfernen und findet den Link für eure Gäste.'),
@@ -2190,7 +2194,7 @@
           const L = S.x.startLogo, opt = [['own', 'Mein Firmenlogo (aus „Meine Lizenzen“ → Werbung)'], ['event', 'Logo dieses Ereignisses'], ['image', 'Eigenes Bild'], ['none', 'Nichts – nur das Kamera-Symbol']];
           return `<h2>Logo in der Startanimation</h2><div class="card">
             <p style="color:#6b6b78;margin:0 0 10px">In der Mitte der Startanimation ist eine weiße Scheibe – dort steht Ihr Logo. Die Vorschau zeigt es genau so wie auf der Fotobox.</p>
-            ${(has && S.startDisplay !== 'std') || S.startDisplay === 'live' || S.startDisplay === 'anim' ? `<p style="background:#FFF3C4;color:#8a6400;border-radius:8px;padding:8px 10px;font-size:13px;margin:0 0 10px">${S.startDisplay === 'anim' ? 'Die Startanimation ist gerade nicht zu sehen, weil oben „Animation (selbst wählen)“ eingestellt ist.' : has ? 'Die Startanimation ist gerade nicht zu sehen, weil oben ein eigenes Video bzw. Bild gewählt ist. Zum Verwenden oben „Startanimation mit Logo“ wählen – das Video bleibt gespeichert.' : 'Die Startanimation ist gerade nicht zu sehen, weil „Live-Bild der Kamera“ gewählt ist. Zum Verwenden oben „Standard-Video von Photobox Memories“ wählen.'}</p>` : ''}
+            ${(has && S.startDisplay !== 'std') || S.startDisplay === 'live' || S.startDisplay === 'anim' ? `<p style="background:#FFF3C4;color:#8a6400;border-radius:8px;padding:8px 10px;font-size:13px;margin:0 0 10px">${S.startDisplay === 'anim' ? 'Die Startanimation ist gerade nicht zu sehen, weil oben „Animation (selbst wählen)“ eingestellt ist.' : has ? 'Die Startanimation ist gerade nicht zu sehen, weil oben ein eigenes Video bzw. Bild gewählt ist. Zum Verwenden oben „Startanimation mit Logo“ wählen – das Video bleibt gespeichert.' : 'Die Startanimation ist gerade nicht zu sehen, weil „Live-Bild der Kamera“ gewählt ist. Zum Verwenden oben „Standard-Video“ wählen.'}</p>` : ''}
             <div class="row" style="align-items:flex-end;gap:12px;margin-bottom:4px"><canvas id="wsAnimP" width="288" height="512" style="width:144px;border-radius:8px;background:#111"></canvas><canvas id="wsAnimL" width="512" height="288" style="width:256px;max-width:calc(100% - 156px);border-radius:8px;background:#111"></canvas></div>
             <label class="l">Was steht in der Scheibe?</label><select data-s="x.startLogo.src" data-rerender="1">${opt.map(([k, n]) => `<option value="${k}" ${L.src === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
             ${L.src === 'image' ? up('x.startLogo.url', 'Bild für die Scheibe', 'image/*', 'Am schönsten: PNG mit durchsichtigem Hintergrund') : ''}
@@ -2222,7 +2226,7 @@
           <p style="color:#6b6b78;margin:0 0 6px">Läuft auf dem Startbildschirm in Endlosschleife – ein Tipp darauf startet die Fotobox. Die Fotobox erkennt selbst, ob ihr Bildschirm hoch oder quer steht, und nimmt das passende. Ist nur eins hochgeladen, gilt es für beide.</p>
           ${proOnly(slot('portrait') + slot('landscape'))}
           <p style="color:#777;font-size:12.5px;margin:8px 0 0">MP4-Video oder JPG/PNG-Bild · höchstens 50 MB · Tipp: In Canva oder CapCut gibt es fertige Vorlagen für Hochzeit, Geburtstag und Firmenfeier.</p>
-          <label class="l">Auf dem Startbildschirm zeigen</label><select data-s="startDisplay"><option value="media" ${!['live', 'anim', 'std'].includes(S.startDisplay) || (S.startDisplay === 'std' && !has) ? 'selected' : ''}>${has ? 'Mein Video bzw. Bild' : 'Standard-Video von Photobox Memories'}</option>${has ? `<option value="std" ${S.startDisplay === 'std' ? 'selected' : ''}>Startanimation mit Logo</option>` : ''}<option value="anim" ${S.startDisplay === 'anim' ? 'selected' : ''}>Animation (selbst wählen)</option><option value="live" ${S.startDisplay === 'live' ? 'selected' : ''}>Live-Bild der Kamera</option></select>
+          <label class="l">Auf dem Startbildschirm zeigen</label><select data-s="startDisplay"><option value="media" ${!['live', 'anim', 'std'].includes(S.startDisplay) || (S.startDisplay === 'std' && !has) ? 'selected' : ''}>${has ? 'Mein Video bzw. Bild' : 'Standard-Video'}</option>${has ? `<option value="std" ${S.startDisplay === 'std' ? 'selected' : ''}>Startanimation mit Logo</option>` : ''}<option value="anim" ${S.startDisplay === 'anim' ? 'selected' : ''}>Animation (selbst wählen)</option><option value="live" ${S.startDisplay === 'live' ? 'selected' : ''}>Live-Bild der Kamera</option></select>
           ${S.startDisplay === 'anim' ? startAnimCard() : has && S.startDisplay === 'std' ? `<p style="color:#6b6b78;font-size:12.5px;margin:6px 0 0"><span>Ihr Video bzw. Bild bleibt gespeichert. Zum Zurückwechseln oben „Mein Video bzw. Bild“ wählen.</span>${S.startScreen ? ' <span>Die Gestaltung unter 2 wird bei der Startanimation nicht gezeigt.</span>' : ''}</p>` : has ? '' : '<p style="color:#6b6b78;font-size:12.5px;margin:6px 0 0">Ohne eigenes Video zeigt die Fotobox unsere Startanimation (schwebende Fotos, in der Mitte Ihr Logo – passend für Hoch- und Querformat).</p>'}</div>
           ${proOnly(stdLogoCard(has), 'Ab Basis', freeTier())}
           <h2>2 · Texte und Logo darüberlegen <span style="font-weight:400;color:#888;font-size:14px">(freiwillig)</span></h2><div class="card">
@@ -2316,8 +2320,8 @@
           ${!lib || lib === 'loading' ? '<p style="color:#6b6b78;font-size:13px">Lädt …</p>' : lib.error ? `<p style="color:#c98a00;font-size:13px">${lib.error === 'setup' ? 'Noch nicht eingerichtet (supabase/migrations/202610170004_ki_stile.sql und 202610300001_ki_stile_kategorien.sql im SQL Editor ausführen).' : esc(lib.error)}</p>`
             : lib.length ? `<div class="row" style="justify-content:flex-end;margin-top:8px">${allBtn(lib)}</div>` + grouped(lib, (x, n) => `<button data-a="ai-lib-use" data-i="${n}" class="${ai.libEdit === x.id ? 'on' : ''}" title="In dieses Event übernehmen">${aiPic('', x.thumb)}${ctx.admin ? `<span class="fav ${x.shared ? 'on' : ''}" data-a="ai-lib-share" data-i="${n}" title="${x.shared ? 'Für alle Kunden freigegeben – antippen zum Zurücknehmen' : 'Für alle Kunden freigeben'}">👥</span>` : ''}<span class="del" data-a="ai-lib-del" data-i="${n}" title="Aus der Sammlung löschen">🗑</span><span class="edit" data-a="ai-lib-edit" data-i="${n}" title="Text ändern und neu generieren">✎</span><b>${esc(x.name)}</b></button>`, addAll(false))
             : '<p style="color:#6b6b78;font-size:13px">Noch leer. Speichere ein Testbild mit „In Meine KI-Stile speichern“ oder tippe oben bei einem Stil auf ★.</p>'}
-          ${ctx.admin && Array.isArray(lib) && lib.length ? '<p style="color:#6b6b78;font-size:13px;margin-top:8px">👥 = für alle Software-Kunden freigegeben (gelb) – antippen zum Zurücknehmen. Neu gespeicherte Stile sind sofort freigegeben. Deine Kunden sehen sie unter „Stile von Photobox Memories“.</p>' : ''}</div>
-          ${(ai.common || []).length ? `<div class="card"><b>Stile von Photobox Memories (${ai.common.length})</b><p style="margin:4px 0 0;color:#6b6b78;font-size:13px">Fertige Stile mit Beispielbild. Antippen übernimmt den Stil in dieses Event, ohne Credits. ✎ = als Vorlage für einen eigenen Stil nehmen.</p>
+          ${ctx.admin && Array.isArray(lib) && lib.length ? '<p style="color:#6b6b78;font-size:13px;margin-top:8px">👥 = für alle Software-Kunden freigegeben (gelb) – antippen zum Zurücknehmen. Neu gespeicherte Stile sind sofort freigegeben. Deine Kunden sehen sie unter „Fertige Stile“.</p>' : ''}</div>
+          ${(ai.common || []).length ? `<div class="card"><b>Fertige Stile (${ai.common.length})</b><p style="margin:4px 0 0;color:#6b6b78;font-size:13px">Fertige Stile mit Beispielbild. Antippen übernimmt den Stil in dieses Event, ohne Credits. ✎ = als Vorlage für einen eigenen Stil nehmen.</p>
             <div class="row" style="justify-content:flex-end;margin-top:8px">${allBtn(ai.common, true)}</div>
             ${grouped(ai.common, (x, n) => `<button data-a="ai-lib-use" data-common="1" data-i="${n}" title="In dieses Event übernehmen">${aiPic('', x.thumb)}<span class="edit" data-a="ai-common-edit" data-i="${n}" title="Als Vorlage für einen eigenen Stil nehmen">✎</span><b>${esc(x.name)}</b></button>`, addAll(true))}</div>` : ''}`;
         return `${titleSw('AI-Fotos', 'ai.enabled')}<p class="sub" style="margin:-6px 0 14px;color:#6b6b78">Verwandle deine Gäste mit generativer KI</p><div class="aigrid"><div class="left">
@@ -2377,7 +2381,7 @@
             k => `<button class="ghost" style="padding:4px 10px;font-size:12px" data-a="ai-cat-del" data-cat="${esc(k)}">Thema entfernen</button>`, p => p.cat || '')}</div>
           ${libCard}
           <div class="card"><details class="adv"><summary>Mehr zu den KI-Bildern</summary>
-          <p>Die KI-Bilder entstehen über Photobox Memories (Grok) und nutzen das Guthaben des angemeldeten Kontos – auf der Fotobox ist kein eigener Schlüssel nötig.</p>
+          <p>Die KI-Bilder nutzen das Guthaben des angemeldeten Kontos – auf der Fotobox ist kein eigener Schlüssel nötig.</p>
           <p><small>Pro Foto eine KI-Anfrage, Internet erforderlich. Schlägt die KI fehl, erhalten die Gäste einen Hinweis und ihre Originalfotos. Videos, GIFs und Boomerangs bleiben unverändert. Testfotos werden nicht gespeichert.</small></p></details></div></div><div class="right">${right}</div></div>${modal}`;
       },
       survey() {
@@ -2445,7 +2449,7 @@
         S.x ??= {}; const c0 = S.x.caricature ??= {}; c0.secs ??= Caricature.SECS; /* Vorgabe 30 s (caricature.js) */ c0.phone ??= true; c0.needCode ??= true; c0.print ??= true; c0.approve ??= false;
         if (!/^[0-9a-f]{16,64}$/.test(c0.secret || '')) { c0.secret = Caricature.newSecret(); save(); } // für den wechselnden Code auf der Wand
         const k2 = c0.resolution === '2k'; // Bildqualität: 1K = 1 Credit (Standard), 2K = 2 Credits – so rechnet ai-generate ab
-        const c = Caricature.normalize(c0), link = (window.FOTOBOX_CONFIG?.dashboardUrl || location.origin + location.pathname.replace(/[^/]*$/, '')).replace(/\/?$/, '/') + 'karikatur.html?e=' + ev.id;
+        const c = Caricature.normalize(c0), link = gBase() + 'karikatur.html?e=' + ev.id;
         if (!cariT.loaded && !ctx.demo) { cariT.loaded = true; cariLoad(); }
         const stTxt = { review: 'wartet auf Freigabe', new: 'in der Reihe', processing: 'wird gezeichnet', done: 'fertig', rejected: 'abgelehnt', failed: 'fehlgeschlagen' };
         const rows = (cariT.list || []).map(r => `<div class="between" style="gap:10px;padding:8px 0;border-top:1px solid #eee">
@@ -2483,7 +2487,7 @@
       },
       videomsg() { // Zusatzfunktion: Gäste scannen den QR-Code auf dem Startbildschirm und nehmen mit dem eigenen Handy eine Videonachricht auf
         if (!allowed('videomsg')) return lockedPage('Videonachricht', 'Gäste scannen einen QR-Code auf dem Startbildschirm der Fotobox und hinterlassen mit ihrem eigenen Handy eine Videonachricht (bis 30 Sekunden). Die Videos erscheinen in der Galerie des Events.', 'videomsg', 'videonachricht-monat');
-        const V = S.x.videomsg, link = (location.origin + location.pathname).replace(/[^/]*$/, '') + 'nachricht.html?e=' + ev.id + '&l=' + (S.x.lang?.guest || window.PM_LANG || 'de');
+        const V = S.x.videomsg, link = gBase() + 'nachricht.html?e=' + ev.id + '&l=' + (S.x.lang?.guest || window.PM_LANG || 'de');
         const pos = { br: 'right:4%;bottom:6%', bl: 'left:4%;bottom:6%', tr: 'right:4%;top:6%', tl: 'left:2.2%;top:31%' }[V.pos] || 'left:2.2%;top:31%', k = { s: .8, m: 1, l: 1.25 }[V.size] || 1;
         const card = `<div style="position:absolute;${pos};width:${17 * k}%;display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;color:#1D1D1B;border:${2.5 * k}px solid ${esc(S.accent || '#F7C838')};border-radius:${9 * k}px;padding:${5 * k}px;box-shadow:0 6px 20px rgba(0,0,0,.45);text-align:center">
           <div style="font:700 ${8.5 * k}px/1.1 Fredoka,system-ui,sans-serif">🎥 ${esc(V.title || 'Videonachricht hinterlassen')}</div>
@@ -2630,7 +2634,7 @@
     function removeAttract(o) {
       const k = o === 'landscape' ? 'attractL' : 'attractP', other = S[o === 'landscape' ? 'attractP' : 'attractL'];
       if (!S[k]?.url || S[k].url === S.attractUrl) { S.attractUrl = other?.url || ''; S.attractType = other?.type || ''; }
-      S[k] = null; // ohne eigenes Video läuft das Standard-Video von Photobox Memories (außer „Live-Bild der Kamera“)
+      S[k] = null; // ohne eigenes Video läuft das Standard-Video (außer „Live-Bild der Kamera“)
       save();
     }
     // Gestaltung speichern: in den Platz der passenden Ausrichtung (die zuerst gestaltete bleibt startScreen)
